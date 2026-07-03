@@ -6,7 +6,11 @@ body {
   margin: 0;
   background: #f8fafc;
   color: #0f172a;
+  font-size: 16px;
+  line-height: 1.5;
   font-family: system-ui, -apple-system, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 .admin-shell {
@@ -66,7 +70,7 @@ body {
 
 .sidebar-foot {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: #64748b;
 }
 
@@ -113,7 +117,7 @@ body {
 
 .eyebrow {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -150,6 +154,116 @@ code {
   margin: 1.5rem 0;
 }
 
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.dashboard-modal {
+  width: min(100%, 42rem);
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at top left, rgba(79, 70, 229, 0.1), transparent 32rem),
+    #ffffff;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.22);
+  padding: 1.5rem;
+}
+
+.dashboard-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.dashboard-modal-head h2 {
+  margin: 0.25rem 0 0.35rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+
+.modal-close {
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  background: #f8fafc;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+.profile-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  width: 100%;
+  min-height: 7rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  color: inherit;
+  cursor: pointer;
+  padding: 1rem;
+  text-align: left;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.profile-card:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.12);
+  transform: translateY(-2px);
+}
+
+.profile-avatar {
+  display: inline-grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 14px;
+  background: #eef2ff;
+  color: #4f46e5;
+  font-weight: 800;
+}
+
+.profile-card strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+}
+
+.profile-card small {
+  display: block;
+  color: #64748b;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
 .stat-card {
   background: #fff;
   border: 1px solid #e2e8f0;
@@ -160,7 +274,7 @@ code {
 
 .stat-label {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: #64748b;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -230,7 +344,7 @@ code {
 }
 
 .leads-table th {
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #64748b;
@@ -257,7 +371,7 @@ code {
   display: inline-block;
   padding: 0.2rem 0.5rem;
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   text-transform: capitalize;
   background: #f1f5f9;
@@ -339,7 +453,7 @@ code {
 
 .field label {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -391,7 +505,7 @@ code {
   background: #f1f5f9;
   padding: 0.2rem 0.5rem;
   border-radius: 6px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 
 .estimate-box {
@@ -421,7 +535,7 @@ code {
 .notes-list {
   margin: 0.5rem 0 0;
   padding-left: 1.25rem;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: #64748b;
 }
 
@@ -605,7 +719,7 @@ code {
   border: 1px solid #e2e8f0;
   background: #fff;
   color: #64748b;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
 }
@@ -624,9 +738,19 @@ code {
 .muted-cell {
   max-width: 16rem;
   color: #64748b;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 .small {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  .dashboard-modal {
+    padding: 1.125rem;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
 }

@@ -18,10 +18,10 @@ function HeroProcessStrip() {
         {processSteps.map((step, index) => (
           <div key={step} className="flex items-center gap-1 sm:gap-2">
             <div className="flex items-center gap-1.5">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ff6b00]/15 text-[10px] font-semibold tabular-nums text-[#ff6b00] sm:h-6 sm:w-6 sm:text-[11px]">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ff6b00]/15 text-xs font-semibold tabular-nums text-[#ff6b00] sm:h-6 sm:w-6">
                 {index + 1}
               </span>
-              <span className="text-[11px] font-medium text-[var(--landing-on-surface)] sm:text-xs">
+              <span className="text-xs font-medium text-[var(--landing-on-surface)]">
                 {step}
               </span>
             </div>

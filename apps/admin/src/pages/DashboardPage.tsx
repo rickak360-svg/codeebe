@@ -3,6 +3,29 @@ import { Link } from "react-router-dom";
 import { api } from "../lib/api";
 import type { AdminOverview } from "@codeebe/shared";
 
+const dashboardProfiles = [
+  {
+    initials: "AD",
+    name: "Admin",
+    role: "Manage leads, content, and site configuration.",
+  },
+  {
+    initials: "SL",
+    name: "Sales",
+    role: "Review new enquiries, estimates, and quotation status.",
+  },
+  {
+    initials: "DL",
+    name: "Delivery",
+    role: "Track roadmap, SRS readiness, and active handovers.",
+  },
+  {
+    initials: "SP",
+    name: "Support",
+    role: "Monitor client updates, email delivery, and follow-ups.",
+  },
+];
+
 function parseError(message: string): string {
   try {
     const j = JSON.parse(message) as { message?: string };
@@ -16,6 +39,7 @@ export function DashboardPage() {
   const [overview, setOverview] = useState<AdminOverview | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showProfilesModal, setShowProfilesModal] = useState(true);
 
   const load = useCallback(() => {
     setLoading(true);
@@ -32,6 +56,52 @@ export function DashboardPage() {
 
   return (
     <div className="page">
+      {showProfilesModal && (
+        <div className="modal-backdrop" role="presentation">
+          <section
+            aria-labelledby="dashboard-profiles-title"
+            aria-modal="true"
+            className="dashboard-modal"
+            role="dialog"
+          >
+            <div className="dashboard-modal-head">
+              <div>
+                <p className="eyebrow">Dashboard access</p>
+                <h2 id="dashboard-profiles-title">Choose a profile view</h2>
+                <p className="muted">
+                  Quick overview of the main work areas available in this dashboard.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="modal-close"
+                aria-label="Close profile modal"
+                onClick={() => setShowProfilesModal(false)}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="profile-grid">
+              {dashboardProfiles.map((profile) => (
+                <button
+                  key={profile.name}
+                  type="button"
+                  className="profile-card"
+                  onClick={() => setShowProfilesModal(false)}
+                >
+                  <span className="profile-avatar">{profile.initials}</span>
+                  <span>
+                    <strong>{profile.name}</strong>
+                    <small>{profile.role}</small>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
+
       <header className="page-header">
         <h1>Dashboard</h1>
         <p className="muted">

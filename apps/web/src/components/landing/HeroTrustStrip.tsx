@@ -24,7 +24,7 @@ export function HeroTrustStrip() {
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#ff6b00]/10">
               <MaterialIcon name={badge.icon} className="!text-[20px] text-[#ff6b00]" />
             </span>
-            <span className="text-[11px] font-medium leading-snug text-[var(--landing-on-surface)] sm:text-xs">
+            <span className="text-xs font-medium leading-snug text-[var(--landing-on-surface)]">
               {badge.label}
             </span>
           </li>

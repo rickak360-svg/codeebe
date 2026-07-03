@@ -13,7 +13,7 @@ export function HeroWizardBadges() {
             <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ff6b00]/12">
               <MaterialIcon name={badge.icon} className="!text-[13px] text-[#ff6b00]" />
             </span>
-            <span className="whitespace-nowrap text-[10px] font-medium text-[var(--landing-on-surface)] sm:text-[11px]">
+            <span className="whitespace-nowrap text-xs font-medium text-[var(--landing-on-surface)]">
               {badge.label}
             </span>
           </span>

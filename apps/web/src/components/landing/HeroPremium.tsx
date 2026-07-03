@@ -43,7 +43,7 @@ export function HeroPremium() {
             <motion.p
               variants={fadeUp}
               transition={defaultTransition(reduced)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#ff6b00]/25 bg-[#ff6b00]/8 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#ff8533] sm:text-xs"
+              className="inline-flex items-center gap-2 rounded-full border border-[#ff6b00]/25 bg-[#ff6b00]/8 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#ff8533]"
             >
               <span
                 className={`h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff6b00] ${reduced ? "" : "animate-pulse"}`}
@@ -66,7 +66,7 @@ export function HeroPremium() {
             <motion.p
               variants={fadeUp}
               transition={defaultTransition(reduced)}
-              className="landing-muted mt-4 max-w-[52ch] text-[15px] leading-relaxed sm:text-base md:text-lg md:leading-[1.6]"
+                className="landing-muted mt-4 max-w-[52ch] text-base leading-relaxed md:text-lg md:leading-[1.6]"
             >
               Use the wizard to describe your idea and instantly get an SRS,
               quotation, and roadmap you can act on.
@@ -80,7 +80,7 @@ export function HeroPremium() {
               <button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className="inline-flex w-full items-center justify-center rounded-xl bg-[#ff6b00] px-6 py-3.5 text-[15px] font-semibold text-[#1a0a00] shadow-[0_12px_32px_-10px_rgba(255,107,0,0.55)] transition-[background-color,box-shadow,transform] hover:bg-[#ff8533] hover:shadow-[0_14px_36px_-10px_rgba(255,107,0,0.65)] active:scale-[0.98] sm:w-auto sm:px-7"
+                className="inline-flex w-full items-center justify-center rounded-xl bg-[#ff6b00] px-6 py-3.5 text-base font-semibold text-[#1a0a00] shadow-[0_12px_32px_-10px_rgba(255,107,0,0.55)] transition-[background-color,box-shadow,transform] hover:bg-[#ff8533] hover:shadow-[0_14px_36px_-10px_rgba(255,107,0,0.65)] active:scale-[0.98] sm:w-auto sm:px-7"
               >
                 Start in the wizard
               </button>
@@ -88,7 +88,7 @@ export function HeroPremium() {
                 href={siteConfig.calendlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="landing-btn-ghost inline-flex w-full items-center justify-center rounded-xl px-6 py-3.5 text-[15px] font-medium sm:w-auto sm:px-7"
+                className="landing-btn-ghost inline-flex w-full items-center justify-center rounded-xl px-6 py-3.5 text-base font-medium sm:w-auto sm:px-7"
               >
                 Book Consultation
               </a>
