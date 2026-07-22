@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { FooterPreCta } from "@/components/layout/FooterPreCta";
 import { siteConfig } from "@/config/site";
 
 // ─── Data ──────────────────────────────────────────────────────────────────────
@@ -8,6 +9,7 @@ const NAV_LINKS = [
   { label: "Home",           href: "/" },
   { label: "About",          href: "/about" },
   { label: "Services",       href: "/services" },
+  { label: "Packages",       href: "/packages" },
   { label: "Portfolio",      href: "/portfolio" },
   { label: "FAQ",            href: "/services#faq" },
   { label: "Contact",        href: "/contact" },
@@ -51,6 +53,22 @@ function UpworkIcon() {
   return (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
       <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.546-1.405 0-2.543-1.14-2.543-2.546V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/>
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+    </svg>
+  );
+}
+
+function FacebookIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
     </svg>
   );
 }
@@ -106,58 +124,14 @@ export function Footer() {
       <div className="pointer-events-none absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#ff6b00]/[0.04] blur-[120px]" aria-hidden />
       <div className="pointer-events-none absolute -right-20 bottom-0 h-[300px] w-[300px] rounded-full bg-[#ff6b00]/[0.03] blur-[100px]" aria-hidden />
 
-      {/* ── Pre-footer CTA ── */}
-      <div className="relative border-b border-white/[0.06]">
-        <div className="site-container py-16 sm:py-20">
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
-            {/* Badge */}
-            <div className="flex items-center gap-2 rounded-full border border-[#ff6b00]/20 bg-[#ff6b00]/8 px-4 py-1.5">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
-              </span>
-              <span className="text-[12px] font-medium text-green-400">Currently accepting new projects</span>
-            </div>
-
-            <h2 className="font-[family-name:var(--font-family-display)] text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-[2.75rem]">
-              Ready to build something{" "}
-              <span className="bg-gradient-to-r from-[#ff6b00] to-[#ff9a00] bg-clip-text text-transparent">
-                great?
-              </span>
-            </h2>
-
-            <p className="max-w-md text-[15px] leading-relaxed text-white/50">
-              Describe your project in 2 minutes and get a detailed SRS, quotation, and delivery roadmap — free.
-            </p>
-
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/estimate"
-                className="flex items-center gap-2 rounded-xl bg-[#ff6b00] px-6 py-3 text-sm font-semibold text-[#1a0a00] shadow-[0_8px_28px_-8px_rgba(255,107,0,0.55)] transition-all hover:bg-[#ff8533] hover:shadow-[0_10px_32px_-8px_rgba(255,107,0,0.65)]"
-              >
-                <span className="material-symbols-outlined !text-[16px]">rocket_launch</span>
-                Start a Project Brief
-              </Link>
-              <a
-                href={siteConfig.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-xl border border-white/10 px-6 py-3 text-sm font-medium text-white/70 transition-all hover:border-white/20 hover:text-white"
-              >
-                <span className="material-symbols-outlined !text-[16px]">calendar_today</span>
-                Book a Free Discovery Call
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
+      <FooterPreCta />
 
       {/* ── Main columns ── */}
       <div className="site-container py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr_1.3fr]">
 
           {/* Brand */}
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-6 lg:pl-[17px]">
             <BrandLogo size="lg" />
 
             <p className="max-w-[260px] text-[13px] leading-relaxed text-white/40">
@@ -167,9 +141,11 @@ export function Footer() {
             {/* Socials */}
             <div className="flex items-center gap-2">
               {[
-                { label: "LinkedIn", href: siteConfig.linkedInUrl, Icon: LinkedInIcon },
-                { label: "WhatsApp", href: siteConfig.whatsappUrl, Icon: WhatsAppIcon },
-                { label: "Upwork",   href: siteConfig.upworkUrl,   Icon: UpworkIcon  },
+                { label: "LinkedIn",  href: siteConfig.linkedInUrl,  Icon: LinkedInIcon  },
+                { label: "WhatsApp",  href: siteConfig.whatsappUrl,  Icon: WhatsAppIcon  },
+                { label: "Upwork",    href: siteConfig.upworkUrl,    Icon: UpworkIcon    },
+                { label: "Instagram", href: siteConfig.instagramUrl, Icon: InstagramIcon },
+                { label: "Facebook",  href: siteConfig.facebookUrl,  Icon: FacebookIcon  },
               ].map(({ label, href, Icon }) => (
                 <a
                   key={label}
@@ -263,8 +239,10 @@ export function Footer() {
             © {year} {siteConfig.name} · Premium Product Engineering Studio
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[11.5px] text-white/25">
-            <Link href="/contact" className="transition-colors hover:text-[#ff6b00]">Privacy Policy</Link>
-            <Link href="/contact" className="transition-colors hover:text-[#ff6b00]">Terms of Service</Link>
+            <Link href="/privacy-policy" className="transition-colors hover:text-[#ff6b00]">Privacy Policy</Link>
+            <Link href="/terms" className="transition-colors hover:text-[#ff6b00]">Terms & Conditions</Link>
+            <Link href="/refund-policy" className="transition-colors hover:text-[#ff6b00]">Refund Policy</Link>
+            <Link href="/disclaimer" className="transition-colors hover:text-[#ff6b00]">Disclaimer</Link>
             <span className="flex items-center gap-1">
               Made with
               <span className="text-[#ff6b00]">♥</span>

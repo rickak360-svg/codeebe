@@ -17,7 +17,7 @@ const navItems: NavLink[] = [
     label: "About",
     href: "/about",
     children: [
-      { label: "About Us",    href: "/about",         icon: "info",         desc: "Who we are & our mission"      },
+      { label: "About Us",    href: "/about#mission", icon: "info",         desc: "Who we are & our mission"      },
       { label: "Our Process", href: "/about#process", icon: "account_tree", desc: "How we take a brief to launch" },
     ],
   },
@@ -25,14 +25,33 @@ const navItems: NavLink[] = [
     label: "Services",
     href: "/services",
     children: [
-      { label: "All Services", href: "/services",      icon: "widgets", desc: "SaaS, AI, mobile & more"  },
+      { label: "All Services", href: "/services#capabilities", icon: "widgets", desc: "SaaS, AI, mobile & more"  },
       { label: "Tech Stack",   href: "/services#tech", icon: "memory",  desc: "Tools & frameworks we use" },
       { label: "FAQ",          href: "/services#faq",  icon: "quiz",    desc: "Common questions answered" },
+    ],
+  },
+  {
+    label: "Packages",
+    href: "/packages",
+    children: [
+      { label: "All Packages",     href: "/packages#plans",   icon: "inventory_2", desc: "Web, e-commerce & full build" },
+      { label: "Web Development", href: "/packages#plans",   icon: "language",    desc: "Business & marketing sites"   },
+      { label: "E-Commerce",      href: "/packages#plans",   icon: "storefront",  desc: "Stores & checkout flows"     },
+      { label: "Compare",         href: "/packages#compare", icon: "compare",     desc: "Side-by-side feature checklist" },
     ],
   },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Contact",   href: "/contact"   },
 ];
+
+/* Same-page nav clicks (no hash) should return to the top, since the App
+   Router treats a click to the current URL as a no-op and won't scroll. */
+function scrollTopIfSamePath(href: string, pathname: string) {
+  const [path, hashPart] = href.split("#");
+  if (!hashPart && (path || "/") === pathname) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
 
 /* ── Animated hamburger ↔ X (SVG morph, GPU only) ───────────────────────── */
 function MenuIcon({ open }: { open: boolean }) {
@@ -67,25 +86,41 @@ function NavDropdown({ item, active }: { item: NavLink; active: boolean }) {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hasChildren = Boolean(item.children?.length);
   const reduced = useReducedMotion();
+  const pathname = usePathname();
 
   const openMenu  = () => { if (closeTimer.current) clearTimeout(closeTimer.current); setOpen(true); };
   const closeMenu = () => { closeTimer.current = setTimeout(() => setOpen(false), 120); };
   const linkClass = `header-nav-link ${active ? "header-nav-link--active" : ""}`;
 
   if (!hasChildren) {
-    return <li><Link href={item.href} className={linkClass}>{item.label}</Link></li>;
+    return (
+      <li>
+        <Link
+          href={item.href}
+          className={linkClass}
+          onClick={() => scrollTopIfSamePath(item.href, pathname)}
+        >
+          {item.label}
+        </Link>
+      </li>
+    );
   }
 
   return (
     <li className="relative" onMouseEnter={openMenu} onMouseLeave={closeMenu}>
-      <Link href={item.href} className={linkClass} aria-expanded={open}>
+      <Link
+        href={item.href}
+        className={linkClass}
+        aria-expanded={open}
+        onClick={() => scrollTopIfSamePath(item.href, pathname)}
+      >
         <span>{item.label}</span>
         <motion.span
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: reduced ? 0 : 0.2 }}
           className="inline-flex"
         >
-          <MaterialIcon name="keyboard_arrow_down" className="header-nav-chevron !text-[18px]" />
+          <MaterialIcon name="keyboard_arrow_down" className="header-nav-chevron !text-[14px]" />
         </motion.span>
       </Link>
       {open && <div className="absolute left-0 top-full h-3 w-full" />}
@@ -120,7 +155,7 @@ function NavDropdown({ item, active }: { item: NavLink; active: boolean }) {
                     key={child.href}
                     href={child.href}
                     className="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-[#ff6b00]/[0.08]"
-                    onClick={() => setOpen(false)}
+                    onClick={() => { setOpen(false); scrollTopIfSamePath(child.href, pathname); }}
                   >
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.06] bg-white/[0.03] transition-colors group-hover:border-[#ff6b00]/30 group-hover:bg-[#ff6b00]/10">
                       <MaterialIcon name={child.icon} className="!text-[15px] text-white/40 transition-colors group-hover:text-[#ff6b00]" />
@@ -154,14 +189,15 @@ function MobileAccordionItem({
 }) {
   const [expanded, setExpanded] = useState(false);
   const hasChildren = Boolean(item.children?.length);
+  const pathname = usePathname();
 
   return (
     <li>
       <div className="flex items-center">
         <Link
           href={item.href}
-          onClick={() => { if (!hasChildren) onClose(); }}
-          className={`flex-1 py-4 text-[1.25rem] font-semibold tracking-tight transition-colors duration-150 ${
+          onClick={() => { if (!hasChildren) { scrollTopIfSamePath(item.href, pathname); onClose(); } }}
+          className={`flex-1 py-4 font-[family-name:var(--font-family-ethno)] text-[1.1rem] uppercase tracking-wider transition-colors duration-150 ${
             active ? "text-[#ff6b00]" : "text-white/90 hover:text-white"
           }`}
         >
@@ -197,7 +233,7 @@ function MobileAccordionItem({
               <li key={child.href}>
                 <Link
                   href={child.href}
-                  onClick={onClose}
+                  onClick={() => { scrollTopIfSamePath(child.href, pathname); onClose(); }}
                   className="group flex items-center gap-3 py-3 pl-4 text-white/50 transition-colors hover:text-white"
                 >
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.07] bg-white/[0.04] transition-colors group-hover:border-[#ff6b00]/30 group-hover:bg-[#ff6b00]/10">
@@ -253,8 +289,14 @@ export function Header() {
 
   return (
     <>
+      {/* Top scrim — fades page content beneath the floating header */}
+      <div
+        className="pointer-events-none fixed inset-x-0 top-0 z-[90] h-28 bg-gradient-to-b from-[#0a0b0b] from-25% via-[#0a0b0b]/70 via-60% to-transparent sm:h-32 lg:h-36"
+        aria-hidden
+      />
+
       {/* ── Floating pill header ── */}
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 bg-transparent pt-5 sm:pt-8">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-[100] bg-transparent pt-4 sm:pt-6 lg:pt-7">
         <motion.div
           className="floating-header-wrap pointer-events-auto"
           initial={reduced ? false : { opacity: 0, y: -12 }}
@@ -263,8 +305,8 @@ export function Header() {
         >
           <div className="floating-header-shell">
             <div className="floating-header-shadow" aria-hidden />
-            <div className="floating-header-pill pb-2 pt-2">
-              <div className="relative flex h-14 items-center px-4 sm:h-[4.125rem] sm:px-5 lg:px-6">
+            <div className="floating-header-pill px-1 py-2.5 sm:py-3">
+              <div className="relative flex min-h-12 items-center px-3 sm:min-h-[3.25rem] sm:px-4 lg:min-h-[3.5rem] lg:px-5">
 
                 {/* Hamburger — left on mobile */}
                 <button
@@ -292,20 +334,21 @@ export function Header() {
                 </nav>
 
                 {/* Desktop right */}
-                <div className="hidden shrink-0 items-center gap-2 lg:flex">
-                  <div className="flex items-center gap-1.5 rounded-full border border-green-500/25 bg-green-500/8 px-3 py-1.5">
+                <div className="hidden shrink-0 items-center gap-1.5 xl:gap-2 lg:flex">
+                  <div className="flex items-center gap-1.5 rounded-full border border-green-500/25 bg-green-500/8 px-2 py-1.5 xl:px-3">
                     <span className="relative flex h-2 w-2">
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60" />
                       <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
                     </span>
-                    <span className="text-[11.5px] font-medium text-green-400">Accepting Projects</span>
+                    <span className="hidden text-[11px] font-medium text-green-400 xl:inline">Accepting Projects</span>
+                    <span className="text-[10px] font-medium text-green-400 xl:hidden">Open</span>
                   </div>
-                  <div className="mx-1 h-5 w-px bg-[var(--landing-border)]" aria-hidden />
+                  <div className="mx-0.5 h-5 w-px bg-[var(--landing-border)] xl:mx-1" aria-hidden />
                   <Link
                     href="/estimate"
-                    className="flex items-center gap-1.5 rounded-full bg-[#ff6b00] px-4 py-2 text-[13px] font-semibold text-[#1a0a00] transition-colors hover:bg-[#ff8533]"
+                    className="flex items-center gap-1 rounded-full bg-[#ff6b00] px-3 py-1.5 text-[12px] font-semibold text-[#1a0a00] transition-colors hover:bg-[#ff8533] xl:gap-1.5 xl:px-4 xl:py-2 xl:text-[13px]"
                   >
-                    <MaterialIcon name="edit_note" className="!text-[15px]" />
+                    <MaterialIcon name="edit_note" className="!text-[14px] xl:!text-[15px]" />
                     Get a Quote
                   </Link>
                 </div>

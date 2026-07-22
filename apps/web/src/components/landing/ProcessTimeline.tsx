@@ -16,7 +16,7 @@ export function ProcessTimeline() {
         <Reveal className="mb-14 text-center md:mx-auto md:max-w-2xl">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#ff6b00]">How we work</p>
           <h2 className="landing-title mt-3 font-[family-name:var(--font-family-display)] text-3xl font-bold sm:text-4xl">
-            Engineering process
+            Engineering Process
           </h2>
         </Reveal>
 
@@ -39,8 +39,8 @@ export function ProcessTimeline() {
 
           <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {engineeringProcess.map((step) => (
-              <StaggerItem key={step.step}>
-                <GlassCard className="relative p-6">
+              <StaggerItem key={step.step} className="h-full">
+                <GlassCard className="relative h-full p-6">
                   <span className="inline-flex h-10 w-10 items-center justify-center bg-[#ff6b00] font-mono text-sm font-bold text-[#1a0a00]">
                     {step.step}
                   </span>
