@@ -4,9 +4,11 @@ import { Header } from "./Header";
 import { ScrollToTop } from "./ScrollToTop";
 import { SiteBackdrop } from "./SiteBackdrop";
 import { ChatWidget } from "@/components/chat/ChatWidget";
+import { BriefModalProvider } from "@/components/landing/BriefModalProvider";
 
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
+    <BriefModalProvider>
     <div className="site-shell relative flex min-h-full flex-1 flex-col">
       <ScrollToTop />
       <SiteBackdrop />
@@ -16,5 +18,6 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       <FloatingActions />
       <ChatWidget />
     </div>
+    </BriefModalProvider>
   );
 }

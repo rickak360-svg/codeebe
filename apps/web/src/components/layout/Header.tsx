@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { MaterialIcon } from "@/components/home/MaterialIcon";
 import { useReducedMotion } from "@/components/landing/useReducedMotion";
+import { useBrief } from "@/components/landing/BriefModalProvider";
 import { ThemeToggle } from "./ThemeToggle";
 
 type NavChild = { label: string; href: string; icon: string; desc: string };
@@ -277,6 +278,7 @@ export function Header() {
   const hash = useHash(pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openLabel, setOpenLabel] = useState<string | null>(null);
+  const { openBrief } = useBrief();
   const reduced = useReducedMotion();
 
   useEffect(() => { setMobileOpen(false); setOpenLabel(null); }, [pathname]);
@@ -350,13 +352,14 @@ export function Header() {
                     <span className="text-[10px] font-medium text-green-700 dark:text-green-400 xl:hidden">Open</span>
                   </div>
                   <ThemeToggle className="h-9 w-9" />
-                  <Link
-                    href="/estimate"
+                  <button
+                    type="button"
+                    onClick={openBrief}
                     className="flex items-center gap-1 rounded-full bg-[#ff6b00] px-3 py-1.5 text-[12px] font-semibold text-[#1a0a00] transition-colors hover:bg-[#ff8533] xl:gap-1.5 xl:px-4 xl:py-2 xl:text-[13px]"
                   >
                     <MaterialIcon name="edit_note" className="!text-[14px] xl:!text-[15px]" />
                     Get a Quote
-                  </Link>
+                  </button>
                 </div>
 
                 {/* Right spacer so logo stays centered on mobile */}
@@ -495,14 +498,14 @@ export function Header() {
               </span>
               <span className="text-xs font-medium text-green-700 dark:text-green-400">Currently accepting new projects</span>
             </div>
-            <Link
-              href="/estimate"
-              onClick={() => setMobileOpen(false)}
+            <button
+              type="button"
+              onClick={() => { setMobileOpen(false); openBrief(); }}
               className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#ff6b00] py-4 text-[15px] font-semibold text-[#1a0a00] shadow-[0_12px_40px_-10px_rgba(255,107,0,0.5)] transition-colors hover:bg-[#ff8533]"
             >
               <MaterialIcon name="edit_note" className="!text-[18px]" />
               Get a Quote
-            </Link>
+            </button>
           </div>
         </div>
       </div>

@@ -1080,3 +1080,39 @@ html.preloading { overflow: hidden; }
 .pl-wait-sweep { animation: pl-wait-sweep 1.4s ease-in-out infinite; }
 /* If scripts never start, don't trap the visitor behind the intro */
 #site-preloader { animation: pl-failsafe 0.4s ease 12s forwards; }
+
+
+/* ── Brand scrollbar ─────────────────────────────────────────────────────── */
+/* Chrome, Edge, Safari: slim rounded orange thumb on a soft track. */*::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+*::-webkit-scrollbar-track {
+  background: var(--c-surface-3);
+}
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff8a3d, #ff6b00);
+  border-radius: 9999px;
+  /* A transparent border + clip makes the thumb look inset from the track. */
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff6b00, #e25a00);
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:active {
+  background: #c94f00;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-corner {
+  background: var(--c-surface-3);
+}
+
+/* Firefox has no pseudo-elements, so it gets the standard properties. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #ff6b00 var(--c-surface-3);
+  }
+}
