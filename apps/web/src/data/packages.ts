@@ -3,6 +3,7 @@ export type PackageId =
   | "book-appointment"
   | "ecommerce"
   | "car-rental"
+  | "all-services"
   | "management-system";
 
 export type PackageFeature = {

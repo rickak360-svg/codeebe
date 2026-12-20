@@ -8,12 +8,7 @@ export type ServiceId =
   | "event-management"
   | "clinic";
 
-export type PlanId =
-  | "basics"
-  | "professional"
-  | "enterprise"
-  | "cms"
-  | "custom";
+export type PlanId = "basics" | "professional" | "enterprise" | "cms" | "custom";
 
 export type ConfigStep = 1 | 2;
 
@@ -41,6 +36,9 @@ export type Service = {
   plans: ServicePlan[];
 };
 
+const sharedHosting = "1 Year";
+const sharedSupport = "45 Days";
+
 export const services: Service[] = [
   {
     id: "consulting-sites",
@@ -55,17 +53,11 @@ export const services: Service[] = [
         name: "Basics",
         badge: "Starter",
         tagline: "Clean, professional presence",
-        deliverables:
-          "Standard 5-page informational site, mobile-responsive layout",
-        highlights: [
-          "Up to 5 pages",
-          "Mobile-responsive layout",
-          "Contact / inquiry form",
-          "1 year hosting · 45 days support",
-        ],
-        timeline: "10 – 12 Days",
-        hosting: "1 Year",
-        support: "45 Days",
+        deliverables: "Standard 5-page informational site, mobile-responsive layout",
+        highlights: ["Up to 5 pages", "Mobile-responsive layout", "Contact / inquiry form", "1 year hosting · 45 days support"],
+        timeline: "10 - 12 Days",
+        hosting: sharedHosting,
+        support: sharedSupport,
         price: 10000,
       },
       {
@@ -73,18 +65,11 @@ export const services: Service[] = [
         name: "Professional",
         badge: "Most Popular",
         tagline: "Custom design that converts",
-        deliverables:
-          "Up to 12 pages, custom UI design, lead capture forms, blog",
-        highlights: [
-          "Up to 12 pages",
-          "Custom UI design",
-          "Lead capture forms",
-          "Blog section",
-          "1 year hosting · 45 days support",
-        ],
-        timeline: "18 – 20 Days",
-        hosting: "1 Year",
-        support: "45 Days",
+        deliverables: "Up to 12 pages, custom UI design, lead capture forms, blog",
+        highlights: ["Up to 12 pages", "Custom UI design", "Lead capture forms", "Blog section"],
+        timeline: "18 - 20 Days",
+        hosting: sharedHosting,
+        support: sharedSupport,
         price: 25000,
         popular: true,
       },
@@ -103,18 +88,11 @@ export const services: Service[] = [
         name: "Basics",
         badge: "Starter",
         tagline: "Bookings that run themselves",
-        deliverables:
-          "Online booking engine, calendar sync, service catalog, automation",
-        highlights: [
-          "Online booking engine",
-          "Calendar sync",
-          "Service catalog",
-          "Basic automation",
-          "1 year hosting · 45 days support",
-        ],
-        timeline: "12 – 15 Days",
-        hosting: "1 Year",
-        support: "45 Days",
+        deliverables: "Online booking engine, calendar sync, service catalog, automation",
+        highlights: ["Online booking engine", "Calendar sync", "Service catalog", "Basic automation"],
+        timeline: "12 - 15 Days",
+        hosting: sharedHosting,
+        support: sharedSupport,
         price: 18000,
       },
       {
@@ -122,17 +100,11 @@ export const services: Service[] = [
         name: "Professional",
         badge: "Most Popular",
         tagline: "Multi-staff & payments ready",
-        deliverables:
-          "Multi-staff/location booking, payment gateway integration",
-        highlights: [
-          "Multi-staff / location booking",
-          "Payment gateway",
-          "Advanced scheduling",
-          "1 year hosting · 45 days support",
-        ],
-        timeline: "20 – 25 Days",
-        hosting: "1 Year",
-        support: "45 Days",
+        deliverables: "Multi-staff/location booking, payment gateway integration",
+        highlights: ["Multi-staff / location booking", "Payment gateway", "Advanced scheduling", "Automated reminders"],
+        timeline: "20 - 25 Days",
+        hosting: sharedHosting,
+        support: sharedSupport,
         price: 40000,
         popular: true,
       },
@@ -151,17 +123,11 @@ export const services: Service[] = [
         name: "CMS Plan",
         badge: "Budget Friendly",
         tagline: "WooCommerce / Shopify",
-        deliverables:
-          "Up to 100 products setup, standard gateway integration",
-        highlights: [
-          "WooCommerce or Shopify",
-          "Up to 100 products",
-          "Standard payment gateway",
-          "1 year hosting · 45 days support",
-        ],
-        timeline: "15 – 20 Days",
-        hosting: "1 Year",
-        support: "45 Days",
+        deliverables: "Up to 100 products setup, standard gateway integration",
+        highlights: ["WooCommerce or Shopify", "Up to 100 products", "Standard payment gateway", "Order management"],
+        timeline: "15 - 20 Days",
+        hosting: sharedHosting,
+        support: sharedSupport,
         price: 20000,
         popular: true,
       },
@@ -170,307 +136,200 @@ export const services: Service[] = [
         name: "Custom Build",
         badge: "Scale Ready",
         tagline: "Tailored stack & checkout",
-        deliverables:
-          "Tailored stack/architecture, high-performance checkout",
-        highlights: [
-          "Custom architecture",
-          "High-performance checkout",
-          "Full feature flexibility",
-          "1 year hosting · 60 days support",
-        ],
-        timeline: "30 – 40 Days",
-        hosting: "1 Year",
+        deliverables: "Tailored stack/architecture, high-performance checkout",
+        highlights: ["Custom architecture", "High-performance checkout", "Full feature flexibility", "60 days support"],
+        timeline: "30 - 40 Days",
+        hosting: sharedHosting,
         support: "60 Days",
         price: 50000,
       },
     ],
   },
   {
-    id: "saas",
-    title: "Subscription products",
-    description: "Products customers can sign in to, pay for, and manage.",
-    icon: "cloud",
-    emoji: "⚡",
-    startingPrice: 99000,
-    baseWeeks: 8,
+    id: "car-rental",
+    title: "Car Rental",
+    description: "Fleet listings, reservations, pricing, and rental inquiries.",
+    icon: "directions_car",
+    emoji: "🚗",
+    startingPrice: 22000,
+    plans: [
+      {
+        id: "basics",
+        name: "Basics",
+        badge: "Starter",
+        tagline: "Launch your rental catalog",
+        deliverables: "Vehicle listings, availability inquiry, pricing pages, lead forms",
+        highlights: ["Vehicle catalog", "Availability inquiry", "Lead forms", "Admin-ready content"],
+        timeline: "14 - 18 Days",
+        hosting: sharedHosting,
+        support: sharedSupport,
+        price: 22000,
+      },
+      {
+        id: "professional",
+        name: "Professional",
+        badge: "Recommended",
+        tagline: "Bookings and fleet management",
+        deliverables: "Booking workflow, fleet filters, add-ons, inquiry automation",
+        highlights: ["Booking workflow", "Fleet filters", "Add-ons", "Inquiry automation"],
+        timeline: "24 - 30 Days",
+        hosting: sharedHosting,
+        support: "60 Days",
+        price: 55000,
+        popular: true,
+      },
+    ],
   },
   {
-    id: "ai-solutions",
-    title: "Smart helpers",
-    description: "Assistants, document sorting, and automation for everyday work.",
-    icon: "smart_toy",
-    emoji: "🤖",
-    startingPrice: 69000,
-    baseWeeks: 6,
+    id: "management-system",
+    title: "Management System",
+    description: "Custom dashboards and workflows for internal operations.",
+    icon: "dashboard_customize",
+    emoji: "📊",
+    startingPrice: 45000,
+    plans: [
+      {
+        id: "professional",
+        name: "Professional",
+        badge: "Core System",
+        tagline: "Your workflow in one place",
+        deliverables: "Admin dashboard, CRUD workflows, roles, reports, deployment",
+        highlights: ["Admin dashboard", "User roles", "Reports", "Secure deployment"],
+        timeline: "25 - 35 Days",
+        hosting: sharedHosting,
+        support: "60 Days",
+        price: 45000,
+        popular: true,
+      },
+      {
+        id: "enterprise",
+        name: "Enterprise",
+        badge: "Advanced",
+        tagline: "Complex workflows and integrations",
+        deliverables: "Advanced modules, integrations, audit trails, priority support",
+        highlights: ["Advanced modules", "Integrations", "Audit trails", "Priority support"],
+        timeline: "45 - 60 Days",
+        hosting: sharedHosting,
+        support: "90 Days",
+        price: 95000,
+      },
+    ],
   },
   {
-    id: "mobile-apps",
-    title: "Mobile Apps",
-    description: "Polished apps for iPhone, Android, or both.",
-    icon: "smartphone",
-    emoji: "📱",
-    startingPrice: 89000,
-    baseWeeks: 7,
+    id: "gym",
+    title: "Gym & Fitness",
+    description: "Memberships, classes, trainer profiles, and fitness business tools.",
+    icon: "fitness_center",
+    emoji: "🏋️",
+    startingPrice: 18000,
+    plans: [
+      {
+        id: "basics",
+        name: "Basics",
+        badge: "Starter",
+        tagline: "A polished gym website",
+        deliverables: "Class schedule, membership pages, trainer profiles, contact forms",
+        highlights: ["Class schedule", "Membership pages", "Trainer profiles", "Contact forms"],
+        timeline: "12 - 15 Days",
+        hosting: sharedHosting,
+        support: sharedSupport,
+        price: 18000,
+      },
+      {
+        id: "professional",
+        name: "Professional",
+        badge: "Recommended",
+        tagline: "Membership and bookings",
+        deliverables: "Membership inquiry flow, booking integrations, offers, automation",
+        highlights: ["Membership flow", "Booking integrations", "Offer sections", "Automation"],
+        timeline: "20 - 25 Days",
+        hosting: sharedHosting,
+        support: "60 Days",
+        price: 42000,
+        popular: true,
+      },
+    ],
   },
   {
-    id: "cloud-devops",
-    title: "Reliable hosting",
-    description: "A steady setup, safe launches, and care after go-live.",
-    icon: "cloud_sync",
-    emoji: "☁️",
-    startingPrice: 39000,
-    baseWeeks: 4,
+    id: "event-management",
+    title: "Event Management",
+    description: "Event pages, registrations, vendor details, and booking inquiries.",
+    icon: "celebration",
+    emoji: "🎉",
+    startingPrice: 20000,
+    plans: [
+      {
+        id: "basics",
+        name: "Basics",
+        badge: "Starter",
+        tagline: "Showcase your events",
+        deliverables: "Event landing pages, gallery, inquiry forms, service sections",
+        highlights: ["Event pages", "Gallery", "Inquiry forms", "Service sections"],
+        timeline: "12 - 16 Days",
+        hosting: sharedHosting,
+        support: sharedSupport,
+        price: 20000,
+      },
+      {
+        id: "professional",
+        name: "Professional",
+        badge: "Recommended",
+        tagline: "Registrations and automation",
+        deliverables: "Registration workflow, payment-ready forms, packages, automation",
+        highlights: ["Registration workflow", "Payment-ready forms", "Packages", "Automation"],
+        timeline: "22 - 28 Days",
+        hosting: sharedHosting,
+        support: "60 Days",
+        price: 48000,
+        popular: true,
+      },
+    ],
+  },
+  {
+    id: "clinic",
+    title: "Clinic & Healthcare",
+    description: "Clinic websites with appointments, doctor profiles, and patient inquiries.",
+    icon: "local_hospital",
+    emoji: "🏥",
+    startingPrice: 20000,
+    plans: [
+      {
+        id: "basics",
+        name: "Basics",
+        badge: "Starter",
+        tagline: "Trust-building clinic presence",
+        deliverables: "Doctor profiles, services, appointment inquiry, responsive pages",
+        highlights: ["Doctor profiles", "Services", "Appointment inquiry", "Responsive pages"],
+        timeline: "12 - 15 Days",
+        hosting: sharedHosting,
+        support: sharedSupport,
+        price: 20000,
+      },
+      {
+        id: "professional",
+        name: "Professional",
+        badge: "Recommended",
+        tagline: "Appointments and patient flow",
+        deliverables: "Appointment booking, department pages, notifications, admin workflow",
+        highlights: ["Appointment booking", "Department pages", "Notifications", "Admin workflow"],
+        timeline: "22 - 30 Days",
+        hosting: sharedHosting,
+        support: "60 Days",
+        price: 50000,
+        popular: true,
+      },
+    ],
   },
 ];
 
-export const buildApproachesByService: Partial<Record<ServiceId, BuildApproach[]>> = {
-  "web-development": [
-    {
-      id: "cms",
-      label: "Easy-edit website",
-      description: "A faster launch, with pages your team can update.",
-      icon: "web",
-      platforms: ["Easy editing", "Quick launch"],
-      priceMultiplier: 0.72,
-      timelineMultiplier: 0.85,
-      savingsLabel: "Budget friendly",
-    },
-    {
-      id: "custom",
-      label: "Custom Build",
-      description: "A tailored build with full control and a polished finish.",
-      icon: "code",
-      platforms: ["Custom design", "Full control"],
-      priceMultiplier: 1.35,
-      timelineMultiplier: 1.2,
-    },
-  ],
-  ecommerce: [
-    {
-      id: "cms",
-      label: "Ready-made store",
-      description: "A proven checkout and a quicker launch.",
-      icon: "store",
-      platforms: ["Proven checkout", "Quick launch"],
-      priceMultiplier: 0.75,
-      timelineMultiplier: 0.88,
-      savingsLabel: "Budget friendly",
-    },
-    {
-      id: "custom",
-      label: "Custom Store",
-      description: "A custom store with room for the features you need.",
-      icon: "shopping_cart",
-      platforms: ["Custom store", "Room to grow"],
-      priceMultiplier: 1.4,
-      timelineMultiplier: 1.25,
-    },
-  ],
-};
-
-export function serviceNeedsBuildApproach(serviceId: ServiceId): boolean {
-  return serviceId in buildApproachesByService;
-}
-
-export function getBuildApproaches(serviceId: ServiceId): BuildApproach[] {
-  return buildApproachesByService[serviceId] ?? [];
-}
-
-export function getBuildApproach(serviceId: ServiceId, buildApproachId: BuildApproachId) {
-  return getBuildApproaches(serviceId).find((b) => b.id === buildApproachId);
-}
-
-export const projectTypesByService: Record<ServiceId, ProjectType[]> = {
-  "web-development": [
-    { id: "landing-page", label: "Landing Page", priceMultiplier: 0.85, timelineMultiplier: 0.75 },
-    { id: "business-website", label: "Business Website", priceMultiplier: 1, timelineMultiplier: 1 },
-    { id: "corporate-website", label: "Corporate Website", priceMultiplier: 1.35, timelineMultiplier: 1.2 },
-    { id: "portfolio", label: "Portfolio", priceMultiplier: 0.9, timelineMultiplier: 0.85 },
-    { id: "restaurant-website", label: "Restaurant Website", priceMultiplier: 1.1, timelineMultiplier: 1 },
-    { id: "real-estate-website", label: "Real Estate Website", priceMultiplier: 1.25, timelineMultiplier: 1.15 },
-    { id: "booking-website", label: "Booking Website", priceMultiplier: 1.4, timelineMultiplier: 1.25 },
-    { id: "healthcare-website", label: "Healthcare Website", priceMultiplier: 1.3, timelineMultiplier: 1.2 },
-    { id: "education-website", label: "Education Website", priceMultiplier: 1.2, timelineMultiplier: 1.1 },
-    { id: "custom-web-app", label: "Custom Web Application", priceMultiplier: 1.85, timelineMultiplier: 1.5 },
-  ],
-  ecommerce: [
-    { id: "fashion-store", label: "Fashion Store", priceMultiplier: 1, timelineMultiplier: 1 },
-    { id: "grocery", label: "Grocery", priceMultiplier: 1.15, timelineMultiplier: 1.1 },
-    { id: "medicine", label: "Medicine", priceMultiplier: 1.25, timelineMultiplier: 1.15 },
-    { id: "electronics", label: "Electronics", priceMultiplier: 1.1, timelineMultiplier: 1.05 },
-    { id: "jewelry", label: "Jewelry", priceMultiplier: 1.05, timelineMultiplier: 1 },
-    { id: "furniture", label: "Furniture", priceMultiplier: 1.1, timelineMultiplier: 1.05 },
-    { id: "wholesale", label: "Wholesale", priceMultiplier: 1.35, timelineMultiplier: 1.2 },
-    { id: "multi-vendor", label: "Multi Vendor", priceMultiplier: 1.65, timelineMultiplier: 1.4 },
-    { id: "b2b-ecommerce", label: "Business-to-business store", priceMultiplier: 1.5, timelineMultiplier: 1.3 },
-    { id: "custom-store", label: "Custom Store", priceMultiplier: 1.9, timelineMultiplier: 1.55 },
-  ],
-  saas: [
-    { id: "crm", label: "Customer records", priceMultiplier: 1, timelineMultiplier: 1 },
-    { id: "erp", label: "Business operations", priceMultiplier: 1.6, timelineMultiplier: 1.45 },
-    { id: "hrms", label: "People and HR", priceMultiplier: 1.35, timelineMultiplier: 1.25 },
-    { id: "booking-saas", label: "Booking product", priceMultiplier: 1.15, timelineMultiplier: 1.1 },
-    { id: "marketplace", label: "Marketplace", priceMultiplier: 1.75, timelineMultiplier: 1.5 },
-    { id: "learning-platform", label: "Learning Platform", priceMultiplier: 1.4, timelineMultiplier: 1.3 },
-    { id: "subscription-saas", label: "Subscription product", priceMultiplier: 1.25, timelineMultiplier: 1.15 },
-    { id: "ai-saas", label: "Smart subscription product", priceMultiplier: 1.55, timelineMultiplier: 1.35 },
-    { id: "internal-dashboard", label: "Internal Dashboard", priceMultiplier: 1.1, timelineMultiplier: 1.05 },
-    { id: "custom-saas", label: "Custom subscription product", priceMultiplier: 2, timelineMultiplier: 1.65 },
-  ],
-  "ai-solutions": [
-    { id: "ai-chatbot", label: "Customer assistant", priceMultiplier: 0.9, timelineMultiplier: 0.85 },
-    { id: "document-ai", label: "Document sorting", priceMultiplier: 1.15, timelineMultiplier: 1.1 },
-    { id: "recommendation-engine", label: "Smart recommendations", priceMultiplier: 1.25, timelineMultiplier: 1.15 },
-    { id: "computer-vision", label: "Image understanding", priceMultiplier: 1.4, timelineMultiplier: 1.25 },
-    { id: "process-automation", label: "Process Automation", priceMultiplier: 1.1, timelineMultiplier: 1.05 },
-    { id: "ai-saas-product", label: "Smart subscription product", priceMultiplier: 1.65, timelineMultiplier: 1.45 },
-    { id: "custom-ai-integration", label: "Custom smart helper", priceMultiplier: 1.35, timelineMultiplier: 1.2 },
-    { id: "voice-assistant", label: "Voice Assistant", priceMultiplier: 1.3, timelineMultiplier: 1.2 },
-    { id: "data-analytics-ai", label: "Smart reports", priceMultiplier: 1.2, timelineMultiplier: 1.1 },
-    { id: "enterprise-ai", label: "Company-wide smart tools", priceMultiplier: 1.9, timelineMultiplier: 1.6 },
-  ],
-  "mobile-apps": [
-    { id: "ios-app", label: "iOS App", priceMultiplier: 1, timelineMultiplier: 1 },
-    { id: "android-app", label: "Android App", priceMultiplier: 1, timelineMultiplier: 1 },
-    { id: "cross-platform", label: "iPhone and Android app", priceMultiplier: 1.2, timelineMultiplier: 1.1 },
-    { id: "ecommerce-app", label: "E-Commerce App", priceMultiplier: 1.35, timelineMultiplier: 1.2 },
-    { id: "on-demand-app", label: "On-Demand App", priceMultiplier: 1.45, timelineMultiplier: 1.3 },
-    { id: "social-app", label: "Social App", priceMultiplier: 1.55, timelineMultiplier: 1.35 },
-    { id: "fitness-health", label: "Fitness & Health", priceMultiplier: 1.2, timelineMultiplier: 1.1 },
-    { id: "food-delivery", label: "Food Delivery", priceMultiplier: 1.4, timelineMultiplier: 1.25 },
-    { id: "fintech-app", label: "Money and payments app", priceMultiplier: 1.6, timelineMultiplier: 1.4 },
-    { id: "custom-mobile", label: "Custom Mobile App", priceMultiplier: 1.85, timelineMultiplier: 1.55 },
-  ],
-  "cloud-devops": [
-    { id: "cloud-migration", label: "Move to new hosting", priceMultiplier: 1.2, timelineMultiplier: 1.15 },
-    { id: "cicd-pipeline", label: "Safer releases", priceMultiplier: 0.95, timelineMultiplier: 0.9 },
-    { id: "kubernetes", label: "Larger hosting setup", priceMultiplier: 1.35, timelineMultiplier: 1.2 },
-    { id: "serverless", label: "Pay-as-you-grow hosting", priceMultiplier: 1.15, timelineMultiplier: 1.05 },
-    { id: "aws-gcp-setup", label: "Hosting setup", priceMultiplier: 1.1, timelineMultiplier: 1 },
-    { id: "devops-consulting", label: "Launch guidance", priceMultiplier: 0.85, timelineMultiplier: 0.8 },
-    { id: "monitoring-logging", label: "Health monitoring", priceMultiplier: 0.9, timelineMultiplier: 0.85 },
-    { id: "security-hardening", label: "Stronger security", priceMultiplier: 1.1, timelineMultiplier: 1 },
-    { id: "infrastructure-code", label: "Repeatable setup", priceMultiplier: 1.05, timelineMultiplier: 1 },
-    { id: "custom-devops", label: "Custom hosting care", priceMultiplier: 1.5, timelineMultiplier: 1.35 },
-  ],
-};
-
-export const comparisonRows: ComparisonRow[] = [
-  { key: "pages", label: "Pages" },
-  { key: "design", label: "Design" },
-  { key: "responsive", label: "Responsive" },
-  { key: "seo", label: "Search-friendly" },
-  { key: "cms", label: "Easy editing" },
-  { key: "adminPanel", label: "Admin Panel" },
-  { key: "paymentGateway", label: "Online payments" },
-  { key: "authentication", label: "Customer sign-in" },
-  { key: "apiIntegration", label: "Connected tools" },
-  { key: "dashboard", label: "Dashboard" },
-  { key: "analytics", label: "Analytics" },
-  { key: "security", label: "Security" },
-  { key: "performance", label: "Performance" },
-  { key: "hostingSupport", label: "Hosting Support" },
-  { key: "maintenance", label: "Maintenance" },
-  { key: "support", label: "Support" },
-];
-
-const basicFeatures: Record<string, boolean | string> = {
-  pages: "Up to 5",
-  design: "Template-based",
-  responsive: true,
-  seo: "Basic",
-  cms: false,
-  adminPanel: false,
-  paymentGateway: false,
-  authentication: false,
-  apiIntegration: false,
-  dashboard: false,
-  analytics: "Basic",
-  security: "Standard",
-  performance: "Optimized",
-  hostingSupport: "3 months",
-  maintenance: "1 month",
-  support: "Email",
-};
-
-const professionalFeatures: Record<string, boolean | string> = {
-  pages: "Up to 15",
-  design: "Custom",
-  responsive: true,
-  seo: "Advanced",
-  cms: true,
-  adminPanel: true,
-  paymentGateway: true,
-  authentication: true,
-  apiIntegration: "Standard",
-  dashboard: true,
-  analytics: "Advanced",
-  security: "Enhanced",
-  performance: "Premium",
-  hostingSupport: "6 months",
-  maintenance: "3 months",
-  support: "Priority",
-};
-
-const enterpriseFeatures: Record<string, boolean | string> = {
-  pages: "Unlimited",
-  design: "Bespoke",
-  responsive: true,
-  seo: "Enterprise",
-  cms: true,
-  adminPanel: true,
-  paymentGateway: true,
-  authentication: true,
-  apiIntegration: "Custom",
-  dashboard: true,
-  analytics: "Custom",
-  security: "Enterprise-grade",
-  performance: "Maximum",
-  hostingSupport: "12 months",
-  maintenance: "6 months",
-  support: "Dedicated",
-};
-
-export const packageTiers: PackageTier[] = [
-  {
-    id: "basic",
-    name: "Basic",
-    badge: "Budget Friendly",
-    tagline: "Best for startups",
-    highlights: ["Small businesses", "Landing pages", "Simple websites"],
-    priceMultiplier: 1,
-    timelineMultiplier: 1,
-    features: basicFeatures,
-  },
-  {
-    id: "professional",
-    name: "Professional",
-    badge: "Most Popular",
-    tagline: "Recommended",
-    highlights: ["Growing teams", "Custom design", "Full feature set"],
-    priceMultiplier: 1.5,
-    timelineMultiplier: 1.25,
-    popular: true,
-    features: professionalFeatures,
-  },
-  {
-    id: "enterprise",
-    name: "Enterprise",
-    badge: "Enterprise",
-    tagline: "Built for scale",
-    highlights: ["Large organizations", "Custom systems", "Dedicated team", "Priority support"],
-    priceMultiplier: 2,
-    timelineMultiplier: 1.55,
-    features: enterpriseFeatures,
-  },
-];
+export const SERVICE_IDS = services.map((service) => service.id) as ServiceId[];
 
 export function formatINR(amount: number): string {
   return `₹${amount.toLocaleString("en-IN")}`;
 }
 
 export function getService(id: ServiceId) {
-  return services.find((s) => s.id === id);
+  return services.find((service) => service.id === id);
 }
 
 export function getServicePlans(serviceId: ServiceId): ServicePlan[] {
@@ -478,11 +337,11 @@ export function getServicePlans(serviceId: ServiceId): ServicePlan[] {
 }
 
 export function getPlan(serviceId: ServiceId, planId: PlanId) {
-  return getServicePlans(serviceId).find((p) => p.id === planId);
+  return getServicePlans(serviceId).find((plan) => plan.id === planId);
 }
 
 export function isPlanIdForService(serviceId: ServiceId, planId: string): planId is PlanId {
-  return getServicePlans(serviceId).some((p) => p.id === planId);
+  return getServicePlans(serviceId).some((plan) => plan.id === planId);
 }
 
 export function calculateEstimate(serviceId: ServiceId, planId: PlanId) {

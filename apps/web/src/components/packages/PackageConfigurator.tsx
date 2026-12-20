@@ -1,24 +1,24 @@
-"use client";
+﻿"use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { MaterialIcon } from "@/components/home/MaterialIcon";
 import {
-  services,
-  calculateEstimate,
-  buildEstimateUrl,
   buildContactUrl,
+  buildEstimateUrl,
+  calculateEstimate,
   formatINR,
   getServicePlans,
-  type ServiceId,
+  services,
   type PlanId,
+  type Service,
+  type ServiceId,
   type ServicePlan,
 } from "@/data/configurator";
 
 const PRIMARY = "#FF7A00";
-const PRIMARY_HOVER = "#FF9333";
 const SUCCESS = "#22C55E";
 
 function useIsMobile(breakpoint = 768) {
@@ -44,17 +44,11 @@ function ProgressIndicator({
 }) {
   return (
     <div className="mb-10 flex items-center justify-center gap-0 sm:gap-2">
-      {steps.map((step, i) => (
-        <motion.div
-          key={step.label}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: i * 0.08 }}
-          className="flex items-center"
-        >
-          <motion.div
-            className="flex items-center gap-2 rounded-full px-3 py-1.5 sm:px-4 sm:py-2"
-            animate={{
+      {steps.map((step, index) => (
+        <div key={step.label} className="flex items-center">
+          <div
+            className="flex items-center gap-2 rounded-full border px-3 py-1.5 sm:px-4 sm:py-2"
+            style={{
               background:
                 currentStep === step.num
                   ? "rgba(255,122,0,0.12)"
@@ -68,55 +62,59 @@ function ProgressIndicator({
                     ? "rgba(34,197,94,0.3)"
                     : "color-mix(in srgb, var(--c-line) 8%, transparent)",
             }}
-            style={{ border: "1px solid" }}
           >
             <span
               className="flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold"
               style={{
                 background:
-                  currentStep === step.num
-                    ? PRIMARY
-                    : step.done
-                      ? SUCCESS
-                      : "color-mix(in srgb, var(--c-line) 8%, transparent)",
+                  currentStep === step.num ? PRIMARY : step.done ? SUCCESS : "color-mix(in srgb, var(--c-line) 8%, transparent)",
                 color: currentStep === step.num || step.done ? "#090909" : "var(--c-ink-6)",
               }}
             >
-              {step.done && currentStep !== step.num ? (
-                <MaterialIcon name="check" className="!text-[14px]" />
-              ) : (
-                step.num
-              )}
+              {step.done && currentStep !== step.num ? <MaterialIcon name="check" className="!text-[14px]" /> : step.num}
             </span>
-            <span
-              className="hidden text-[12px] font-medium sm:inline"
-              style={{ color: currentStep === step.num ? "var(--c-ink)" : "var(--c-ink-6)" }}
-            >
+            <span className="hidden text-[12px] font-medium sm:inline" style={{ color: currentStep === step.num ? "var(--c-ink)" : "var(--c-ink-6)" }}>
               {step.label}
             </span>
-          </motion.div>
-          {i < steps.length - 1 && (
+          </div>
+          {index < steps.length - 1 && (
             <div
-              className="mx-1 h-px w-6 transition-colors duration-300 sm:mx-2 sm:w-12"
-              style={{
-                background: step.done ? SUCCESS : "color-mix(in srgb, var(--c-line) 8%, transparent)",
-              }}
+              className="mx-1 h-px w-6 sm:mx-2 sm:w-12"
+              style={{ background: step.done ? SUCCESS : "color-mix(in srgb, var(--c-line) 8%, transparent)" }}
             />
           )}
-        </motion.div>
+        </div>
       ))}
     </div>
   );
 }
 
-const SERVICE_HIGHLIGHTS: Record<ServiceId, string[]> = {
-  "web-development": ["Business sites", "Landing pages", "Web apps"],
-  ecommerce: ["Online checkout", "Catalog tools", "Multi-vendor"],
-  saas: ["Sign-in & billing", "Dashboards", "Team access"],
-  "ai-solutions": ["Assistants", "Automation", "Smart reports"],
-  "mobile-apps": ["iPhone & Android", "Push alerts", "App store launch"],
-  "cloud-devops": ["Safe releases", "Monitoring", "After-launch care"],
-};
+function StepHeader({
+  step,
+  title,
+  subtitle,
+  selectedLabel,
+}: {
+  step: number;
+  title: string;
+  subtitle: string;
+  selectedLabel?: string;
+}) {
+  return (
+    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+      <div className="mb-3 flex items-center gap-3">
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl text-[13px] font-bold" style={{ background: "rgba(255,122,0,0.15)", color: PRIMARY }}>
+          {step}
+        </span>
+        {selectedLabel && <span className="rounded-full bg-(--c-surface-2) px-3 py-1 text-[12px] text-(--c-ink-5)">{selectedLabel}</span>}
+      </div>
+      <h2 className="font-[family-name:var(--font-family-display)] text-3xl font-bold tracking-[-0.03em] text-(--c-ink) sm:text-4xl">
+        {title}
+      </h2>
+      <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-(--c-ink-6)">{subtitle}</p>
+    </motion.div>
+  );
+}
 
 function ServiceCard({
   service,
@@ -124,7 +122,7 @@ function ServiceCard({
   onSelect,
   index,
 }: {
-  service: (typeof services)[0];
+  service: Service;
   selected: boolean;
   onSelect: () => void;
   index: number;
@@ -133,228 +131,47 @@ function ServiceCard({
     <motion.article
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.06, duration: 0.45 }}
+      transition={{ delay: index * 0.04, duration: 0.35 }}
       whileHover={{ y: -4 }}
       onClick={onSelect}
       className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[24px] p-6 transition-shadow duration-300"
       style={{
-        background: selected
-          ? "linear-gradient(135deg, rgba(255,122,0,0.12) 0%, var(--c-surface) 60%)"
-          : "color-mix(in srgb, var(--c-surface) 90%, transparent)",
-        border: selected
-          ? `1.5px solid ${PRIMARY}`
-          : "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
-        boxShadow: selected
-          ? "0 0 48px -12px rgba(255,122,0,0.45), 0 24px 48px -24px rgba(0,0,0,0.5)"
-          : "0 8px 32px -16px rgba(0,0,0,0.35)",
+        background: selected ? "linear-gradient(135deg, rgba(255,122,0,0.12) 0%, var(--c-surface) 60%)" : "color-mix(in srgb, var(--c-surface) 90%, transparent)",
+        border: selected ? `1.5px solid ${PRIMARY}` : "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
+        boxShadow: selected ? "0 0 48px -12px rgba(255,122,0,0.45), 0 24px 48px -24px rgba(0,0,0,0.5)" : "0 8px 32px -16px rgba(0,0,0,0.35)",
         backdropFilter: "blur(20px)",
       }}
     >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,122,0,0.08), transparent)",
-        }}
-      />
-
       <div className="relative flex flex-1 flex-col">
         <div className="mb-4 flex items-start justify-between">
-          <div
-            className="flex h-12 w-12 items-center justify-center rounded-2xl"
-            style={{ background: "rgba(255,122,0,0.12)" }}
-          >
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl" style={{ background: "rgba(255,122,0,0.12)" }}>
             <MaterialIcon name={service.icon} className="!text-[24px]" style={{ color: PRIMARY }} />
           </div>
-          <span
-            className="flex h-7 w-7 items-center justify-center rounded-full"
-            style={{
-              background: selected ? PRIMARY : "color-mix(in srgb, var(--c-line) 6%, transparent)",
-            }}
-          >
+          <span className="flex h-7 w-7 items-center justify-center rounded-full" style={{ background: selected ? PRIMARY : "color-mix(in srgb, var(--c-line) 6%, transparent)" }}>
             {selected && <MaterialIcon name="check" className="!text-[16px] text-[#090909]" />}
           </span>
         </div>
 
-        <h3 className="mb-2 font-[family-name:var(--font-family-display)] text-lg font-bold text-(--c-ink) sm:text-xl">
-          {service.title}
-        </h3>
-        <p className="mb-4 text-[13px] leading-relaxed text-(--c-ink-6)">{service.description}</p>
-
-        <div className="mb-5 flex flex-wrap gap-1.5">
-          {SERVICE_HIGHLIGHTS[service.id].map((h) => (
-            <span
-              key={h}
-              className="rounded-lg px-2.5 py-1 text-[11px] font-medium text-(--c-ink-4)"
-              style={{
-                background: "color-mix(in srgb, var(--c-line) 5%, transparent)",
-                border: "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
-              }}
-            >
-              {h}
-            </span>
-          ))}
-        </div>
+        <h3 className="mb-2 font-[family-name:var(--font-family-display)] text-lg font-bold text-(--c-ink) sm:text-xl">{service.title}</h3>
+        <p className="mb-5 text-[13px] leading-relaxed text-(--c-ink-6)">{service.description}</p>
 
         <div className="mt-auto flex items-baseline justify-between border-t border-(--c-line)/[0.08] pt-4">
           <div className="flex items-baseline gap-1.5">
             <span className="text-[10px] uppercase tracking-wider text-(--c-ink-6)">From</span>
-            <span className="font-[family-name:var(--font-family-display)] text-lg font-bold text-(--c-ink)">
-              {formatINR(service.startingPrice)}
-            </span>
+            <span className="font-[family-name:var(--font-family-display)] text-lg font-bold text-(--c-ink)">{formatINR(service.startingPrice)}</span>
           </div>
           <span className="inline-flex items-center gap-1 text-[11px] text-(--c-ink-6)">
-            <MaterialIcon name="schedule" className="!text-[13px]" style={{ color: PRIMARY }} />
-            from {service.baseWeeks} wks
+            <MaterialIcon name="inventory_2" className="!text-[13px]" style={{ color: PRIMARY }} />
+            {service.plans.length} packages
           </span>
-        </div>
-
-        <div className="mt-4 grid grid-cols-[1fr_auto] gap-2">
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onSelect();
-            }}
-            className="flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-semibold transition-all hover:brightness-110 active:scale-[0.98]"
-            style={{
-              background: selected ? "rgba(255,122,0,0.15)" : PRIMARY,
-              color: selected ? PRIMARY : "#090909",
-              border: selected ? `1px solid ${PRIMARY}` : "1px solid transparent",
-              boxShadow: selected ? "none" : "0 8px 24px -10px rgba(255,122,0,0.6)",
-            }}
-          >
-            {selected ? "Selected" : "Configure & price"}
-            <MaterialIcon name={selected ? "check_circle" : "arrow_forward"} className="!text-[16px]" />
-          </button>
-          <Link
-            href={`/contact?service=${service.id}`}
-            onClick={(e) => e.stopPropagation()}
-            className="flex items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-[13px] font-medium text-(--c-ink-3) transition-all hover:border-[#FF7A00]/40 hover:text-(--c-ink)"
-            style={{ borderColor: "color-mix(in srgb, var(--c-line) 14%, transparent)" }}
-            aria-label={`Talk to us about ${service.title}`}
-          >
-            <MaterialIcon name="chat" className="!text-[15px]" />
-            Talk to us
-          </Link>
         </div>
       </div>
     </motion.article>
   );
 }
 
-const PREVIEW_PROJECT_BY_SERVICE: Partial<Record<ServiceId, string>> = {
-  "web-development": "business-website",
-  ecommerce: "fashion-store",
-};
-
-function BuildApproachCard({
-  approach,
-  selected,
-  onSelect,
-  serviceId,
-  index,
-}: {
-  approach: BuildApproach;
-  selected: boolean;
-  onSelect: () => void;
-  serviceId: ServiceId;
-  index: number;
-}) {
-  const previewProject = PREVIEW_PROJECT_BY_SERVICE[serviceId];
-  const previewEstimate = previewProject
-    ? calculateEstimate(serviceId, previewProject, "basic", approach.id)
-    : null;
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.08, duration: 0.4 }}
-      whileHover={{ y: -4 }}
-      onClick={onSelect}
-      className="group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[24px] p-6 text-left sm:p-7"
-      style={{
-        background: selected
-          ? "linear-gradient(135deg, rgba(255,122,0,0.12) 0%, var(--c-surface) 60%)"
-          : "color-mix(in srgb, var(--c-surface) 94%, transparent)",
-        border: selected
-          ? `1.5px solid ${PRIMARY}`
-          : "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
-        boxShadow: selected
-          ? "0 0 40px -12px rgba(255,122,0,0.4)"
-          : "0 8px 32px -16px rgba(0,0,0,0.5)",
-        backdropFilter: "blur(20px)",
-      }}
-    >
-      {approach.savingsLabel && (
-        <span
-          className="absolute right-4 top-4 rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider"
-          style={{ background: "rgba(34,197,94,0.15)", color: SUCCESS }}
-        >
-          {approach.savingsLabel}
-        </span>
-      )}
-
-      <motion.div
-        className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl"
-        style={{ background: "rgba(255,122,0,0.12)" }}
-      >
-        <MaterialIcon name={approach.icon} className="!text-[24px]" style={{ color: PRIMARY }} />
-      </motion.div>
-
-      <h3 className="mb-2 font-[family-name:var(--font-family-display)] text-xl font-bold text-(--c-ink)">
-        {approach.label}
-      </h3>
-      <p className="mb-4 text-[13px] leading-relaxed text-(--c-ink-6)">{approach.description}</p>
-
-      <motion.div className="mb-4 flex flex-wrap gap-1.5">
-        {approach.platforms.map((platform) => (
-          <span
-            key={platform}
-            className="rounded-lg px-2.5 py-1 text-[11px] font-medium text-(--c-ink-4)"
-            style={{ background: "color-mix(in srgb, var(--c-line) 5%, transparent)", border: "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)" }}
-          >
-            {platform}
-          </span>
-        ))}
-      </motion.div>
-
-      {previewEstimate && (
-        <motion.div
-          className="inline-flex items-center gap-2 rounded-xl px-3 py-1.5"
-          style={{ background: "color-mix(in srgb, var(--c-line) 5%, transparent)", border: "1px solid color-mix(in srgb, var(--c-line) 6%, transparent)" }}
-        >
-          <span className="text-[10px] uppercase tracking-wider text-(--c-ink-6)">From</span>
-          <span className="font-[family-name:var(--font-family-display)] text-base font-bold text-(--c-ink)">
-            {previewEstimate.priceFormatted}
-          </span>
-        </motion.div>
-      )}
-
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          onSelect();
-        }}
-        className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-semibold transition-all hover:brightness-110 active:scale-[0.98]"
-        style={{
-          background: selected ? "rgba(255,122,0,0.15)" : PRIMARY,
-          color: selected ? PRIMARY : "#090909",
-          border: selected ? `1px solid ${PRIMARY}` : "1px solid transparent",
-          boxShadow: selected ? "none" : "0 8px 24px -10px rgba(255,122,0,0.6)",
-        }}
-      >
-        {selected ? "Selected" : `Choose ${approach.label}`}
-        <MaterialIcon name={selected ? "check_circle" : "arrow_forward"} className="!text-[16px]" />
-      </button>
-    </motion.article>
-  );
-}
-
-function ProjectTypeChip({
-  label,
+function PlanCard({
+  plan,
   selected,
   onSelect,
   index,
@@ -365,342 +182,55 @@ function ProjectTypeChip({
   index: number;
 }) {
   return (
-    <motion.button
-      type="button"
-      initial={{ opacity: 0, scale: 0.92 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: index * 0.03, duration: 0.3 }}
-      whileHover={{ scale: 1.04, y: -2 }}
-      whileTap={{ scale: 0.97 }}
-      onClick={onSelect}
-      className="relative rounded-2xl px-4 py-3 text-[13px] font-medium transition-all duration-200"
-      style={{
-        background: selected ? "rgba(255,122,0,0.15)" : "color-mix(in srgb, var(--c-surface) 94%, transparent)",
-        border: selected ? `1.5px solid ${PRIMARY}` : "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
-        color: selected ? "var(--c-ink)" : "var(--c-ink-6)",
-        boxShadow: selected ? "0 0 24px -6px rgba(255,122,0,0.4)" : "none",
-        backdropFilter: "blur(12px)",
-      }}
-    >
-      {selected && (
-        <motion.span
-          layoutId="type-indicator"
-          className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full"
-          style={{ background: PRIMARY }}
-        >
-          <MaterialIcon name="check" className="!text-[12px] text-[#090909]" />
-        </motion.span>
-      )}
-      {label}
-    </motion.button>
-  );
-}
-
-function FeatureValue({ value }: { value: boolean | string }) {
-  if (value === true) {
-    return (
-      <motion.span
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ type: "spring", stiffness: 400, damping: 15 }}
-        className="inline-flex h-6 w-6 items-center justify-center rounded-full"
-        style={{ background: "rgba(34,197,94,0.15)", color: SUCCESS }}
-      >
-        <MaterialIcon name="check" className="!text-[14px]" />
-      </motion.span>
-    );
-  }
-  if (value === false) {
-    return (
-      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-(--c-surface-2) text-(--c-ink-9)">
-        <MaterialIcon name="remove" className="!text-[14px]" />
-      </span>
-    );
-  }
-  return (
-    <span className="text-[12px] font-medium text-(--c-ink-3)">{value}</span>
-  );
-}
-
-function PackageCard({
-  pkg,
-  selected,
-  onSelect,
-  estimate,
-  index,
-}: {
-  pkg: (typeof packageTiers)[0];
-  selected: boolean;
-  onSelect: () => void;
-  estimate: { priceFormatted: string; timeline: string };
-  index: number;
-}) {
-  const isPopular = pkg.popular;
-
-  return (
     <motion.article
-      initial={{ opacity: 0, y: 28 }}
+      initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1, duration: 0.5 }}
-      whileHover={{ y: isPopular ? -8 : -4 }}
+      transition={{ delay: index * 0.05, duration: 0.35 }}
+      whileHover={{ y: -5 }}
       onClick={onSelect}
-      className="relative flex cursor-pointer flex-col rounded-[24px] p-6 transition-all duration-300 sm:p-7"
+      className="relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[28px] p-6 transition-all duration-300 sm:p-7"
       style={{
-        background: selected
-          ? "linear-gradient(180deg, rgba(255,122,0,0.1) 0%, var(--c-surface) 40%)"
-          : "color-mix(in srgb, var(--c-surface) 94%, transparent)",
-        border: selected
-          ? `2px solid ${PRIMARY}`
-          : isPopular
-            ? `1.5px solid rgba(255,122,0,0.5)`
-            : "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
-        boxShadow: isPopular
-          ? "0 0 60px -12px rgba(255,122,0,0.35), 0 32px 64px -32px rgba(0,0,0,0.8)"
-          : selected
-            ? "0 0 40px -12px rgba(255,122,0,0.3)"
-            : "0 16px 48px -24px rgba(0,0,0,0.6)",
-        backdropFilter: "blur(20px)",
-        transform: isPopular ? "scale(1.02)" : undefined,
+        background: selected ? "linear-gradient(180deg, rgba(255,122,0,0.14), var(--c-surface))" : "color-mix(in srgb, var(--c-surface) 92%, transparent)",
+        border: selected || plan.popular ? `1.5px solid ${PRIMARY}` : "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
+        boxShadow: selected || plan.popular ? "0 18px 48px -24px rgba(255,122,0,0.55)" : "0 12px 36px -24px rgba(0,0,0,0.45)",
       }}
     >
-      {isPopular && (
-        <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full px-4 py-1 text-[10px] font-bold uppercase tracking-wider"
-          style={{
-            background: `linear-gradient(135deg, ${PRIMARY}, ${PRIMARY_HOVER})`,
-            color: "#090909",
-            boxShadow: "0 4px 20px -4px rgba(255,122,0,0.6)",
-          }}
-        >
-          {plan.badge}
-        </motion.div>
-      )}
-
-      {!isPopular && (
-        <span
-          className="mb-4 inline-flex w-fit rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider"
-          style={{
-            background: "color-mix(in srgb, var(--c-line) 6%, transparent)",
-            color: "var(--c-ink-6)",
-            border: "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
-          }}
-        >
-          {plan.badge}
+      <div className="mb-5 flex items-start justify-between gap-4">
+        <div>
+          <span className="mb-3 inline-flex rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em]" style={{ background: "rgba(255,122,0,0.12)", color: PRIMARY }}>
+            {plan.badge}
+          </span>
+          <h3 className="font-[family-name:var(--font-family-display)] text-2xl font-bold text-(--c-ink)">{plan.name}</h3>
+          <p className="mt-1 text-[13px] text-(--c-ink-6)">{plan.tagline}</p>
+        </div>
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full" style={{ background: selected ? PRIMARY : "color-mix(in srgb, var(--c-line) 6%, transparent)" }}>
+          {selected && <MaterialIcon name="check" className="!text-[16px] text-[#090909]" />}
         </span>
-      )}
-
-      {isPopular && <motion.div className="mb-4 h-3" />}
-
-      <h3 className="font-[family-name:var(--font-family-display)] text-2xl font-bold text-(--c-ink)">
-        {pkg.name}
-      </h3>
-      <p className="mt-1 text-[13px] text-(--c-ink-6)">{pkg.tagline}</p>
-
-      <div className="my-5 rounded-2xl p-4" style={{ background: "var(--c-surface-2)", border: "1px solid color-mix(in srgb, var(--c-line) 6%, transparent)" }}>
-        <p className="font-[family-name:var(--font-family-display)] text-3xl font-bold text-(--c-ink)">
-          {estimate.priceFormatted}
-        </p>
-        <p className="mt-1 text-[12px] text-(--c-ink-6)">
-          <MaterialIcon name="schedule" className="!text-[13px] mr-1 align-middle" style={{ color: PRIMARY }} />
-          {plan.timeline}
-        </p>
       </div>
 
-      <p className="mb-4 text-[12.5px] leading-relaxed text-white/55">{plan.deliverables}</p>
+      <div className="mb-5">
+        <p className="font-[family-name:var(--font-family-display)] text-3xl font-bold tracking-[-0.04em]" style={{ color: PRIMARY }}>
+          {formatINR(plan.price)}
+        </p>
+        <p className="mt-1 text-[12px] text-(--c-ink-6)">{plan.timeline}</p>
+      </div>
 
-      <ul className="mb-6 flex-1 space-y-2">
-        {pkg.highlights.map((h) => (
-          <li key={h} className="flex items-center gap-2 text-[12.5px] text-(--c-ink-4)">
-            <span className="h-1 w-1 rounded-full" style={{ background: PRIMARY }} />
-            {h}
+      <p className="mb-5 text-[13px] leading-relaxed text-(--c-ink-5)">{plan.deliverables}</p>
+
+      <ul className="mb-6 space-y-2.5">
+        {plan.highlights.map((highlight) => (
+          <li key={highlight} className="flex gap-2 text-[13px] text-(--c-ink-4)">
+            <MaterialIcon name="check_circle" className="!text-[16px]" style={{ color: SUCCESS }} />
+            <span>{highlight}</span>
           </li>
         ))}
       </ul>
 
-      <div className="mb-5 grid grid-cols-2 gap-2">
-        <MetaChip icon="cloud" label="Hosting" value={plan.hosting} />
-        <MetaChip icon="support_agent" label="Support" value={plan.support} />
+      <div className="mt-auto grid grid-cols-2 gap-2 border-t border-(--c-line)/[0.08] pt-5 text-[12px] text-(--c-ink-6)">
+        <span>Hosting: <strong className="text-(--c-ink-3)">{plan.hosting}</strong></span>
+        <span>Support: <strong className="text-(--c-ink-3)">{plan.support}</strong></span>
       </div>
-
-      <motion.button
-        type="button"
-        whileTap={{ scale: 0.97 }}
-        className="flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-sm font-semibold transition-colors"
-        style={{
-          background: selected ? PRIMARY : "color-mix(in srgb, var(--c-line) 5%, transparent)",
-          color: selected ? "#090909" : "var(--c-ink)",
-          border: selected ? "none" : "1px solid color-mix(in srgb, var(--c-line) 10%, transparent)",
-          boxShadow: selected ? "0 8px 32px -8px rgba(255,122,0,0.5)" : "none",
-        }}
-        onClick={(e) => {
-          e.stopPropagation();
-          onSelect();
-        }}
-      >
-        <MaterialIcon name={selected ? "check_circle" : "add_circle"} className="!text-[16px]" />
-        {selected ? "Selected" : "Select plan"}
-      </motion.button>
     </motion.article>
-  );
-}
-
-function MetaChip({ icon, label, value }: { icon: string; label: string; value: string }) {
-  return (
-    <div
-      className="rounded-xl px-3 py-2"
-      style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}
-    >
-      <p className="flex items-center gap-1 text-[9px] uppercase tracking-wider text-[#9CA3AF]">
-        <MaterialIcon name={icon} className="!text-[11px]" style={{ color: PRIMARY }} />
-        {label}
-      </p>
-      <p className="mt-0.5 text-[12px] font-medium text-white/80">{value}</p>
-    </div>
-  );
-}
-
-function ComparisonSection({
-  plans,
-  selectedPlan,
-}: {
-  plans: ServicePlan[];
-  selectedPlan: PlanId | null;
-}) {
-  const [expanded, setExpanded] = useState(true);
-
-  const rows = [
-    { key: "price", label: "Price", render: (p: ServicePlan) => formatINR(p.price) },
-    { key: "timeline", label: "Timeline", render: (p: ServicePlan) => p.timeline },
-    { key: "hosting", label: "Hosting", render: (p: ServicePlan) => p.hosting },
-    { key: "support", label: "Support", render: (p: ServicePlan) => p.support },
-    { key: "deliverables", label: "Deliverables", render: (p: ServicePlan) => p.deliverables },
-  ] as const;
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.2 }}
-      className="mt-12 overflow-hidden rounded-[24px]"
-      style={{
-        background: "color-mix(in srgb, var(--c-surface) 92%, transparent)",
-        border: "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
-        backdropFilter: "blur(20px)",
-      }}
-    >
-      <button
-        type="button"
-        onClick={() => setExpanded((v) => !v)}
-        className="flex w-full items-center justify-between px-6 py-5 text-left transition-colors hover:bg-(--c-line)/[0.03]"
-      >
-        <motion.div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em]" style={{ color: `${PRIMARY}cc` }}>
-            Full comparison
-          </p>
-          <h3 className="mt-1 font-[family-name:var(--font-family-display)] text-xl font-bold text-(--c-ink)">
-            Package feature breakdown
-          </h3>
-        </motion.div>
-        <motion.span
-          animate={{ rotate: expanded ? 180 : 0 }}
-          className="flex h-8 w-8 items-center justify-center rounded-xl bg-(--c-surface-2)"
-        >
-          <MaterialIcon name="expand_more" className="!text-[20px] text-(--c-ink-5)" />
-        </motion.span>
-      </button>
-
-      <AnimatePresence initial={false}>
-        {expanded && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-            className="overflow-hidden"
-          >
-            <div className="overflow-x-auto px-4 pb-6 sm:px-6">
-              <table className="w-full min-w-[560px] border-collapse">
-                <thead>
-                  <tr className="border-b border-(--c-line)/[0.08]">
-                    <th className="px-3 py-4 text-left text-[11px] font-semibold uppercase tracking-wider text-(--c-ink-6)">
-                      Feature
-                    </th>
-                    {plans.map((plan) => (
-                      <th
-                        key={plan.id}
-                        className="px-3 py-4 text-center"
-                        style={{
-                          background:
-                            selectedPlan === plan.id
-                              ? "rgba(255,122,0,0.06)"
-                              : plan.popular
-                                ? "rgba(255,122,0,0.03)"
-                                : undefined,
-                        }}
-                      >
-                        <span
-                          className="block text-[13px] font-semibold"
-                          style={{
-                            color: pkg.popular ? PRIMARY : "var(--c-ink)",
-                          }}
-                        >
-                          {plan.name}
-                        </span>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="border-b border-(--c-line)/[0.06] bg-(--c-surface)">
-                    <td className="px-3 py-3 text-[12px] font-medium text-(--c-ink-6)">Price</td>
-                    {packageTiers.map((pkg) => (
-                      <td key={pkg.id} className="px-3 py-3 text-center text-[12px] font-semibold text-(--c-ink)">
-                        {estimates[pkg.id].priceFormatted}
-                      </td>
-                    ))}
-                  </tr>
-                  <tr className="border-b border-(--c-line)/[0.06]">
-                    <td className="px-3 py-3 text-[12px] font-medium text-(--c-ink-6)">Timeline</td>
-                    {packageTiers.map((pkg) => (
-                      <td key={pkg.id} className="px-3 py-3 text-center text-[12px] text-(--c-ink-4)">
-                        {estimates[pkg.id].timeline}
-                      </td>
-                    ))}
-                  </tr>
-                  {comparisonRows.map((row, i) => (
-                    <motion.tr
-                      key={row.key}
-                      initial={{ opacity: 0, x: -8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.02 }}
-                      className={i % 2 === 0 ? "bg-(--c-surface-4)" : ""}
-                    >
-                      <td className="px-3 py-3.5 text-[13px] text-(--c-ink-3)">{row.label}</td>
-                      {packageTiers.map((pkg) => (
-                        <td
-                          key={plan.id}
-                          className="px-3 py-3.5 text-center text-[12px] text-white/70"
-                          style={{
-                            background:
-                              selectedPlan === plan.id ? "rgba(255,122,0,0.04)" : undefined,
-                            fontWeight: row.key === "price" ? 600 : undefined,
-                            color: row.key === "price" ? "#FFFFFF" : undefined,
-                          }}
-                        >
-                          {row.render(plan)}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
   );
 }
 
@@ -724,93 +254,42 @@ function StickySummary({
   contactUrl: string;
 }) {
   return (
-    <motion.div
-      initial={{ y: 100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      exit={{ y: 100, opacity: 0 }}
-      transition={{ type: "spring", stiffness: 300, damping: 30 }}
-      className="fixed bottom-0 left-0 right-0 z-[120]"
-      style={{
-        background: "linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--c-bg) 96%, transparent) 20%)",
-        paddingBottom: "env(safe-area-inset-bottom, 0px)",
-      }}
-    >
-      <div
-        className="mx-auto max-w-[1440px] px-4 pb-4 sm:px-6"
-        style={{
-          paddingLeft: "max(1rem, env(safe-area-inset-left))",
-          paddingRight: "max(1rem, env(safe-area-inset-right))",
-        }}
-      >
-        <div
-          className="flex flex-col gap-4 rounded-[24px] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
-          style={{
-            background: "var(--c-surface)",
-            border: `1px solid rgba(255,122,0,0.25)`,
-            backdropFilter: "blur(24px)",
-            boxShadow: "0 -8px 48px -12px rgba(255,122,0,0.2), 0 24px 48px -24px rgba(0,0,0,0.8)",
-          }}
-        >
-          <motion.div
-            className="grid grid-cols-2 gap-x-6 gap-y-2 sm:flex sm:flex-wrap sm:items-center sm:gap-6"
-            layout
-          >
-            <SummaryItem label="Service" value={serviceTitle} />
-            <SummaryItem label="Package" value={packageName} highlight />
-            <SummaryItem label="Price" value={priceFormatted} highlight large />
+    <motion.div initial={{ y: 100, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 100, opacity: 0 }} transition={{ type: "spring", damping: 25, stiffness: 300 }} className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-4">
+      <div className="mx-auto max-w-5xl overflow-hidden rounded-[24px] border border-(--c-line)/[0.12] bg-(--c-surface)/95 p-4 shadow-2xl backdrop-blur-xl sm:p-5">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.18em]" style={{ color: PRIMARY }}>Selected package</p>
+            <h3 className="mt-1 font-[family-name:var(--font-family-display)] text-xl font-bold text-(--c-ink)">{serviceTitle} - {packageName}</h3>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <SummaryItem label="Price" value={priceFormatted} highlight />
             <SummaryItem label="Timeline" value={timeline} />
             <SummaryItem label="Hosting" value={hosting} />
             <SummaryItem label="Support" value={support} />
-          </motion.div>
+          </div>
 
-          <motion.div className="flex shrink-0 flex-wrap gap-2 sm:gap-3" layout>
-            <Link
-              href={estimateUrl}
-              className="flex flex-1 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition-colors sm:flex-none"
-              style={{
-                background: PRIMARY,
-                color: "#090909",
-                boxShadow: "0 8px 32px -8px rgba(255,122,0,0.5)",
-              }}
-            >
+          <div className="flex shrink-0 flex-wrap gap-2 sm:gap-3">
+            <Link href={estimateUrl} className="flex flex-1 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold transition-colors sm:flex-none" style={{ background: PRIMARY, color: "#090909", boxShadow: "0 8px 32px -8px rgba(255,122,0,0.5)" }}>
               <MaterialIcon name="arrow_forward" className="!text-[16px]" />
               Continue
             </Link>
-            <Link
-              href={contactUrl}
-              className="flex flex-1 items-center justify-center gap-2 rounded-2xl border px-5 py-3 text-sm font-medium text-(--c-ink-3) transition-all hover:border-(--c-line)/20 hover:text-(--c-ink) sm:flex-none"
-              style={{ borderColor: "color-mix(in srgb, var(--c-line) 12%, transparent)" }}
-            >
+            <Link href={contactUrl} className="flex flex-1 items-center justify-center gap-2 rounded-2xl border px-5 py-3 text-sm font-medium text-(--c-ink-3) transition-all hover:border-(--c-line)/20 hover:text-(--c-ink) sm:flex-none" style={{ borderColor: "color-mix(in srgb, var(--c-line) 12%, transparent)" }}>
               <MaterialIcon name="support_agent" className="!text-[16px]" />
               Talk to Expert
             </Link>
-          </motion.div>
+          </div>
         </div>
       </div>
     </motion.div>
   );
 }
 
-function SummaryItem({
-  label,
-  value,
-  highlight,
-  large,
-}: {
-  label: string;
-  value: string;
-  highlight?: boolean;
-  large?: boolean;
-}) {
+function SummaryItem({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
     <div>
       <p className="text-[10px] uppercase tracking-wider text-(--c-ink-6)">{label}</p>
-      <p
-        className={`font-medium ${large ? "text-lg" : "text-[13px]"}`}
-        style={{ color: highlight ? PRIMARY : "var(--c-ink)" }}
-      >
-        {value}
-      </p>
+      <p className="text-[13px] font-medium" style={{ color: highlight ? PRIMARY : "var(--c-ink)" }}>{value}</p>
     </div>
   );
 }
@@ -820,422 +299,101 @@ export function PackageConfigurator() {
   const [serviceId, setServiceId] = useState<ServiceId | null>(null);
   const [planId, setPlanId] = useState<PlanId | null>(null);
   const [mobileStep, setMobileStep] = useState(1);
-
-  const activeStep = serviceId ? 2 : 1;
-
-  const progressSteps = useMemo(
-    () => [
-      { num: 1, label: "Service", done: !!serviceId },
-      { num: 2, label: "Plan", done: !!planId },
-    ],
-    [serviceId, planId],
-  );
-
-  const displayStep = isMobile ? mobileStep : activeStep;
-  const plans = serviceId ? getServicePlans(serviceId) : [];
-  const selectedService = services.find((s) => s.id === serviceId);
-  const selectedPlan = plans.find((p) => p.id === planId);
-
-  const scrollToStep = useCallback((anchor: string) => {
-    window.setTimeout(() => {
-      document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 120);
-  }, []);
-
-  const handleServiceSelect = useCallback((id: ServiceId) => {
-    setServiceId(id);
-    setBuildApproachId(null);
-    setProjectTypeId(null);
-    setPackageId(null);
-    setTypeSearch("");
-    if (isMobile) setMobileStep(2);
-    scrollToStep(serviceNeedsBuildApproach(id) ? "step-build" : "step-type");
-  }, [isMobile, scrollToStep]);
-
-  const handleBuildSelect = useCallback((id: BuildApproachId) => {
-    setBuildApproachId(id);
-    setProjectTypeId(null);
-    setPackageId(null);
-    if (isMobile) setMobileStep(3);
-    scrollToStep("step-type");
-  }, [isMobile, scrollToStep]);
-
-  const handleTypeSelect = useCallback((id: string) => {
-    setProjectTypeId(id);
-    setPackageId(null);
-    if (isMobile) setMobileStep(packageStepNum);
-    scrollToStep("step-package");
-  }, [isMobile, packageStepNum, scrollToStep]);
-
-  const estimates = useMemo(() => {
-    if (!serviceId || !projectTypeId) return null;
-    if (needsBuildApproach && !buildApproachId) return null;
-    return Object.fromEntries(
-      packageTiers.map((pkg) => [
-        pkg.id,
-        calculateEstimate(serviceId, projectTypeId, pkg.id, buildApproachId),
-      ]),
-    ) as Record<PackageTierId, ReturnType<typeof calculateEstimate>>;
-  }, [serviceId, projectTypeId, buildApproachId, needsBuildApproach]);
-
-  const activeEstimate =
-    serviceId && planId ? calculateEstimate(serviceId, planId) : null;
-
-  const showSticky = !!(serviceId && planId && activeEstimate);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const stepVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.4, 0, 0.2, 1] as const } },
-    exit: { opacity: 0, y: -12, transition: { duration: 0.25 } },
-  };
+  const activeStep = serviceId ? 2 : 1;
+  const displayStep = isMobile ? mobileStep : activeStep;
+  const selectedService = services.find((service) => service.id === serviceId);
+  const plans = serviceId ? getServicePlans(serviceId) : [];
+  const selectedPlan = plans.find((plan) => plan.id === planId);
+  const activeEstimate = serviceId && planId ? calculateEstimate(serviceId, planId) : null;
+  const showSticky = !!(serviceId && planId && selectedService && selectedPlan && activeEstimate);
+
+  const progressSteps = useMemo(
+    () => [
+      { num: 1, label: "Service", done: !!serviceId },
+      { num: 2, label: "Package", done: !!planId },
+    ],
+    [serviceId, planId],
+  );
+
+  function handleServiceSelect(id: ServiceId) {
+    setServiceId(id);
+    setPlanId(null);
+    if (isMobile) setMobileStep(2);
+    window.setTimeout(() => document.getElementById("choose-package")?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+  }
+
+  function handlePlanSelect(id: PlanId) {
+    setPlanId(id);
+  }
 
   const showStep = (step: number) => !isMobile || displayStep === step;
-  const planGridClass =
-    plans.length === 2
-      ? "grid items-start gap-6 sm:grid-cols-2 lg:max-w-3xl lg:mx-auto"
-      : "grid items-start gap-6 lg:grid-cols-3 lg:gap-5";
+  const planGridClass = plans.length === 2 ? "grid items-start gap-6 sm:grid-cols-2 lg:mx-auto lg:max-w-4xl" : "grid items-start gap-6 lg:grid-cols-3";
 
   return (
-    <section
-      id="plans"
-      className={`relative scroll-mt-28 pt-4 sm:pt-6 ${showSticky ? "pb-44 sm:pb-48" : "pb-24 sm:pb-32"}`}
-    >
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[600px]"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,122,0,0.08), transparent)",
-        }}
-      />
+    <section id="plans" className={`relative scroll-mt-28 pt-4 sm:pt-6 ${showSticky ? "pb-44 sm:pb-48" : "pb-24 sm:pb-32"}`}>
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[600px]" style={{ background: "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255,122,0,0.08), transparent)" }} />
 
-      <motion.div className="site-container relative">
+      <div className="site-container relative">
         <ProgressIndicator currentStep={displayStep} steps={progressSteps} />
 
         {isMobile && displayStep > 1 && (
-          <motion.button
-            type="button"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            onClick={() => setMobileStep((s) => Math.max(1, s - 1))}
-            className="mb-6 flex items-center gap-1.5 text-[13px] text-(--c-ink-6) transition-colors hover:text-(--c-ink)"
-          >
+          <button type="button" onClick={() => setMobileStep((step) => Math.max(1, step - 1))} className="mb-6 flex items-center gap-1.5 text-[13px] text-(--c-ink-6) transition-colors hover:text-(--c-ink)">
             <MaterialIcon name="arrow_back" className="!text-[16px]" />
             Back
-          </motion.button>
+          </button>
         )}
 
         <AnimatePresence mode="wait">
           {showStep(1) && (
-            <motion.div
-              key="step-1"
-              id="choose-service"
-              variants={stepVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="mb-12 scroll-mt-28"
-            >
-              <StepHeader
-                step={1}
-                title="Choose your service"
-                subtitle="Select the category that best matches your project vision."
-              />
-              <motion.div
-                className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-              >
-                {services.map((service, i) => (
-                  <ServiceCard
-                    key={service.id}
-                    service={service}
-                    selected={serviceId === service.id}
-                    onSelect={() => handleServiceSelect(service.id)}
-                    index={i}
-                  />
-                ))}
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <AnimatePresence>
-          {serviceId && showStep(2) && (
-            <motion.div
-              key="step-build"
-              id="step-build"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
-              className="mb-12 scroll-mt-28"
-            >
-              <StepHeader
-                step={2}
-                title="Choose build approach"
-                subtitle="Ready-made options cost less and launch faster. Custom builds offer full flexibility."
-                selectedLabel={selectedService?.title}
-              />
-              <div className="grid gap-4 sm:grid-cols-2">
-                {buildApproaches.map((approach, i) => (
-                  <BuildApproachCard
-                    key={approach.id}
-                    approach={approach}
-                    serviceId={serviceId}
-                    selected={buildApproachId === approach.id}
-                    onSelect={() => handleBuildSelect(approach.id)}
-                    index={i}
-                  />
+            <motion.div key="choose-service" id="choose-service" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="mb-12 scroll-mt-28">
+              <StepHeader step={1} title="Choose your service" subtitle="Select the category that best matches your project vision." />
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {services.map((service, index) => (
+                  <ServiceCard key={service.id} service={service} selected={serviceId === service.id} onSelect={() => handleServiceSelect(service.id)} index={index} />
                 ))}
               </div>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* STEP — Project Type */}
-        <AnimatePresence>
-          {typeStepReady && showStep(typeStepNum) && (
-            <motion.div
-              key="step-type"
-              id="step-type"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
-              className="mb-12 scroll-mt-28"
-            >
-              <StepHeader
-                step={typeStepNum}
-                title="Choose project type"
-                subtitle={
-                  selectedService
-                    ? `What kind of ${selectedService.title.toLowerCase()} project are you building?`
-                    : ""
-                }
-                selectedLabel={selectedService?.title}
-              />
-
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.15 }}
-                className="mb-5 flex items-center gap-3 rounded-2xl px-4 py-3"
-                style={{
-                  background: "color-mix(in srgb, var(--c-surface) 94%, transparent)",
-                  border: "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
-                  backdropFilter: "blur(12px)",
-                }}
-              >
-                <MaterialIcon name="search" className="!text-[18px] text-(--c-ink-6)" />
-                <input
-                  type="text"
-                  placeholder="Search project types..."
-                  value={typeSearch}
-                  onChange={(e) => setTypeSearch(e.target.value)}
-                  className="flex-1 bg-transparent text-[14px] text-(--c-ink) outline-none placeholder:text-(--c-ink-6)/60"
-                />
-                {typeSearch && (
-                  <button
-                    type="button"
-                    onClick={() => setTypeSearch("")}
-                    className="text-(--c-ink-6) hover:text-(--c-ink)"
-                  >
-                    <MaterialIcon name="close" className="!text-[16px]" />
-                  </button>
-                )}
-              </motion.div>
-
-              <motion.div className="flex flex-wrap gap-2.5 sm:gap-3" layout>
-                {filteredTypes.map((type, i) => (
-                  <ProjectTypeChip
-                    key={type.id}
-                    label={type.label}
-                    selected={projectTypeId === type.id}
-                    onSelect={() => handleTypeSelect(type.id)}
-                    index={i}
-                  />
-                ))}
-                {filteredTypes.length === 0 && (
-                  <p className="py-8 text-center text-[14px] text-(--c-ink-6)">
-                    No project types match your search.
-                  </p>
-                )}
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* STEP — Packages */}
-        <AnimatePresence>
-          {projectTypeId && serviceId && typeStepReady && showStep(packageStepNum) && estimates && (
-            <motion.div
-              key="step-package"
-              id="step-package"
-              className="scroll-mt-28"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
-            >
-              <StepHeader
-                step={packageStepNum}
-                title="Choose your package"
-                subtitle="Three tiers designed for every stage of growth."
-                selectedLabel={selectedProject?.label}
-              />
-
-              <div className="grid items-start gap-6 lg:grid-cols-3 lg:gap-5">
-                {packageTiers.map((pkg, i) => (
-                  <PackageCard
-                    key={pkg.id}
-                    pkg={pkg}
-                    selected={packageId === pkg.id}
-                    onSelect={() => setPackageId(pkg.id)}
-                    estimate={estimates[pkg.id]}
-                    index={i}
-                  />
+        <AnimatePresence mode="wait">
+          {serviceId && selectedService && showStep(2) && (
+            <motion.div key="choose-package" id="choose-package" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="scroll-mt-28">
+              <StepHeader step={2} title="Choose your package" subtitle="Pick the package that fits your scope, timeline, and budget." selectedLabel={selectedService.title} />
+              <div className={planGridClass}>
+                {plans.map((plan, index) => (
+                  <PlanCard key={plan.id} plan={plan} selected={planId === plan.id} onSelect={() => handlePlanSelect(plan.id)} index={index} />
                 ))}
               </div>
-
-              <ComparisonSection
-                selectedPackage={packageId}
-                estimates={estimates}
-              />
-
-              {/* Live estimate preview before package selection */}
-              {!packageId && estimates && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="mt-8 rounded-[24px] p-5 text-center"
-                  style={{
-                    background: "rgba(255,122,0,0.06)",
-                    border: "1px solid rgba(255,122,0,0.15)",
-                  }}
-                >
-                  <p className="text-[13px] text-(--c-ink-6)">
-                    Professional estimate:{" "}
-                    <span className="font-semibold text-(--c-ink)">
-                      {estimates.professional.priceFormatted}
-                    </span>
-                    {" · "}
-                    <span className="text-(--c-ink-3)">{estimates.professional.timeline}</span>
-                  </p>
-                </motion.div>
-              )}
             </motion.div>
           )}
         </AnimatePresence>
-
-        {!isMobile && serviceId && activeStep > 1 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="mt-8 flex flex-wrap gap-3"
-          >
-            <SelectedPill
-              label={selectedService?.title ?? ""}
-              onEdit={() => {
-                setServiceId(null);
-                setPlanId(null);
-                setMobileStep(1);
-              }}
-            />
-          </motion.div>
-        )}
-      </motion.div>
+      </div>
 
       {mounted &&
         createPortal(
           <AnimatePresence>
-            {showSticky &&
-              serviceId &&
-              planId &&
-              activeEstimate &&
-              selectedService &&
-              selectedPlan && (
-                <StickySummary
-                  serviceTitle={selectedService.title}
-                  packageName={selectedPlan.name}
-                  priceFormatted={activeEstimate.priceFormatted}
-                  timeline={activeEstimate.timeline}
-                  hosting={activeEstimate.hosting}
-                  support={activeEstimate.support}
-                  estimateUrl={buildEstimateUrl(serviceId, planId)}
-                  contactUrl={buildContactUrl(serviceId, planId)}
-                />
-              )}
+            {showSticky && serviceId && planId && selectedService && selectedPlan && activeEstimate && (
+              <StickySummary
+                serviceTitle={selectedService.title}
+                packageName={selectedPlan.name}
+                priceFormatted={activeEstimate.priceFormatted}
+                timeline={activeEstimate.timeline}
+                hosting={activeEstimate.hosting}
+                support={activeEstimate.support}
+                estimateUrl={buildEstimateUrl(serviceId, planId)}
+                contactUrl={buildContactUrl(serviceId, planId)}
+              />
+            )}
           </AnimatePresence>,
           document.body,
         )}
     </section>
-  );
-}
-
-function StepHeader({
-  step,
-  title,
-  subtitle,
-  selectedLabel,
-}: {
-  step: number;
-  title: string;
-  subtitle: string;
-  selectedLabel?: string;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="mb-8"
-    >
-      <div className="mb-3 flex items-center gap-3">
-        <span
-          className="flex h-8 w-8 items-center justify-center rounded-xl text-[13px] font-bold"
-          style={{ background: "rgba(255,122,0,0.15)", color: PRIMARY }}
-        >
-          {step}
-        </span>
-        {selectedLabel && (
-          <span
-            className="rounded-full px-3 py-1 text-[11px] font-medium"
-            style={{
-              background: "rgba(255,122,0,0.1)",
-              color: PRIMARY,
-              border: "1px solid rgba(255,122,0,0.2)",
-            }}
-          >
-            {selectedLabel}
-          </span>
-        )}
-      </div>
-      <h2 className="font-[family-name:var(--font-family-display)] text-2xl font-bold text-(--c-ink) sm:text-3xl lg:text-4xl">
-        {title}
-      </h2>
-      <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-(--c-ink-6)">{subtitle}</p>
-    </motion.div>
-  );
-}
-
-function SelectedPill({ label, onEdit }: { label: string; onEdit: () => void }) {
-  return (
-    <motion.button
-      type="button"
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      onClick={onEdit}
-      className="flex items-center gap-2 rounded-full px-4 py-2 text-[12px] font-medium text-(--c-ink-3) transition-colors hover:text-(--c-ink)"
-      style={{
-        background: "color-mix(in srgb, var(--c-surface) 94%, transparent)",
-        border: "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
-      }}
-    >
-      <MaterialIcon name="check_circle" className="!text-[14px]" style={{ color: SUCCESS }} />
-      {label}
-      <MaterialIcon name="edit" className="!text-[13px] text-(--c-ink-6)" />
-    </motion.button>
   );
 }

@@ -158,7 +158,7 @@ export function PackageInquiryForm() {
             {selection.estimate.priceFormatted}
           </h1>
           <p className="mt-3 text-[15px] text-(--c-ink-6)">
-            {selection.pkg.name} package · {selection.estimate.timeline} delivery
+            {selection.plan.name} package · {selection.estimate.timeline} delivery
           </p>
         </div>
 

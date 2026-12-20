@@ -1,4 +1,6 @@
-import { PackagesHub } from "@/components/packages/PackagesHub";
+import { PackageConfigurator } from "@/components/packages/PackageConfigurator";
+import { PackagesCta } from "@/components/packages/PackagesCta";
+import { PackagesHero } from "@/components/packages/PackagesHero";
 
 export const metadata = {
   title: "Packages — Codeebe | Fixed-Price Project Packages",
