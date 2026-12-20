@@ -2,28 +2,68 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { siteConfig } from "@/config/site";
 import { fadeUp, staggerContainer, defaultTransition } from "@/lib/motion";
-import { HeroRequirementWizard } from "./HeroRequirementWizard";
-import { HeroTrustStrip } from "./HeroTrustStrip";
+import { MaterialIcon } from "@/components/home/MaterialIcon";
+import { HeroIdeaBar } from "./HeroIdeaBar";
+import { HeroStage } from "./HeroStage";
 import { LandingBackdrop } from "./LandingBackdrop";
+import { ProjectBriefModal } from "./ProjectBriefModal";
 import { SiteContainer } from "./SiteContainer";
+import { usePreloaderDone } from "./usePreloaderDone";
 import { useReducedMotion } from "./useReducedMotion";
+
+const HERO_PROMISES = [
+  { icon: "payments", title: "Price agreed upfront", text: "No surprise bills later." },
+  { icon: "visibility", title: "Progress every week", text: "See it grow as we build." },
+  { icon: "support_agent", title: "Care after launch", text: "We stay when it goes live." },
+] as const;
+
+function HeroLines() {
+  return (
+    <svg
+      viewBox="0 0 1440 760"
+      preserveAspectRatio="xMidYMid slice"
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      aria-hidden
+    >
+      <g fill="none" stroke="#ff6b00" strokeLinecap="round">
+        <path d="M-40 620 C 260 520, 420 700, 760 560 S 1240 300, 1500 380" strokeOpacity="0.22" strokeWidth="1.4" />
+        <path d="M-40 660 C 300 560, 460 740, 800 600 S 1260 360, 1500 430" strokeOpacity="0.14" strokeWidth="1.2" />
+        <path d="M900 -20 C 980 140, 1180 160, 1260 300 S 1420 520, 1500 520" strokeOpacity="0.16" strokeWidth="1.2" />
+      </g>
+      <g fill="#ff6b00">
+        <circle cx="760" cy="560" r="4" fillOpacity="0.5" />
+        <circle cx="1260" cy="300" r="3" fillOpacity="0.45" />
+      </g>
+    </svg>
+  );
+}
 
 export function HeroPremium() {
   const reduced = useReducedMotion();
+  // Hold the entrance animation until the intro preloader starts lifting.
+  const ready = usePreloaderDone();
   const [modalOpen, setModalOpen] = useState(false);
+  const [idea, setIdea] = useState<string | undefined>();
+  const [projectType, setProjectType] = useState<string | undefined>();
+
+  function launch(nextIdea?: string, nextType?: string) {
+    setIdea(nextIdea);
+    setProjectType(nextType);
+    setModalOpen(true);
+  }
 
   return (
     <section
       id="hero"
-      className="relative isolate w-full overflow-x-clip border-b border-[var(--landing-border-subtle)] bg-[var(--landing-surface-lowest)] pt-36 sm:pt-40 lg:pt-44"
+      className="relative isolate w-full overflow-x-clip border-b border-[var(--landing-border-subtle)] bg-transparent pt-36 sm:pt-40 lg:pt-44"
     >
       <LandingBackdrop glowRight subtle />
+      <HeroLines />
 
-      {/* Fade only under the floating header — keep short so hero card isn't clipped */}
+      {/* Fade only under the floating header — keep short so the hero isn't clipped */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 z-[15] h-24 bg-gradient-to-b from-[var(--landing-surface-lowest)] from-20% via-[var(--landing-surface-lowest)]/70 to-transparent sm:h-28 lg:h-32"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[15] h-24 bg-gradient-to-b from-(--c-bg)/80 from-20% via-(--c-bg)/40 to-transparent sm:h-28 lg:h-32"
         aria-hidden
       />
 
@@ -38,83 +78,86 @@ export function HeroPremium() {
       />
 
       <SiteContainer className="relative z-10 pb-14 pt-4 sm:pb-16 sm:pt-6 lg:pb-24 lg:pt-8">
-        <div className="grid w-full min-w-0 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-14 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,540px)]">
-          {/* Copy — leads on every breakpoint for a clear value prop */}
+        <div className="grid w-full min-w-0 items-center gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,540px)] lg:gap-10 xl:gap-16">
+          {/* Copy */}
           <motion.div
             variants={staggerContainer}
             initial="hidden"
-            animate="visible"
+            animate={ready ? "visible" : "hidden"}
             className="order-1 flex min-w-0 w-full flex-col items-start"
           >
             <motion.p
               variants={fadeUp}
               transition={defaultTransition(reduced)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#ff6b00]/25 bg-[#ff6b00]/8 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#ff8533]"
+              className="inline-flex items-center gap-2 rounded-full border border-(--c-line)/[0.08] bg-(--c-card)/70 px-3.5 py-1.5 text-[13px] font-medium text-(--c-ink-4) shadow-[0_6px_20px_-14px_rgba(120,72,42,0.5)] backdrop-blur"
             >
-              <span
-                className={`h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff6b00] ${reduced ? "" : "animate-pulse"}`}
-                aria-hidden
-              />
-              Project clarity platform
+              <span className="relative flex h-2 w-2" aria-hidden>
+                {!reduced && (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60" />
+                )}
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+              </span>
+              Taking on new projects this month
             </motion.p>
 
             <motion.h1
               variants={fadeUp}
               transition={defaultTransition(reduced)}
-              className="landing-title mt-5 w-full font-[family-name:var(--font-family-ethno)] text-[1.5rem] leading-[1.15] tracking-[0.02em] sm:text-[2.25rem] sm:leading-[1.12] lg:text-[2.75rem] xl:text-[3rem]"
+              className="mt-6 w-full font-[family-name:var(--font-family-display)] text-[2.7rem] font-extrabold leading-[0.98] tracking-[-0.045em] text-(--c-ink) sm:text-[4rem] lg:text-[4rem] xl:text-[4.5rem]"
             >
-              Describe your project.{" "}
-              <span className="bg-gradient-to-br from-[#ffb693] via-[#ff6b00] to-[#ff8533] bg-clip-text text-transparent">
-                Get a clear SRS, quotation, and launch roadmap.
-              </span>
+              Your idea, built properly.{" "}
+              <span className="text-[#ff6b00]">Launched with a plan.</span>
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
               transition={defaultTransition(reduced)}
-                className="landing-muted mt-4 max-w-[52ch] text-base leading-relaxed md:text-lg md:leading-[1.6]"
+              className="mt-6 max-w-[48ch] text-base leading-relaxed text-(--c-ink-5) md:text-lg md:leading-[1.6]"
             >
-              Use the wizard to describe your idea and instantly get an SRS,
-              quotation, and roadmap you can act on.
+              Tell us what you want to build in one line. We&apos;ll show you the price and the
+              timeline before any work begins.
             </motion.p>
 
             <motion.div
               variants={fadeUp}
               transition={defaultTransition(reduced)}
-              className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center"
+              className="mt-8 w-full"
             >
-              <button
-                type="button"
-                onClick={() => setModalOpen(true)}
-                className="inline-flex w-full items-center justify-center rounded-xl bg-[#ff6b00] px-6 py-3.5 text-base font-semibold text-[#1a0a00] shadow-[0_12px_32px_-10px_rgba(255,107,0,0.55)] transition-[background-color,box-shadow,transform] hover:bg-[#ff8533] hover:shadow-[0_14px_36px_-10px_rgba(255,107,0,0.65)] active:scale-[0.98] sm:w-auto sm:px-7"
-              >
-                Start in the wizard
-              </button>
-              <a
-                href={siteConfig.calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="landing-btn-ghost inline-flex w-full items-center justify-center rounded-xl px-6 py-3.5 text-base font-medium sm:w-auto sm:px-7"
-              >
-                Book Consultation
-              </a>
+              <HeroIdeaBar onLaunch={launch} />
             </motion.div>
 
-            <motion.div
+            <motion.ul
               variants={fadeUp}
               transition={defaultTransition(reduced)}
-              className="w-full"
+              className="mt-9 grid w-full gap-4 border-t border-(--c-line)/[0.08] pt-6 sm:grid-cols-3"
             >
-              <HeroTrustStrip />
-            </motion.div>
+              {HERO_PROMISES.map((item) => (
+                <li key={item.title} className="flex items-start gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#ff6b00]/12 text-[#ff6b00]">
+                    <MaterialIcon name={item.icon} className="!text-[19px]" />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-semibold text-(--c-ink)">{item.title}</span>
+                    <span className="mt-0.5 block text-[13px] leading-snug text-(--c-ink-6)">{item.text}</span>
+                  </span>
+                </li>
+              ))}
+            </motion.ul>
           </motion.div>
 
-          {/* Visual — follows the copy on mobile, sits beside it on desktop */}
+          {/* Visual */}
           <div className="order-2 relative z-20 w-full min-w-0 overflow-visible">
-            <HeroRequirementWizard open={modalOpen} onOpenChange={setModalOpen} />
+            <HeroStage />
           </div>
         </div>
       </SiteContainer>
+
+      <ProjectBriefModal
+        open={modalOpen}
+        onClose={() => setModalOpen(false)}
+        initialIdea={idea}
+        initialType={projectType}
+      />
     </section>
   );
 }

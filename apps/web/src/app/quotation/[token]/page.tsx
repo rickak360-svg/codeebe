@@ -33,11 +33,11 @@ function EmptyState({ icon, title, description, cta }: {
 }) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[var(--background)] px-4 text-center">
-      <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/[0.04]">
-        <MaterialIcon name={icon} className="!text-[32px] text-white/30" />
+      <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-(--c-surface-2)">
+        <MaterialIcon name={icon} className="!text-[32px] text-(--c-ink-8)" />
       </span>
-      <h1 className="text-xl font-bold text-white/80">{title}</h1>
-      <p className="max-w-sm text-sm text-white/45">{description}</p>
+      <h1 className="text-xl font-bold text-(--c-line)">{title}</h1>
+      <p className="max-w-sm text-sm text-(--c-ink-6)">{description}</p>
       <a href={cta.href} className="mt-2 rounded-xl bg-[#ff6b00] px-5 py-2.5 text-sm font-semibold text-[#1a0a00] hover:bg-[#ff8533]">
         {cta.label}
       </a>
@@ -48,12 +48,12 @@ function EmptyState({ icon, title, description, cta }: {
 /* ── Card wrapper ───────────────────────────────────────────────────────── */
 function Card({ title, icon, children, className = "" }: { title: string; icon: string; children: React.ReactNode; className?: string }) {
   return (
-    <div className={`rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 ${className}`}>
+    <div className={`rounded-xl border border-(--c-line)/[0.08] bg-(--c-surface) p-5 ${className}`}>
       <div className="mb-4 flex items-center gap-2">
         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#ff6b00]/12">
           <MaterialIcon name={icon} className="!text-[15px] text-[#ff6b00]" />
         </span>
-        <h3 className="text-sm font-semibold text-white/80">{title}</h3>
+        <h3 className="text-sm font-semibold text-(--c-line)">{title}</h3>
       </div>
       {children}
     </div>
@@ -67,8 +67,8 @@ function SectionLabel({ number, label }: { number: string; label: string }) {
       <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#ff6b00] text-[12px] font-bold text-[#1a0a00]">
         {number}
       </span>
-      <h2 className="text-lg font-bold text-white">{label}</h2>
-      <div className="h-px flex-1 bg-white/[0.06]" />
+      <h2 className="text-lg font-bold text-(--c-ink)">{label}</h2>
+      <div className="h-px flex-1 bg-(--c-line)/[0.08]" />
     </div>
   );
 }
@@ -115,11 +115,11 @@ export default function QuotationPage() {
   return (
     <div className="min-h-screen bg-[var(--background)]">
       {/* Sticky header */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[var(--background)]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-(--c-line)/[0.08] bg-[var(--background)]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <BrandLogo variant="header" />
           <div className="flex items-center gap-4">
-            <div className="hidden items-center gap-1.5 text-xs text-white/35 sm:flex">
+            <div className="hidden items-center gap-1.5 text-xs text-(--c-ink-7) sm:flex">
               <MaterialIcon name="schedule" className="!text-[13px]" />
               Expires {fmtDate(data.expiresAt)}
             </div>
@@ -127,7 +127,7 @@ export default function QuotationPage() {
               href={api.quotationPdfUrl(token!)}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-white/60 transition-colors hover:border-white/20 hover:text-white/80"
+              className="flex items-center gap-1.5 rounded-lg border border-(--c-line)/10 px-3 py-1.5 text-xs font-medium text-(--c-ink-4) transition-colors hover:border-(--c-line)/20 hover:text-(--c-ink)"
             >
               <MaterialIcon name="download" className="!text-[14px]" />
               PDF
@@ -143,39 +143,39 @@ export default function QuotationPage() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="overflow-hidden rounded-2xl border border-[#ff6b00]/20 bg-gradient-to-br from-[#1f1209] via-[#150d04] to-[#0d0d0d]"
+          className="overflow-hidden rounded-2xl border border-[#ff6b00]/20 bg-gradient-to-br from-(--c-glow-1) via-(--c-glow-3) to-(--c-bg)"
         >
           <div className="p-6 sm:p-8">
             <div className="mb-1 flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-[#ff6b00]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#ff6b00]">
                 Project Quotation
               </span>
-              <span className="text-xs text-white/30">{fmtDate(data.createdAt)}</span>
+              <span className="text-xs text-(--c-ink-8)">{fmtDate(data.createdAt)}</span>
             </div>
 
-            <h1 className="mb-0.5 text-2xl font-bold text-white sm:text-3xl">{data.projectType}</h1>
-            <p className="mb-6 text-sm text-white/40">{data.fullName} · {estimate.suggestedPackage}</p>
+            <h1 className="mb-0.5 text-2xl font-bold text-(--c-ink) sm:text-3xl">{data.projectType}</h1>
+            <p className="mb-6 text-sm text-(--c-ink-6)">{data.fullName} · {estimate.suggestedPackage}</p>
 
             {/* Price */}
             <div className="mb-6 flex flex-wrap items-end gap-6">
               <div>
-                <p className="mb-1 text-xs text-white/35">Estimated Investment</p>
+                <p className="mb-1 text-xs text-(--c-ink-7)">Estimated Investment</p>
                 <p className="text-4xl font-extrabold leading-none text-[#ff6b00] sm:text-5xl">
                   {fmtInr(estimate.minPrice)}
-                  <span className="text-2xl text-white/40 sm:text-3xl"> – {fmtInr(estimate.maxPrice)}</span>
+                  <span className="text-2xl text-(--c-ink-6) sm:text-3xl"> – {fmtInr(estimate.maxPrice)}</span>
                 </p>
-                <p className="mt-2 text-xs text-white/30">Final cost confirmed after discovery call</p>
+                <p className="mt-2 text-xs text-(--c-ink-8)">Final cost confirmed after discovery call</p>
               </div>
               <div className="flex flex-col gap-2">
-                <div className="flex items-center gap-2 text-sm text-white/55">
+                <div className="flex items-center gap-2 text-sm text-(--c-ink-5)">
                   <MaterialIcon name="schedule" className="!text-[15px] text-[#ff6b00]" />
                   {estimate.timelineLabel}
                 </div>
-                <div className="flex items-center gap-2 text-sm text-white/55">
+                <div className="flex items-center gap-2 text-sm text-(--c-ink-5)">
                   <MaterialIcon name="category" className="!text-[15px] text-[#ff6b00]" />
                   {data.features.length} feature{data.features.length !== 1 ? "s" : ""} selected
                 </div>
-                <div className="flex items-center gap-2 text-sm text-white/55">
+                <div className="flex items-center gap-2 text-sm text-(--c-ink-5)">
                   <MaterialIcon name="code" className="!text-[15px] text-[#ff6b00]" />
                   {srs.techStack.frontend}
                 </div>
@@ -188,7 +188,7 @@ export default function QuotationPage() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="flex items-center gap-2 rounded-xl border border-green-500/30 bg-green-500/10 px-4 py-2.5 text-sm text-green-400"
+                  className="flex items-center gap-2 rounded-xl border border-green-500/30 bg-green-500/10 px-4 py-2.5 text-sm text-green-700 dark:text-green-400"
                 >
                   <MaterialIcon name="check_circle" className="!text-[16px]" />
                   {actionMessage}
@@ -211,7 +211,7 @@ export default function QuotationPage() {
                     type="button"
                     disabled={actionState === "loading" || isInterested}
                     onClick={() => handleAction("interest")}
-                    className="flex items-center gap-2 rounded-xl border border-white/15 px-5 py-2.5 text-sm font-semibold text-white/80 transition-colors hover:border-white/30 disabled:opacity-50"
+                    className="flex items-center gap-2 rounded-xl border border-(--c-line)/15 px-5 py-2.5 text-sm font-semibold text-(--c-line) transition-colors hover:border-(--c-line)/30 disabled:opacity-50"
                   >
                     <MaterialIcon name="thumb_up" className="!text-[15px]" />
                     I'm Interested
@@ -221,7 +221,7 @@ export default function QuotationPage() {
             </div>
 
             {isInterested && actionState !== "done" && (
-              <p className="mt-3 flex items-center gap-1.5 text-xs text-green-400">
+              <p className="mt-3 flex items-center gap-1.5 text-xs text-green-700 dark:text-green-400">
                 <MaterialIcon name="check_circle" className="!text-[13px]" />
                 {data.interestLevel === "meeting_requested"
                   ? "Meeting requested — our team will contact you soon."
@@ -240,7 +240,7 @@ export default function QuotationPage() {
           <div className="space-y-4">
             {/* Overview */}
             <Card title="Project Overview" icon="description">
-              <p className="text-sm leading-relaxed text-white/60">{srs.overview}</p>
+              <p className="text-sm leading-relaxed text-(--c-ink-4)">{srs.overview}</p>
             </Card>
 
             {/* Features + Tech Stack side by side on desktop */}
@@ -249,13 +249,13 @@ export default function QuotationPage() {
                 {data.features.length > 0 ? (
                   <div className="flex flex-wrap gap-2">
                     {data.features.map((f) => (
-                      <span key={f} className="rounded-full border border-[#ff6b00]/25 bg-[#ff6b00]/8 px-3 py-1 text-[11px] text-white/70">
+                      <span key={f} className="rounded-full border border-[#ff6b00]/25 bg-[#ff6b00]/8 px-3 py-1 text-[11px] text-(--c-ink-3)">
                         {f}
                       </span>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-sm text-white/40">Core scope — no extra features selected.</p>
+                  <p className="text-sm text-(--c-ink-6)">Core scope — no extra features selected.</p>
                 )}
               </Card>
 
@@ -263,8 +263,8 @@ export default function QuotationPage() {
                 <div className="space-y-2">
                   {Object.entries(srs.techStack).map(([key, val]) => (
                     <div key={key} className="flex items-start gap-2">
-                      <span className="w-20 shrink-0 pt-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/25">{key}</span>
-                      <span className="text-sm text-white/65">{val}</span>
+                      <span className="w-20 shrink-0 pt-0.5 text-[10px] font-semibold uppercase tracking-wider text-(--c-ink-8)">{key}</span>
+                      <span className="text-sm text-(--c-ink-4)">{val}</span>
                     </div>
                   ))}
                 </div>
@@ -276,8 +276,8 @@ export default function QuotationPage() {
               <Card title="In Scope" icon="task_alt">
                 <ul className="space-y-2">
                   {srs.scope.included.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-white/60">
-                      <MaterialIcon name="check" className="mt-0.5 !text-[13px] shrink-0 text-green-400" />
+                    <li key={i} className="flex items-start gap-2 text-sm text-(--c-ink-4)">
+                      <MaterialIcon name="check" className="mt-0.5 !text-[13px] shrink-0 text-green-700 dark:text-green-400" />
                       {item}
                     </li>
                   ))}
@@ -286,8 +286,8 @@ export default function QuotationPage() {
               <Card title="Out of Scope" icon="remove_circle_outline">
                 <ul className="space-y-2">
                   {srs.scope.outOfScope.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-white/60">
-                      <MaterialIcon name="close" className="mt-0.5 !text-[13px] shrink-0 text-red-400/70" />
+                    <li key={i} className="flex items-start gap-2 text-sm text-(--c-ink-4)">
+                      <MaterialIcon name="close" className="mt-0.5 !text-[13px] shrink-0 text-red-600/70" />
                       {item}
                     </li>
                   ))}
@@ -299,17 +299,17 @@ export default function QuotationPage() {
             <Card title="Functional Requirements" icon="list_alt">
               <div className="space-y-3">
                 {srs.functionalRequirements.map((req) => (
-                  <div key={req.id} className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-3">
+                  <div key={req.id} className="rounded-lg border border-(--c-line)/[0.08] bg-(--c-surface) p-3">
                     <div className="mb-1.5 flex flex-wrap items-center gap-2">
                       <span className="rounded bg-[#ff6b00]/15 px-1.5 py-0.5 font-mono text-[10px] text-[#ff6b00]">{req.id}</span>
-                      <span className="text-sm font-semibold text-white/80">{req.title}</span>
+                      <span className="text-sm font-semibold text-(--c-line)">{req.title}</span>
                       <span className={`ml-auto rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                        req.priority === "High" ? "bg-red-500/15 text-red-400" :
+                        req.priority === "High" ? "bg-red-500/15 text-red-600" :
                         req.priority === "Medium" ? "bg-amber-500/15 text-amber-400" :
-                        "bg-green-500/15 text-green-400"
+                        "bg-green-500/15 text-green-700 dark:text-green-400"
                       }`}>{req.priority}</span>
                     </div>
-                    <p className="text-xs leading-relaxed text-white/45">{req.description}</p>
+                    <p className="text-xs leading-relaxed text-(--c-ink-6)">{req.description}</p>
                   </div>
                 ))}
               </div>
@@ -319,9 +319,9 @@ export default function QuotationPage() {
             <Card title="Non-Functional Requirements" icon="verified_user">
               <div className="grid gap-3 sm:grid-cols-2">
                 {srs.nonFunctionalRequirements.map((nfr, i) => (
-                  <div key={i} className="rounded-lg border border-white/[0.04] bg-white/[0.02] p-3">
+                  <div key={i} className="rounded-lg border border-(--c-line)/[0.06] bg-(--c-surface) p-3">
                     <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[#ff6b00]/70">{nfr.category}</p>
-                    <p className="text-xs leading-relaxed text-white/55">{nfr.requirement}</p>
+                    <p className="text-xs leading-relaxed text-(--c-ink-5)">{nfr.requirement}</p>
                   </div>
                 ))}
               </div>
@@ -332,7 +332,7 @@ export default function QuotationPage() {
               <Card title="What Codeebe Provides" icon="check_circle">
                 <ul className="space-y-2">
                   {estimate.codeebeProvides.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-white/60">
+                    <li key={item} className="flex items-start gap-2 text-sm text-(--c-ink-4)">
                       <MaterialIcon name="check" className="mt-0.5 !text-[14px] shrink-0 text-[#ff6b00]" />
                       {item}
                     </li>
@@ -342,7 +342,7 @@ export default function QuotationPage() {
               <Card title="Pricing Notes" icon="info">
                 <ul className="space-y-2">
                   {estimate.notes.map((note, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-white/55">
+                    <li key={i} className="flex items-start gap-2 text-sm text-(--c-ink-5)">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff6b00]/50" />
                       {note}
                     </li>
@@ -361,17 +361,17 @@ export default function QuotationPage() {
                         {phase.phase}
                       </div>
                       {i < srs.phases.length - 1 && (
-                        <div className="mt-1 w-px flex-1 bg-white/[0.06]" style={{ minHeight: "2rem" }} />
+                        <div className="mt-1 w-px flex-1 bg-(--c-line)/[0.08]" style={{ minHeight: "2rem" }} />
                       )}
                     </div>
                     <div className="pb-5">
                       <div className="mb-1 flex flex-wrap items-baseline gap-2">
-                        <p className="font-semibold text-white/85">{phase.name}</p>
-                        <span className="rounded-full bg-white/[0.05] px-2 py-0.5 text-[10px] text-white/40">{phase.duration}</span>
+                        <p className="font-semibold text-(--c-ink)/85">{phase.name}</p>
+                        <span className="rounded-full bg-(--c-surface-3) px-2 py-0.5 text-[10px] text-(--c-ink-6)">{phase.duration}</span>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {phase.deliverables.map((d) => (
-                          <span key={d} className="rounded border border-white/[0.07] px-2 py-0.5 text-[11px] text-white/45">{d}</span>
+                          <span key={d} className="rounded border border-(--c-line)/[0.1] px-2 py-0.5 text-[11px] text-(--c-ink-6)">{d}</span>
                         ))}
                       </div>
                     </div>
@@ -384,7 +384,7 @@ export default function QuotationPage() {
             <Card title="Final Deliverables" icon="inventory_2">
               <div className="grid gap-2 sm:grid-cols-2">
                 {srs.deliverables.map((d, i) => (
-                  <div key={i} className="flex items-start gap-2 text-sm text-white/60">
+                  <div key={i} className="flex items-start gap-2 text-sm text-(--c-ink-4)">
                     <MaterialIcon name="check_box" className="mt-0.5 !text-[14px] shrink-0 text-[#ff6b00]" />
                     {d}
                   </div>
@@ -396,8 +396,8 @@ export default function QuotationPage() {
             <Card title="Assumptions & Dependencies" icon="lightbulb">
               <ul className="space-y-2">
                 {srs.assumptions.map((a, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-white/55">
-                    <MaterialIcon name="arrow_right" className="mt-0.5 !text-[15px] shrink-0 text-white/25" />
+                  <li key={i} className="flex items-start gap-2 text-sm text-(--c-ink-5)">
+                    <MaterialIcon name="arrow_right" className="mt-0.5 !text-[15px] shrink-0 text-(--c-ink-8)" />
                     {a}
                   </li>
                 ))}
@@ -413,15 +413,15 @@ export default function QuotationPage() {
           <SectionLabel number="2" label="Market Comparison" />
 
           <div className="space-y-4">
-            <p className="text-sm text-white/45">{marketComparison.summary}</p>
+            <p className="text-sm text-(--c-ink-6)">{marketComparison.summary}</p>
 
             {/* Comparison table — what market offers vs Codeebe */}
-            <div className="overflow-hidden rounded-xl border border-white/[0.06]">
+            <div className="overflow-hidden rounded-xl border border-(--c-line)/[0.08]">
               {/* Column headers */}
-              <div className="grid grid-cols-3 border-b border-white/[0.06] bg-white/[0.02]">
+              <div className="grid grid-cols-3 border-b border-(--c-line)/[0.08] bg-(--c-surface)">
                 {marketComparison.competitors.map((c) => (
-                  <div key={c.name} className="border-r border-white/[0.06] p-4 last:border-r-0">
-                    <p className="text-[11px] font-semibold text-white/50">{c.name}</p>
+                  <div key={c.name} className="border-r border-(--c-line)/[0.08] p-4 last:border-r-0">
+                    <p className="text-[11px] font-semibold text-(--c-ink-5)">{c.name}</p>
                   </div>
                 ))}
                 <div className="p-4">
@@ -432,41 +432,41 @@ export default function QuotationPage() {
               </div>
 
               {/* Price row */}
-              <div className="grid grid-cols-3 border-b border-white/[0.06] bg-white/[0.015]">
+              <div className="grid grid-cols-3 border-b border-(--c-line)/[0.08] bg-(--c-surface-4)">
                 {marketComparison.competitors.map((c) => (
-                  <div key={c.name} className="border-r border-white/[0.06] p-4 last:border-r-0">
-                    <p className="text-[10px] text-white/30">Price</p>
-                    <p className="mt-0.5 text-base font-bold text-white/60">{c.priceRange}</p>
+                  <div key={c.name} className="border-r border-(--c-line)/[0.08] p-4 last:border-r-0">
+                    <p className="text-[10px] text-(--c-ink-8)">Price</p>
+                    <p className="mt-0.5 text-base font-bold text-(--c-ink-4)">{c.priceRange}</p>
                   </div>
                 ))}
                 <div className="p-4">
-                  <p className="text-[10px] text-white/30">Price</p>
+                  <p className="text-[10px] text-(--c-ink-8)">Price</p>
                   <p className="mt-0.5 text-base font-bold text-[#ff6b00]">{marketComparison.codeebe.priceRange}</p>
                 </div>
               </div>
 
               {/* Timeline row */}
-              <div className="grid grid-cols-3 border-b border-white/[0.06]">
+              <div className="grid grid-cols-3 border-b border-(--c-line)/[0.08]">
                 {marketComparison.competitors.map((c) => (
-                  <div key={c.name} className="border-r border-white/[0.06] p-4 last:border-r-0">
-                    <p className="text-[10px] text-white/30">Timeline</p>
+                  <div key={c.name} className="border-r border-(--c-line)/[0.08] p-4 last:border-r-0">
+                    <p className="text-[10px] text-(--c-ink-8)">Timeline</p>
                     <p className="mt-0.5 text-xs text-amber-400/70">{c.timeline}</p>
                   </div>
                 ))}
                 <div className="p-4">
-                  <p className="text-[10px] text-white/30">Timeline</p>
-                  <p className="mt-0.5 text-xs text-green-400">{marketComparison.codeebe.timeline}</p>
+                  <p className="text-[10px] text-(--c-ink-8)">Timeline</p>
+                  <p className="mt-0.5 text-xs text-green-700 dark:text-green-400">{marketComparison.codeebe.timeline}</p>
                 </div>
               </div>
 
               {/* What they provide / What we provide */}
               <div className="grid grid-cols-3">
                 {marketComparison.competitors.map((c) => (
-                  <div key={c.name} className="border-r border-white/[0.06] p-4 last:border-r-0">
-                    <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-red-400/60">Drawbacks</p>
+                  <div key={c.name} className="border-r border-(--c-line)/[0.08] p-4 last:border-r-0">
+                    <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-red-600/60">Drawbacks</p>
                     <ul className="space-y-2">
                       {c.gaps.map((g, i) => (
-                        <li key={i} className="flex items-start gap-1.5 text-[11px] leading-snug text-red-400/70">
+                        <li key={i} className="flex items-start gap-1.5 text-[11px] leading-snug text-red-600/70">
                           <MaterialIcon name="close" className="mt-0.5 !text-[11px] shrink-0" />
                           {g}
                         </li>
@@ -475,10 +475,10 @@ export default function QuotationPage() {
                   </div>
                 ))}
                 <div className="bg-[#ff6b00]/[0.04] p-4">
-                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-green-400/70">What we deliver</p>
+                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-green-700 dark:text-green-400/70">What we deliver</p>
                   <ul className="space-y-2">
                     {marketComparison.codeebe.highlights.map((h, i) => (
-                      <li key={i} className="flex items-start gap-1.5 text-[11px] leading-snug text-green-400">
+                      <li key={i} className="flex items-start gap-1.5 text-[11px] leading-snug text-green-700 dark:text-green-400">
                         <MaterialIcon name="check" className="mt-0.5 !text-[11px] shrink-0" />
                         {h}
                       </li>
@@ -492,7 +492,7 @@ export default function QuotationPage() {
             <Card title="Why Choose Codeebe?" icon="star">
               <div className="grid gap-3 sm:grid-cols-2">
                 {marketComparison.whyCodeebe.map((w, i) => (
-                  <div key={i} className="flex items-start gap-2.5 rounded-lg border border-white/[0.05] bg-white/[0.02] p-3 text-sm text-white/65">
+                  <div key={i} className="flex items-start gap-2.5 rounded-lg border border-(--c-line)/[0.07] bg-(--c-surface) p-3 text-sm text-(--c-ink-4)">
                     <MaterialIcon name="arrow_forward" className="mt-0.5 !text-[14px] shrink-0 text-[#ff6b00]" />
                     {w}
                   </div>
@@ -507,10 +507,10 @@ export default function QuotationPage() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.3 }}
-          className="rounded-2xl border border-[#ff6b00]/15 bg-gradient-to-br from-[#1f1209]/60 to-transparent p-6 text-center"
+          className="rounded-2xl border border-[#ff6b00]/15 bg-gradient-to-br from-(--c-glow-1)/60 to-transparent p-6 text-center"
         >
-          <p className="mb-1 text-sm font-semibold text-white/70">Ready to move forward?</p>
-          <p className="mb-5 text-xs text-white/35">Schedule a free 30-minute discovery call — no commitment required.</p>
+          <p className="mb-1 text-sm font-semibold text-(--c-ink-3)">Ready to move forward?</p>
+          <p className="mb-5 text-xs text-(--c-ink-7)">Schedule a free 30-minute discovery call — no commitment required.</p>
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <button
               type="button"
@@ -525,7 +525,7 @@ export default function QuotationPage() {
               href={api.quotationPdfUrl(token!)}
               target="_blank"
               rel="noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/70 transition-colors hover:border-white/30 sm:w-auto"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-(--c-line)/15 px-6 py-3 text-sm font-semibold text-(--c-ink-3) transition-colors hover:border-(--c-line)/30 sm:w-auto"
             >
               <MaterialIcon name="download" className="!text-[15px]" />
               Download PDF

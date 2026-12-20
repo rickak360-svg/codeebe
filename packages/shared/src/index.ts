@@ -1,6 +1,8 @@
 export { createApiClient } from "./api-client";
 export type {
   AdminOverview,
+  CaptureLeadPayload,
+  CaptureLeadResponse,
   CreateLeadPayload,
   CreateLeadResponse,
   EstimateResult,

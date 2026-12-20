@@ -20,7 +20,9 @@ export class AiService {
     const apiKey = process.env.OPENAI_API_KEY;
     this.model = process.env.OPENAI_MODEL ?? 'gpt-4o-mini';
     this.enabled = process.env.AI_ENABLED !== 'false' && !!apiKey;
-    this.client = apiKey ? new OpenAI({ apiKey }) : null;
+    this.client = apiKey
+      ? new OpenAI({ apiKey, timeout: 25_000, maxRetries: 1 })
+      : null;
 
     if (!this.enabled) {
       this.logger.log(

@@ -15,9 +15,9 @@ export const howWeHelp = [
       "Professional sites that build trust and convert visitors into leads.",
   },
   {
-    title: "SaaS MVPs",
+    title: "Subscription products",
     description:
-      "Launch-ready products with auth, dashboards, and scalable foundations.",
+      "Launch-ready products with sign-in, dashboards, and room to grow.",
   },
   {
     title: "Marketplaces",

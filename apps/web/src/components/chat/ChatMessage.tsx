@@ -36,7 +36,7 @@ export function ChatMessage({ message, isLast, onSelectOption, onSubmitContact, 
         transition={{ duration: 0.3 }}
         className="flex justify-center px-4 py-2"
       >
-        <span className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-1.5 text-center text-[11px] text-white/40">
+        <span className="rounded-lg border border-(--c-line)/[0.08] bg-(--c-surface) px-3 py-1.5 text-center text-[11px] text-(--c-ink-6)">
           {message.content}
         </span>
       </motion.div>
@@ -54,8 +54,8 @@ export function ChatMessage({ message, isLast, onSelectOption, onSubmitContact, 
         <div
           className={`rounded-2xl px-4 py-2.5 ${
             isUser
-              ? 'bg-[#ff6b00]/[0.12] text-white shadow-sm'
-              : 'border border-white/[0.06] bg-[#111] text-white/90'
+              ? 'bg-[#ff6b00]/[0.12] text-(--c-ink) shadow-sm'
+              : 'border border-(--c-line)/[0.08] bg-(--c-surface-3) text-(--c-ink)'
           }`}
         >
           <MessageContent content={message.content} mcqOptions={mcqOptions} />
@@ -82,7 +82,7 @@ export function ChatMessage({ message, isLast, onSelectOption, onSubmitContact, 
           </div>
         )}
         
-        <span className="mt-1 px-1 text-[9px] text-white/25">
+        <span className="mt-1 px-1 text-[9px] text-(--c-ink-8)">
           {new Date(message.timestamp).toLocaleTimeString('en-US', {
             hour: 'numeric',
             minute: '2-digit',

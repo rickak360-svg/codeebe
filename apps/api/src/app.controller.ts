@@ -1,4 +1,5 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Header } from '@nestjs/common';
+import { SkipThrottle } from '@nestjs/throttler';
 import { AppService } from './app.service';
 
 @Controller()
@@ -10,6 +11,8 @@ export class AppController {
     return this.appService.getHello();
   }
 
+  @SkipThrottle()
+  @Header('Cache-Control', 'no-store')
   @Get('health')
   getHealth() {
     return this.appService.getHealth();

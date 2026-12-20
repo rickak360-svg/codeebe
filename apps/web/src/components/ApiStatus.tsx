@@ -35,14 +35,14 @@ export function ApiStatus() {
   }
 
   return (
-    <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-4 text-sm dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-4 text-sm dark:border-(--c-line-solid) dark:bg-(--c-surface)">
       <p className="font-medium text-zinc-900 dark:text-zinc-100">
         API connected
       </p>
-      <p className="mt-1 text-zinc-600 dark:text-zinc-400">
+      <p className="mt-1 text-zinc-600 dark:text-(--c-ink-6)">
         Health: {health.status} · {health.service}
       </p>
-      <p className="text-zinc-600 dark:text-zinc-400">{hello.message}</p>
+      <p className="text-zinc-600 dark:text-(--c-ink-6)">{hello.message}</p>
     </div>
   );
 }

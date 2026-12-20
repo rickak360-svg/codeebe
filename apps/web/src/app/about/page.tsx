@@ -6,14 +6,14 @@ import { AboutProcess } from "@/components/about/AboutProcess";
 import { AboutCta } from "@/components/about/AboutCta";
 
 export const metadata = {
-  title: "About Codeebe — Premium Product Engineering Studio",
+  title: "About Codeebe — Product Studio",
   description:
     "Learn who we are, how we work, and why founders choose Codeebe to build their products.",
 };
 
 export default function AboutPage() {
   return (
-    <main className="bg-[#0a0a0a]">
+    <main className="bg-(--c-bg)">
       <AboutHero />
       <AboutStats />
       <AboutMission />

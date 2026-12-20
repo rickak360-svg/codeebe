@@ -1,5 +1,7 @@
 import type { ShowcaseProject as DbProject } from '@prisma/client';
-import type { ShowcaseProject } from './types/project.types';
+import type { PublicShowcaseProject, ShowcaseProject } from './types/project.types';
+
+type PublicProjectRow = PublicShowcaseProject;
 
 export function toShowcaseProject(row: DbProject): ShowcaseProject {
   return {
@@ -22,10 +24,7 @@ export function toShowcaseProject(row: DbProject): ShowcaseProject {
 }
 
 /** Public shape (no admin-only fields). */
-export function toPublicProject(row: DbProject): Omit<
-  ShowcaseProject,
-  'id' | 'published' | 'sortOrder' | 'createdAt' | 'updatedAt'
-> {
+export function toPublicProject(row: PublicProjectRow): PublicShowcaseProject {
   return {
     slug: row.slug,
     name: row.name,

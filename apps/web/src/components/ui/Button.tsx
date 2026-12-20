@@ -14,11 +14,11 @@ const styles: Record<Variant, string> = {
 
     "bg-[#ff6600] text-black shadow-sm hover:bg-[#ff8533] font-semibold",
 
-  secondary: "bg-zinc-100 text-black hover:bg-white font-semibold",
+  secondary: "bg-zinc-100 text-black hover:bg-(--c-card) font-semibold",
 
   outline:
 
-    "border border-zinc-500 bg-zinc-900/70 text-white hover:border-[#ff6600]/60 hover:bg-[#ff6600]/10",
+    "border border-zinc-500 bg-(--c-surface) text-(--c-ink) hover:border-[#ff6600]/60 hover:bg-[#ff6600]/10",
 
 };
 

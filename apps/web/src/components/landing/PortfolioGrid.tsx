@@ -78,12 +78,12 @@ function ViewToggle({
     `inline-flex h-9 w-9 items-center justify-center rounded-full transition ${
       active
         ? "bg-[#ff6b00]/15 text-[#ff6b00] ring-1 ring-[#ff6b00]/30"
-        : "text-white/45 hover:bg-white/[0.05] hover:text-white/75"
+        : "text-(--c-ink-6) hover:bg-(--c-line)/[0.04] hover:text-(--c-ink)"
     }`;
 
   return (
     <div
-      className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1"
+      className="flex items-center gap-1 rounded-full border border-(--c-line)/10 bg-(--c-surface) p-1"
       role="group"
       aria-label="Portfolio view"
     >
@@ -144,7 +144,7 @@ function MobileSimpleCarousel({ projects }: { projects: Project[] }) {
           </div>
         ))}
       </div>
-      <p className="mt-3 px-5 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-white/30">
+      <p className="mt-3 px-5 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-(--c-ink-8)">
         Swipe to browse projects
       </p>
     </div>
@@ -424,11 +424,19 @@ export function PortfolioGrid({ projects }: { projects: Project[] }) {
     <section id="portfolio" className="landing-section-gap relative z-10 isolate scroll-mt-28">
       <div className="site-container">
         <Reveal className="mb-8 flex flex-col gap-5 md:mb-12 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#ff6b00]">Case studies</p>
-            <h2 className="landing-title mt-3 font-[family-name:var(--font-family-display)] text-3xl font-bold sm:text-4xl">
-              Products we&apos;ve engineered
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-(--c-accent-ink)">
+              <span className="h-[7px] w-[7px] rounded-full bg-[#ff6b00]" aria-hidden />
+              Selected work
+            </p>
+            <h2 className="mt-4 font-[family-name:var(--font-family-display)] text-[2.3rem] font-extrabold leading-[1] tracking-[-0.04em] text-(--c-ink) sm:text-5xl lg:text-[3.6rem]">
+              Real products.
+              <br />
+              <span className="text-[#ff6b00]">Real businesses.</span>
             </h2>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-(--c-ink-5) sm:text-lg">
+              A few things we&apos;ve launched recently — each one built around how its customers actually shop and book.
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 self-start sm:gap-4 md:self-auto">
@@ -441,7 +449,7 @@ export function PortfolioGrid({ projects }: { projects: Project[] }) {
                   aria-label="Previous projects"
                   disabled={!canLoop}
                   onClick={() => scrollByCard("prev")}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/70 transition hover:border-[#ff6b00]/40 hover:text-[#ff6b00] disabled:pointer-events-none disabled:opacity-30"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--c-line)/10 bg-(--c-surface) text-(--c-ink-3) transition hover:border-[#ff6b00]/40 hover:text-[#ff6b00] disabled:pointer-events-none disabled:opacity-30"
                 >
                   <MaterialIcon name="arrow_back" className="!text-[18px]" />
                 </button>
@@ -450,7 +458,7 @@ export function PortfolioGrid({ projects }: { projects: Project[] }) {
                   aria-label="Next projects"
                   disabled={!canLoop}
                   onClick={() => scrollByCard("next")}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/70 transition hover:border-[#ff6b00]/40 hover:text-[#ff6b00] disabled:pointer-events-none disabled:opacity-30"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--c-line)/10 bg-(--c-surface) text-(--c-ink-3) transition hover:border-[#ff6b00]/40 hover:text-[#ff6b00] disabled:pointer-events-none disabled:opacity-30"
                 >
                   <MaterialIcon name="arrow_forward" className="!text-[18px]" />
                 </button>

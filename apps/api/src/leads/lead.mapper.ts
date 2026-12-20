@@ -1,7 +1,46 @@
 import type { Lead as DbLead } from '@prisma/client';
 import type { EstimateResult, Lead } from './types/lead.types';
 
-export function toLead(row: DbLead): Lead {
+export const LEAD_LIST_SELECT = {
+  id: true,
+  fullName: true,
+  email: true,
+  phone: true,
+  companyName: true,
+  projectType: true,
+  description: true,
+  features: true,
+  timeline: true,
+  budgetRange: true,
+  source: true,
+  status: true,
+  score: true,
+  scoreLabel: true,
+  createdAt: true,
+  estimate: true,
+} as const;
+
+type LeadListRow = Pick<
+  DbLead,
+  | 'id'
+  | 'fullName'
+  | 'email'
+  | 'phone'
+  | 'companyName'
+  | 'projectType'
+  | 'description'
+  | 'features'
+  | 'timeline'
+  | 'budgetRange'
+  | 'source'
+  | 'status'
+  | 'score'
+  | 'scoreLabel'
+  | 'createdAt'
+  | 'estimate'
+>;
+
+export function toLead(row: LeadListRow): Lead {
   return {
     id: row.id,
     fullName: row.fullName,

@@ -7,7 +7,16 @@ export class PrismaService
   implements OnModuleInit, OnModuleDestroy
 {
   async onModuleInit() {
-    await this.$connect();
+    try {
+      await this.$connect();
+    } catch (error) {
+      // Keep the process alive so Railway health checks do not restart-loop
+      // while Neon is waking or briefly unreachable.
+      console.error(
+        '[prisma] initial connect failed; API will retry on demand:',
+        (error as Error).message,
+      );
+    }
   }
 
   async onModuleDestroy() {

@@ -11,40 +11,40 @@ const cards = [
   {
     id: "saas",
     size: "wide",          // col-span-2
-    label: "SaaS Platforms",
+    label: "Subscription products",
     icon: "layers",
     accent: "#ff6b00",
     stat: "50+",
     statLabel: "products shipped",
     description:
-      "Multi-tenant architectures with billing, dashboards, and APIs built for long-term scale.",
-    tags: ["Next.js", "NestJS", "PostgreSQL"],
+      "Customer accounts, subscriptions, and dashboards your team can run without fuss.",
+    tags: ["Accounts", "Subscriptions", "Dashboards"],
     glow: "rgba(255,107,0,0.18)",
   },
   {
     id: "ai",
     size: "tall",          // row-span-2
-    label: "AI & Automation",
+    label: "Smart helpers",
     icon: "smart_toy",
     accent: "#a259ff",
     stat: "10×",
     statLabel: "ops efficiency",
     description:
-      "LLM workflows, internal copilots, and integrations that remove repetitive operational work at scale.",
-    tags: ["OpenAI", "LangChain", "Redis"],
+      "Helpful assistants and automations that take repetitive work off your team.",
+    tags: ["Smart replies", "Sorting", "Reminders"],
     glow: "rgba(162,89,255,0.18)",
   },
   {
     id: "cloud",
     size: "normal",
-    label: "Cloud Infrastructure",
+    label: "Reliable hosting",
     icon: "cloud",
     accent: "#22d3ee",
     stat: "99.9%",
-    statLabel: "uptime SLA",
+    statLabel: "reliable uptime",
     description:
-      "AWS-ready deployments, CI/CD pipelines, and cost-aware architecture from day one.",
-    tags: ["AWS", "Docker", "Terraform"],
+      "A steady home for your product, with safe launches and costs you can understand.",
+    tags: ["Hosting", "Safe launches", "Clear costs"],
     glow: "rgba(34,211,238,0.15)",
   },
   {
@@ -56,8 +56,8 @@ const cards = [
     stat: "2-sided",
     statLabel: "vendor ready",
     description:
-      "Listings, payments, vendor tools, and trust-focused UX for thriving two-sided ecosystems.",
-    tags: ["Stripe", "React", "Node.js"],
+      "Listings, payments, and seller tools for marketplaces where buyers and sellers meet.",
+    tags: ["Listings", "Payments", "Seller tools"],
     glow: "rgba(52,211,153,0.15)",
   },
   {
@@ -69,8 +69,8 @@ const cards = [
     stat: "3-week",
     statLabel: "launch sprint",
     description:
-      "High-converting landing pages, CMS setups, and brand-aligned digital presences.",
-    tags: ["Next.js", "WordPress", "Tailwind"],
+      "Brand pages that look considered, load quickly, and stay easy for your team to update.",
+    tags: ["Brand pages", "Easy updates", "Fast loading"],
     glow: "rgba(244,114,182,0.15)",
   },
   {
@@ -82,8 +82,8 @@ const cards = [
     stat: "Real-time",
     statLabel: "reporting panels",
     description:
-      "Internal tools and live analytics that turn raw data into actionable decisions.",
-    tags: ["React", "Recharts", "PostgreSQL"],
+      "Internal tools and live reports that turn everyday numbers into clear decisions.",
+    tags: ["Live reports", "Team tools", "Clear numbers"],
     glow: "rgba(251,191,36,0.15)",
   },
 ] as const;
@@ -185,7 +185,7 @@ function BentoCard({
           {card.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full px-3 py-0.5 font-mono text-xs font-medium"
+              className="rounded-full px-3 py-0.5 text-xs font-medium"
               style={{
                 background: card.accent + "18",
                 color: card.accent,
@@ -213,14 +213,14 @@ function BentoCard({
 function SectionHeader() {
   return (
     <Reveal className="mb-12 max-w-2xl">
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#ff6b00]">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ff6b00]">
         What we build
       </p>
       <h2 className="landing-title mt-3 font-[family-name:var(--font-family-display)] text-3xl font-bold sm:text-4xl lg:text-5xl">
         Services at a glance
       </h2>
       <p className="landing-lead mt-4 opacity-70">
-        From MVPs to enterprise platforms. Pick a surface, we&apos;ll engineer it right.
+        From a first launch to a growing product. Tell us what you need, and we will shape it with care.
       </p>
     </Reveal>
   );

@@ -6,14 +6,14 @@ import { ServicesFaq } from "@/components/services/ServicesFaq";
 import { ServicesCta } from "@/components/services/ServicesCta";
 
 export const metadata = {
-  title: "Services — Codeebe | Product Engineering Studio",
+  title: "Services — Codeebe | Product Studio",
   description:
-    "End-to-end product engineering — SaaS, AI workflows, e-commerce, mobile apps, WordPress, and custom full-stack development.",
+    "Web apps, smart helpers, online stores, mobile apps, and websites your team can update.",
 };
 
 export default function ServicesPage() {
   return (
-    <main className="bg-[#0a0a0a]">
+    <main className="bg-(--c-bg)">
       <ServicesHero />
       <ServicesGrid />
       <ServicesTechStack />

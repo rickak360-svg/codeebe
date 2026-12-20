@@ -6,10 +6,43 @@ import {
   IsNotEmpty,
   IsOptional,
   IsString,
+  IsUUID,
   MaxLength,
 } from 'class-validator';
 
+/** Step 1 of the project-brief modal: contact details only. */
+export class CaptureLeadDto {
+  /** Present when the visitor goes back and edits their contact details. */
+  @IsOptional()
+  @IsUUID()
+  leadId?: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(120)
+  fullName!: string;
+
+  @IsEmail()
+  @MaxLength(160)
+  email!: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(30)
+  phone!: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(160)
+  companyName?: string;
+}
+
 export class CreateLeadDto {
+  /** Lead created by step 1 (capture); completed in place instead of duplicated. */
+  @IsOptional()
+  @IsUUID()
+  leadId?: string;
+
   @IsString()
   @IsNotEmpty()
   @MaxLength(120)

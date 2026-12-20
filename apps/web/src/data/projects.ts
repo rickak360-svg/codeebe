@@ -14,67 +14,33 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "cricrumble",
-    name: "CricRumble",
-    category: "Sports / Gaming Platform",
+    slug: "sona-paisa",
+    name: "Sona Paisa",
+    category: "Finance / Loans",
     shortDescription:
-      "Cricket-focused engagement platform with live updates, contests, and community features.",
-    techStack: ["Next.js", "Node.js", "PostgreSQL", "Redis"],
+      "Loan and insurance website where people compare offers, check eligibility and apply online.",
+    techStack: ["Loan calculator", "Bank comparison", "Online applications"],
     overview:
-      "CricRumble is a cricket fan engagement product designed to keep users active around matches, leagues, and fantasy-style interactions.",
+      "Sona Paisa is a financial services website (sonapaisa.com) covering personal, vehicle, home and gold loans, credit cards and insurance, with tools to compare banks and plan repayments.",
     problemSolved:
-      "Fans needed a single destination for match context, participation, and real-time engagement instead of scattered social feeds.",
+      "People looking for a loan had to visit many bank sites to compare rates, check what they qualify for and gather the right documents. Sona Paisa brings all of that into one clear place.",
     keyFeatures: [
-      "Live match widgets",
-      "User profiles & leaderboards",
-      "Contest participation",
-      "Admin content management",
-      "Notification-ready architecture",
+      "Loan and insurance categories on one page",
+      "Side-by-side bank loan comparison",
+      "Loan calculator with monthly repayment preview",
+      "Step-by-step guide from eligibility to approval",
+      "Eligibility check and document checklist",
+      "Talk-to-an-expert contact and quick apply",
     ],
     businessValue:
-      "Increased session time and repeat visits through structured engagement loops around cricket events.",
-    costRange: "₹3,00,000 – ₹8,00,000",
+      "A clearer path from browsing to applying, so more visitors turn into loan and insurance enquiries.",
+    costRange: "On request",
     screenshots: [
-      "/projects/cricrumble/01-homepage-match-feed.png",
-      "/projects/cricrumble/02-choose-champion-onboarding.png",
-      "/projects/cricrumble/03-forge-identity-onboarding.png",
-      "/projects/cricrumble/04-dashboard-arena-festival.png",
-      "/projects/cricrumble/05-battles-lobby.png",
-      "/projects/cricrumble/06-community-dashboard.png",
-      "/projects/cricrumble/07-live-match-scorecard.png",
-      "/projects/cricrumble/08-live-scoreboard.png",
-    ],
-  },
-  {
-    slug: "influventure",
-    name: "Influventure",
-    category: "Influencer / Campaign Platform",
-    shortDescription:
-      "Platform connecting brands with influencers for campaign discovery and collaboration.",
-    techStack: ["React", "NestJS", "PostgreSQL", "AWS"],
-    overview:
-      "Influventure streamlines influencer marketing workflows from discovery to campaign tracking.",
-    problemSolved:
-      "Brands struggled to coordinate influencer outreach, deliverables, and reporting in spreadsheets and DMs.",
-    keyFeatures: [
-      "Influencer profiles",
-      "Campaign listings",
-      "Brand dashboards",
-      "Application workflows",
-      "Analytics summaries",
-    ],
-    businessValue:
-      "Faster campaign launches and clearer ROI visibility for marketing teams.",
-    costRange: "₹2,50,000 – ₹7,00,000",
-    screenshots: [
-      "/projects/influventure/01-homepage-hero.png",
-      "/projects/influventure/02-campaign-visuals-hero.png",
-      "/projects/influventure/03-authenticity-signals.png",
-      "/projects/influventure/04-platform-infrastructure.png",
-      "/projects/influventure/05-trust-payments-compliance.png",
-      "/projects/influventure/06-create-account.png",
-      "/projects/influventure/07-buyer-dashboard.png",
-      "/projects/influventure/08-category-marketplace.png",
+      "/projects/sona-paisa/01-homepage-hero.png",
+      "/projects/sona-paisa/02-loans-insurance.jpg",
+      "/projects/sona-paisa/03-loan-comparison.png",
+      "/projects/sona-paisa/04-how-it-works.png",
+      "/projects/sona-paisa/05-loan-calculator.png",
     ],
   },
   {
@@ -102,102 +68,6 @@ export const projects: Project[] = [
       "/projects/scanpubs/01-homepage-hero.png",
       "/projects/scanpubs/02-blog-page.png",
       "/projects/scanpubs/03-testimonials-page.png",
-    ],
-  },
-  {
-    slug: "shubh-safar-car-rental",
-    name: "Shubh Safar Car Rental",
-    category: "Booking / Rental",
-    shortDescription:
-      "Car rental booking website with fleet showcase, inquiries, and admin-friendly content.",
-    techStack: ["NextJs", "NodeJs", "Neondb", "Redis"],
-    overview:
-      "Shubh Safar presents rental fleets online and captures booking inquiries with a trustworthy brand experience.",
-    problemSolved:
-      "Manual phone-only bookings limited reach and made fleet availability hard to communicate.",
-    keyFeatures: [
-      "Fleet catalog",
-      "Booking inquiry forms",
-      "Location & pricing pages",
-      "SEO-ready structure",
-      "Mobile-responsive UI",
-    ],
-    businessValue:
-      "More qualified inbound leads and 24/7 visibility for rental services.",
-    costRange: "₹60,000 – ₹2,00,000",
-    screenshots: [
-      "/projects/shubh-safar-car-rental/01-homepage-booking-hero.png",
-      "/projects/shubh-safar-car-rental/02-fleet-page.png",
-      "/projects/shubh-safar-car-rental/03-fleet-grid.png",
-      "/projects/shubh-safar-car-rental/04-travel-comfort-hero.png",
-      "/projects/shubh-safar-car-rental/05-how-it-works.png",
-      "/projects/shubh-safar-car-rental/06-book-now-contact.png",
-      "/projects/shubh-safar-car-rental/07-car-owner-partnership.png",
-      "/projects/shubh-safar-car-rental/08-partnership-steps.png",
-    ],
-  },
-  {
-    slug: "weboku-agency",
-    name: "Weboku Agency",
-    category: "Agency Website",
-    shortDescription:
-      "Premium agency portfolio site showcasing services, work, and lead capture.",
-    techStack: ["Next.js", "Tailwind CSS", "CMS-ready"],
-    overview:
-      "Weboku Agency’s site positions the brand as a modern digital partner with clear service positioning.",
-    problemSolved:
-      "The agency needed a credible web presence that converts visitors into consultation requests.",
-    keyFeatures: [
-      "Service pages",
-      "Portfolio grid",
-      "Contact & CTA flows",
-      "Performance-optimized pages",
-      "Brand-focused design system",
-    ],
-    businessValue:
-      "Stronger inbound pipeline and improved trust during sales conversations.",
-    costRange: "₹25,000 – ₹80,000",
-    screenshots: [
-      "/projects/weboku-agency/01-homepage-hero.png",
-      "/projects/weboku-agency/02-meta-google-ads-hero.png",
-      "/projects/weboku-agency/03-proven-results-case-study.png",
-      "/projects/weboku-agency/04-case-studies-section.png",
-      "/projects/weboku-agency/05-digital-marketing-process.png",
-      "/projects/weboku-agency/06-growth-strategy-engine.png",
-      "/projects/weboku-agency/07-portfolio-page.png",
-      "/projects/weboku-agency/08-blog-page.png",
-    ],
-  },
-  {
-    slug: "era-digiti",
-    name: "Era Digiti",
-    category: "Digital Marketing Agency",
-    shortDescription:
-      "Digital marketing agency portfolio showcasing services, case work, and lead capture.",
-    techStack: ["WordPress", "Custom Theme", "PHP", "SEO"],
-    overview:
-      "Era Digiti is a digital marketing agency portfolio built to present services, credibility signals, and completed work in a polished brand experience.",
-    problemSolved:
-      "The agency needed a professional web presence that communicates expertise across SEO, social, and design while converting visitors into inquiries.",
-    keyFeatures: [
-      "Service & solutions pages",
-      "About and trust metrics",
-      "Project portfolio grid",
-      "Newsletter signup",
-      "Mobile-responsive UI",
-    ],
-    businessValue:
-      "Stronger brand positioning and a clearer path from discovery to consultation requests.",
-    costRange: "₹25,000 – ₹80,000",
-    screenshots: [
-      "/projects/era-digiti/01-homepage-hero.png",
-      "/projects/era-digiti/02-about-us.png",
-      "/projects/era-digiti/03-stats-banner.png",
-      "/projects/era-digiti/04-services-overview.png",
-      "/projects/era-digiti/05-solutions-grid.png",
-      "/projects/era-digiti/06-service-page-hero.png",
-      "/projects/era-digiti/07-projects-portfolio.png",
-      "/projects/era-digiti/08-newsletter.png",
     ],
   },
   {
@@ -289,14 +159,8 @@ export const projects: Project[] = [
       "Faster lead capture and clearer conversion paths for loan products up to ₹50 lakhs.",
     costRange: "₹50,000 – ₹1,50,000",
     screenshots: [
-      "/projects/paisa-solutions/01-homepage-loan-hero.png",
-      "/projects/paisa-solutions/02-why-choose-us.png",
-      "/projects/paisa-solutions/03-loan-products.png",
-      "/projects/paisa-solutions/04-personal-loan-options.png",
-      "/projects/paisa-solutions/05-application-steps.png",
-      "/projects/paisa-solutions/06-about-us.png",
-      "/projects/paisa-solutions/07-impact-stats.png",
-      "/projects/paisa-solutions/08-credit-score-tips.png",
+      "/projects/paisa-solutions/09-new-homepage-hero.jpg",
+      "/projects/paisa-solutions/10-new-loan-products.jpg",
     ],
   },
   {

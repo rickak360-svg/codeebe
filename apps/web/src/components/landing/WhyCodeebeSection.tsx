@@ -18,7 +18,7 @@ export function WhyCodeebeSection() {
         <Reveal className="mb-14 text-center md:mx-auto md:max-w-2xl">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#ff6b00]">Why Codeebe</p>
           <h2 className="landing-title mt-3 font-[family-name:var(--font-family-display)] text-3xl font-bold sm:text-4xl">
-            Built for founders who need a real engineering partner
+            Built for founders who need a steady product partner
           </h2>
         </Reveal>
 

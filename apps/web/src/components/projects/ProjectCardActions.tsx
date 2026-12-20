@@ -28,7 +28,7 @@ export function ProjectCardActions({
 
   const buttonClass = isLanding
     ? "inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-[var(--landing-muted)] transition-all hover:gap-2 hover:text-[#ff6b00]"
-    : "inline-flex items-center gap-1 text-sm font-medium text-zinc-400 transition hover:text-[#ff6600]";
+    : "inline-flex items-center gap-1 text-sm font-medium text-(--c-ink-6) transition hover:text-[#ff6600]";
 
   return (
     <>

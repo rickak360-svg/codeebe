@@ -17,18 +17,18 @@ const NAV_LINKS = [
 ];
 
 const SERVICE_LINKS = [
-  { label: "SaaS Product Development", href: "/services" },
-  { label: "AI & Automation Systems",  href: "/services" },
-  { label: "Marketplace Platforms",    href: "/services" },
-  { label: "WordPress & Websites",     href: "/services" },
-  { label: "Cloud Infrastructure",     href: "/services" },
-  { label: "Data Dashboards",          href: "/services" },
+  { label: "Web applications",         href: "/services" },
+  { label: "E-commerce stores",        href: "/services" },
+  { label: "Business websites",        href: "/services" },
+  { label: "iPhone & Android apps",    href: "/services" },
+  { label: "AI chatbots & automation", href: "/services" },
+  { label: "Integrations",             href: "/services" },
 ];
 
 const TECH = [
-  "Next.js", "React", "Node.js", "NestJS",
-  "TypeScript", "PostgreSQL", "Redis", "Prisma",
-  "AWS", "Vercel", "Docker", "Tailwind CSS",
+  "Web apps", "Online stores", "Mobile apps", "Easy updates",
+  "Smart helpers", "Secure sign-in", "Online payments", "Clear reports",
+  "Customer accounts", "Order tracking", "Team access", "Launch support",
 ];
 
 // ─── SVG icons ─────────────────────────────────────────────────────────────────
@@ -78,7 +78,7 @@ function FacebookIcon() {
 function ColHeading({ children }: { children: React.ReactNode }) {
   return (
     <div className="mb-5">
-      <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#ff6b00]/70">
+      <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#ff8a3d]">
         {children}
       </p>
       <div className="mt-2 h-px w-6 bg-[#ff6b00]/40" />
@@ -89,7 +89,7 @@ function ColHeading({ children }: { children: React.ReactNode }) {
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   const isExternal = href.startsWith("http");
   const cls =
-    "group flex items-center gap-1.5 text-[13px] text-white/45 transition-all duration-150 hover:text-white/90";
+    "group flex items-center gap-1.5 text-[13px] text-[#bdb0a6] transition-all duration-150 hover:text-white";
   const arrow = (
     <span className="translate-x-0 opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:opacity-100 text-[#ff6b00]">
       →
@@ -118,24 +118,23 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.06] bg-[#0a0a0a]">
-
-      {/* Ambient glow */}
-      <div className="pointer-events-none absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#ff6b00]/[0.04] blur-[120px]" aria-hidden />
-      <div className="pointer-events-none absolute -right-20 bottom-0 h-[300px] w-[300px] rounded-full bg-[#ff6b00]/[0.03] blur-[100px]" aria-hidden />
-
+    <footer className="relative z-10">
       <FooterPreCta />
 
+      <div className="relative overflow-hidden rounded-t-[40px] bg-[#1c1512] text-[#bdb0a6] sm:rounded-t-[56px]">
+      <div className="pointer-events-none absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-[#ff6b00]/[0.12] blur-[140px]" aria-hidden />
+      <div className="pointer-events-none absolute -right-20 bottom-20 h-[320px] w-[320px] rounded-full bg-[#ff6b00]/[0.08] blur-[120px]" aria-hidden />
+
       {/* ── Main columns ── */}
-      <div className="site-container py-14">
+      <div className="site-container relative py-16 sm:py-20">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr_1.3fr]">
 
           {/* Brand */}
           <div className="flex flex-col gap-6 lg:pl-[17px]">
-            <BrandLogo size="lg" />
+            <BrandLogo size="lg" onDark />
 
-            <p className="max-w-[260px] text-[13px] leading-relaxed text-white/40">
-              Premium product engineering studio building SaaS, AI workflows, marketplaces, and platforms — with product-first thinking and launch-ready delivery.
+            <p className="max-w-[260px] text-[13px] leading-relaxed text-[#bdb0a6]">
+              A product studio building websites, stores, mobile apps, and smart helpers — with clear communication and launch-ready delivery.
             </p>
 
             {/* Socials */}
@@ -153,7 +152,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] text-white/40 transition-all hover:border-[#ff6b00]/40 hover:bg-[#ff6b00]/10 hover:text-[#ff6b00]"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 text-[#bdb0a6] transition-all hover:border-[#ff6b00]/40 hover:bg-[#ff6b00]/10 hover:text-[#ff6b00]"
                 >
                   <Icon />
                 </a>
@@ -171,9 +170,9 @@ export function Footer() {
                   href={href}
                   target={href.startsWith("http") ? "_blank" : undefined}
                   rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="group flex items-center gap-2 text-[12.5px] text-white/35 transition-colors hover:text-[#ff6b00]"
+                  className="group flex items-center gap-2 text-[12.5px] text-[#bdb0a6] transition-colors hover:text-[#ff6b00]"
                 >
-                  <span className="material-symbols-outlined !text-[14px] text-white/20 transition-colors group-hover:text-[#ff6b00]">{icon}</span>
+                  <span className="material-symbols-outlined !text-[14px] text-[#8f8279] transition-colors group-hover:text-[#ff6b00]">{icon}</span>
                   {label}
                 </a>
               ))}
@@ -202,12 +201,12 @@ export function Footer() {
 
           {/* Tech stack */}
           <div>
-            <ColHeading>Tech Stack</ColHeading>
+            <ColHeading>What we deliver</ColHeading>
             <div className="flex flex-wrap gap-1.5">
               {TECH.map((t) => (
                 <span
                   key={t}
-                  className="rounded-lg border border-white/[0.07] bg-white/[0.03] px-2.5 py-1 text-[11px] font-medium text-white/40 transition-colors hover:border-[#ff6b00]/30 hover:text-white/70"
+                  className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-[#bdb0a6] transition-colors hover:border-[#ff6b00]/40 hover:text-white"
                 >
                   {t}
                 </span>
@@ -222,9 +221,9 @@ export function Footer() {
                 { value: "98%", label: "Client Satisfaction" },
                 { value: "24h", label: "Avg. Response Time"  },
               ].map(({ value, label }) => (
-                <div key={label} className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 text-center">
+                <div key={label} className="rounded-xl border border-white/10 bg-white/[0.04] p-3 text-center">
                   <p className="text-xl font-bold text-[#ff6b00]">{value}</p>
-                  <p className="mt-0.5 text-[10px] text-white/35">{label}</p>
+                  <p className="mt-0.5 text-[10px] text-[#a99b91]">{label}</p>
                 </div>
               ))}
             </div>
@@ -232,13 +231,19 @@ export function Footer() {
         </div>
       </div>
 
+      <div className="site-container relative select-none overflow-hidden" aria-hidden>
+        <p className="translate-y-[6%] bg-gradient-to-b from-[#ff6b00]/55 via-[#ff6b00]/20 to-[#ff6b00]/0 bg-clip-text pb-2 text-center font-[family-name:var(--font-family-display)] text-[23vw] font-extrabold leading-[0.85] tracking-[-0.06em] text-transparent sm:text-[19vw] xl:text-[16rem]">
+          codeebe
+        </p>
+      </div>
+
       {/* ── Bottom bar ── */}
-      <div className="border-t border-white/[0.05]">
+      <div className="relative border-t border-white/10 bg-[#1c1512]">
         <div className="site-container flex flex-col items-center justify-between gap-3 py-5 sm:flex-row">
-          <p className="text-[11.5px] text-white/25">
-            © {year} {siteConfig.name} · Premium Product Engineering Studio
+          <p className="text-[11.5px] text-[#8f8279]">
+            © {year} {siteConfig.name} · Product studio
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[11.5px] text-white/25">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[11.5px] text-[#8f8279]">
             <Link href="/privacy-policy" className="transition-colors hover:text-[#ff6b00]">Privacy Policy</Link>
             <Link href="/terms" className="transition-colors hover:text-[#ff6b00]">Terms & Conditions</Link>
             <Link href="/refund-policy" className="transition-colors hover:text-[#ff6b00]">Refund Policy</Link>
@@ -250,6 +255,7 @@ export function Footer() {
             </span>
           </div>
         </div>
+      </div>
       </div>
     </footer>
   );

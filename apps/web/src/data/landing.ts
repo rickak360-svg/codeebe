@@ -1,7 +1,7 @@
 export const heroTrustBadges = [
-  { icon: "verified", label: "Structured SRS" },
+  { icon: "verified", label: "Clear project plan" },
   { icon: "schedule", label: "Realistic timeline" },
-  { icon: "memory", label: "Tech stack plan" },
+  { icon: "map", label: "Launch roadmap" },
   { icon: "handshake", label: "Consultation ready" },
 ] as const;
 
@@ -21,39 +21,39 @@ export const trustMarqueeItems = [
 export const expertiseItems = [
   {
     icon: "layers",
-    title: "SaaS Product Development",
+    title: "Subscription products",
     description:
-      "Multi-tenant products, subscriptions, admin dashboards, and APIs built for long-term scale.",
+      "Subscriptions, customer accounts, and admin dashboards built to grow with you.",
   },
   {
     icon: "smart_toy",
-    title: "AI & Automation Systems",
+    title: "Smart helpers",
     description:
-      "LLM workflows, internal copilots, and integrations that remove repetitive operational work.",
+      "Helpful assistants and automations that remove repetitive daily work.",
   },
   {
     icon: "cloud",
-    title: "Cloud Infrastructure",
+    title: "Reliable hosting",
     description:
-      "AWS-ready deployments, observability, CI/CD, and cost-aware architecture from day one.",
+      "A steady home for your product, with safe launches and costs you can understand.",
   },
   {
     icon: "storefront",
     title: "Marketplace Platforms",
     description:
-      "Two-sided marketplaces with listings, payments, vendor tools, and trust-focused UX.",
+      "Marketplaces with listings, payments, and tools for sellers.",
   },
   {
     icon: "language",
-    title: "WordPress & Business Websites",
+    title: "Business websites",
     description:
-      "High-converting brand sites and CMS setups when speed-to-market matters most.",
+      "Brand sites your team can update, ready when you need to launch quickly.",
   },
   {
     icon: "analytics",
     title: "Data Dashboards",
     description:
-      "Real-time reporting panels and internal tools that turn data into decisions.",
+      "Live reports and internal tools that turn everyday numbers into decisions.",
   },
 ] as const;
 
@@ -65,8 +65,8 @@ export const whyCodeebeItems = [
   },
   {
     icon: "account_tree",
-    title: "Clean architecture",
-    description: "Modular systems you can extend without rewriting everything in six months.",
+    title: "Built to last",
+    description: "A tidy foundation you can extend later without starting over.",
   },
   {
     icon: "receipt_long",
@@ -80,13 +80,13 @@ export const whyCodeebeItems = [
   },
   {
     icon: "speed",
-    title: "Scalable MVP approach",
-    description: "Launch fast with foundations that support growth, not throwaway prototypes.",
+    title: "Launch, then grow",
+    description: "Start with what customers need now, on a base that can grow with you.",
   },
   {
     icon: "support_agent",
     title: "Post-launch support",
-    description: "Monitoring, fixes, and iteration SLAs so production stays healthy.",
+    description: "Monitoring, fixes, and steady improvements so the product stays healthy.",
   },
 ] as const;
 
@@ -103,53 +103,58 @@ export const engineeringProcess = [
   },
   {
     step: "03",
-    title: "UX & Architecture",
-    description: "Flows, system design, and technical foundations.",
+    title: "Design and structure",
+    description: "Screen flows, structure, and the plan for how everything fits.",
   },
   {
     step: "04",
     title: "Development",
-    description: "Iterative sprints with demos and integrated feedback.",
+    description: "Short build cycles with demos and your feedback along the way.",
   },
   {
     step: "05",
-    title: "QA & Optimization",
-    description: "Testing, performance tuning, and security checks.",
+    title: "Checks and polish",
+    description: "Testing, speed checks, and a safety review before launch.",
   },
   {
     step: "06",
     title: "Launch & Support",
-    description: "Deployment, handover, and ongoing product care.",
+    description: "Launch, handover, and ongoing product care.",
   },
 ] as const;
 
 export const faqItems = [
   {
-    question: "How long does a typical build take?",
+    question: "How long will it take?",
     answer:
-      "Most MVP projects ship in 12 to 16 weeks. Larger platforms with complex integrations often run 6 to 12 months with phased releases.",
+      "A website is usually ready in 3 to 6 weeks. A first app or online store often takes 12 to 16 weeks. Bigger products go live in stages, so you start seeing results sooner.",
   },
   {
-    question: "What is your typical engagement model?",
+    question: "How much will it cost?",
     answer:
-      "We offer fixed-scope builds for defined MVPs and dedicated team engagements for ongoing product evolution. Most clients begin with a discovery sprint.",
+      "It depends on what you need, so we give you a written price before any work begins. Once agreed, it doesn't change unless you ask for something new.",
   },
   {
-    question: "Do you provide post-launch support?",
+    question: "Will you help after launch?",
     answer:
-      "Yes. We offer SLAs for maintenance, monitoring, security updates, and continuous deployment so your product stays reliable.",
+      "Yes. We keep things running smoothly, fix anything that comes up and keep adding improvements, so your product stays fresh and safe.",
   },
   {
-    question: "Who owns the intellectual property?",
+    question: "Who owns the finished product?",
     answer:
-      "You do. Upon each payment milestone, 100% of IP, source code, and assets transfer to your business.",
+      "You do — completely. Everything we make for you becomes yours as each payment is made.",
+  },
+  {
+    question: "I only have a rough idea. Is that okay?",
+    answer:
+      "Absolutely. Most people start that way. We'll help you shape it into a clear plan on the first call.",
   },
 ] as const;
 
 export const showcaseSlugs = [
-  "digiborr",
+  "sona-paisa",
+  "paisa-solutions",
   "real-estate-portfolio",
-  "shubh-safar-car-rental",
   "sthulas-ecommerce",
   "leatherkart-ecommerce",
 ] as const;

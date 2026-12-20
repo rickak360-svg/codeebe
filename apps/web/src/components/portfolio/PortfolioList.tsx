@@ -141,7 +141,7 @@ function DesktopCategoryFilter({
 
   return (
     <div className="mb-8 hidden md:block">
-      <div className="flex items-end justify-between gap-4 border-b border-white/[0.06] pb-4">
+      <div className="flex items-end justify-between gap-4 border-b border-(--c-line)/[0.08] pb-4">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ff6b00]/10 ring-1 ring-[#ff6b00]/20">
             <MaterialIcon name="category" className="!text-[18px] text-[#ff6b00]" />
@@ -150,12 +150,12 @@ function DesktopCategoryFilter({
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ff6b00]/70">
               Categories
             </p>
-            <p className="text-sm font-medium text-white/75">Browse by project type</p>
+            <p className="text-sm font-medium text-(--c-ink-3)">Browse by project type</p>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <p className="font-mono text-[11px] text-white/35">
+          <p className="font-mono text-[11px] text-(--c-ink-7)">
             Showing{" "}
             <span className="text-[#ff6b00]/80">{visibleCount}</span>
             {" "}of {projectCount}
@@ -166,7 +166,7 @@ function DesktopCategoryFilter({
               aria-label="Scroll categories left"
               disabled={!canScrollLeft}
               onClick={() => scrollByAmount("left")}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/70 transition hover:border-[#ff6b00]/40 hover:text-[#ff6b00] disabled:pointer-events-none disabled:opacity-30"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-(--c-line)/10 bg-(--c-surface) text-(--c-ink-3) transition hover:border-[#ff6b00]/40 hover:text-[#ff6b00] disabled:pointer-events-none disabled:opacity-30"
             >
               <MaterialIcon name="chevron_left" className="!text-[20px]" />
             </button>
@@ -175,7 +175,7 @@ function DesktopCategoryFilter({
               aria-label="Scroll categories right"
               disabled={!canScrollRight}
               onClick={() => scrollByAmount("right")}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/70 transition hover:border-[#ff6b00]/40 hover:text-[#ff6b00] disabled:pointer-events-none disabled:opacity-30"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-(--c-line)/10 bg-(--c-surface) text-(--c-ink-3) transition hover:border-[#ff6b00]/40 hover:text-[#ff6b00] disabled:pointer-events-none disabled:opacity-30"
             >
               <MaterialIcon name="chevron_right" className="!text-[20px]" />
             </button>
@@ -185,11 +185,11 @@ function DesktopCategoryFilter({
 
       <div className="relative mt-4">
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#0a0a0a] to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-(--c-bg) to-transparent"
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#0a0a0a] to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-(--c-bg) to-transparent"
           aria-hidden
         />
 
@@ -201,7 +201,7 @@ function DesktopCategoryFilter({
           onWheel={handleWheel}
           onMouseDown={handleMouseDown}
           className={[
-            "flex gap-2 overflow-x-auto rounded-2xl border border-white/[0.06] bg-white/[0.02] p-2 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            "flex gap-2 overflow-x-auto rounded-2xl border border-(--c-line)/[0.08] bg-(--c-surface) p-2 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
             isDragging ? "cursor-grabbing" : "cursor-grab",
           ].join(" ")}
         >
@@ -216,7 +216,7 @@ function DesktopCategoryFilter({
                 role="tab"
                 aria-selected={selected}
                 onClick={() => handleCategorySelect(cat)}
-                className="relative shrink-0 rounded-xl px-4 py-2.5 transition-colors hover:text-white"
+                className="relative shrink-0 rounded-xl px-4 py-2.5 transition-colors hover:text-(--c-ink)"
               >
                 {selected ? (
                   <motion.span
@@ -228,7 +228,7 @@ function DesktopCategoryFilter({
                 <span
                   className={[
                     "relative flex items-center gap-2.5",
-                    selected ? "text-[#1a0a00]" : "text-white/55",
+                    selected ? "text-[#1a0a00]" : "text-(--c-ink-5)",
                   ].join(" ")}
                 >
                   <span className="whitespace-nowrap text-[13px] font-medium">{cat}</span>
@@ -237,7 +237,7 @@ function DesktopCategoryFilter({
                       "rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold",
                       selected
                         ? "bg-black/10 text-[#1a0a00]/70"
-                        : "bg-white/[0.04] text-white/35",
+                        : "bg-(--c-surface-2) text-(--c-ink-7)",
                     ].join(" ")}
                   >
                     {count}
@@ -248,7 +248,7 @@ function DesktopCategoryFilter({
           })}
         </div>
 
-        <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-white/25">
+        <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-(--c-ink-8)">
           Drag or use arrows to browse categories
         </p>
       </div>
@@ -286,22 +286,22 @@ function MobileCategoryFilter({
         aria-expanded={open}
         aria-haspopup="listbox"
         onClick={() => setOpen((value) => !value)}
-        className="flex w-full items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3.5 text-left transition hover:border-white/[0.14] hover:bg-white/[0.05]"
+        className="flex w-full items-center justify-between gap-3 rounded-2xl border border-(--c-line)/[0.1] bg-(--c-surface) px-4 py-3.5 text-left transition hover:border-(--c-line)/[0.18] hover:bg-(--c-line)/[0.04]"
       >
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ff6b00]/10 ring-1 ring-[#ff6b00]/20">
             <MaterialIcon name="tune" className="!text-[18px] text-[#ff6b00]" />
           </div>
           <div className="min-w-0">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-(--c-ink-7)">
               Filter by category
             </p>
-            <p className="truncate text-sm font-medium text-white">{active}</p>
+            <p className="truncate text-sm font-medium text-(--c-ink)">{active}</p>
           </div>
         </div>
         <MaterialIcon
           name={open ? "expand_less" : "expand_more"}
-          className="!text-[22px] shrink-0 text-white/45"
+          className="!text-[22px] shrink-0 text-(--c-ink-6)"
         />
       </button>
 
@@ -321,7 +321,7 @@ function MobileCategoryFilter({
               transition={{ duration: 0.18 }}
               role="listbox"
               aria-label="Project categories"
-              className="absolute inset-x-0 top-[calc(100%+0.5rem)] z-50 max-h-[min(20rem,60vh)] overflow-y-auto rounded-2xl border border-white/[0.08] bg-[#101010] p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]"
+              className="absolute inset-x-0 top-[calc(100%+0.5rem)] z-50 max-h-[min(20rem,60vh)] overflow-y-auto rounded-2xl border border-(--c-line)/[0.1] bg-(--c-surface) p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]"
             >
               {categories.map((cat) => {
                 const selected = active === cat;
@@ -339,8 +339,8 @@ function MobileCategoryFilter({
                     className={[
                       "flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-3 text-left text-sm transition",
                       selected
-                        ? "bg-[#ff6b00]/12 text-white"
-                        : "text-white/65 hover:bg-white/[0.04] hover:text-white",
+                        ? "bg-[#ff6b00]/12 text-(--c-ink)"
+                        : "text-(--c-ink-4) hover:bg-(--c-line)/[0.04] hover:text-(--c-ink)",
                     ].join(" ")}
                   >
                     <span className="truncate">{cat}</span>
@@ -377,7 +377,7 @@ export function PortfolioList({ projects }: { projects: Project[] }) {
       <div className="site-container">
 
         {/* ── page heading (centered) ──────────────────────────── */}
-        <div className="mb-8 border-b border-white/[0.06] pb-8 text-center">
+        <div className="mb-8 border-b border-(--c-line)/[0.08] pb-8 text-center">
           {/* eyebrow */}
           <div className="mb-3 flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-[#ff6b00]/30" />
@@ -388,7 +388,7 @@ export function PortfolioList({ projects }: { projects: Project[] }) {
           </div>
 
           {/* title */}
-          <h1 className="font-[family-name:var(--font-family-display)] text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+          <h1 className="font-[family-name:var(--font-family-display)] text-3xl font-bold leading-tight text-(--c-ink) sm:text-4xl lg:text-5xl">
             Products we&apos;ve{" "}
             <span className="bg-gradient-to-r from-[#ff6b00] to-[#ff9a00] bg-clip-text text-transparent">
               engineered
@@ -396,21 +396,21 @@ export function PortfolioList({ projects }: { projects: Project[] }) {
           </h1>
 
           {/* description */}
-          <p className="mx-auto mt-3 max-w-lg text-[13.5px] leading-relaxed text-white/40">
-            From zero-to-one MVPs to full-scale production rewrites —
+          <p className="mx-auto mt-3 max-w-lg text-[13.5px] leading-relaxed text-(--c-ink-6)">
+            From a first launch to a full product refresh —
             every project ships with a detailed case study.
           </p>
 
           {/* meta chips */}
           <div className="mt-5 flex items-center justify-center gap-2">
-            <div className="flex items-center gap-1.5 rounded-lg border border-white/[0.07] bg-white/[0.03] px-3 py-1.5">
+            <div className="flex items-center gap-1.5 rounded-lg border border-(--c-line)/[0.1] bg-(--c-surface) px-3 py-1.5">
               <MaterialIcon name="folder_open" className="!text-[13px] text-[#ff6b00]/60" />
-              <span className="font-mono text-[11px] text-white/45">{projects.length} projects</span>
+              <span className="font-mono text-[11px] text-(--c-ink-6)">{projects.length} projects</span>
             </div>
-            <div className="h-3 w-px bg-white/10" />
-            <div className="flex items-center gap-1.5 rounded-lg border border-white/[0.07] bg-white/[0.03] px-3 py-1.5">
+            <div className="h-3 w-px bg-(--c-surface-3)" />
+            <div className="flex items-center gap-1.5 rounded-lg border border-(--c-line)/[0.1] bg-(--c-surface) px-3 py-1.5">
               <MaterialIcon name="category" className="!text-[13px] text-[#ff6b00]/60" />
-              <span className="font-mono text-[11px] text-white/45">{categories.length - 1} categories</span>
+              <span className="font-mono text-[11px] text-(--c-ink-6)">{categories.length - 1} categories</span>
             </div>
           </div>
         </div>
@@ -448,8 +448,8 @@ export function PortfolioList({ projects }: { projects: Project[] }) {
 
         {filtered.length === 0 && (
           <div className="mt-16 flex flex-col items-center gap-3 text-center">
-            <MaterialIcon name="folder_open" className="!text-4xl text-white/20" />
-            <p className="text-[14px] text-white/30">No projects in this category yet.</p>
+            <MaterialIcon name="folder_open" className="!text-4xl text-(--c-ink-9)" />
+            <p className="text-[14px] text-(--c-ink-8)">No projects in this category yet.</p>
           </div>
         )}
       </div>

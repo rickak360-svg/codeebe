@@ -24,15 +24,15 @@ export function McqOptions({ options, onSelect, disabled }: McqOptionsProps) {
           transition={{ delay: index * 0.1, duration: 0.3 }}
           onClick={() => !disabled && onSelect(`${option.letter}) ${option.text}`)}
           disabled={disabled}
-          className="group flex w-full items-start gap-3 rounded-xl border border-white/[0.08] bg-white/[0.02] p-3 text-left transition-all hover:border-[#ff6b00]/40 hover:bg-[#ff6b00]/[0.06] disabled:opacity-50 disabled:hover:border-white/[0.08] disabled:hover:bg-white/[0.02]"
+          className="group flex w-full items-start gap-3 rounded-xl border border-(--c-line)/[0.1] bg-(--c-surface) p-3 text-left transition-all hover:border-[#ff6b00]/40 hover:bg-[#ff6b00]/[0.06] disabled:opacity-50 disabled:hover:border-(--c-line)/[0.1] disabled:hover:bg-(--c-line)/[0.03]"
         >
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.12] bg-white/[0.04] font-mono text-[12px] font-semibold text-white/60 transition-all group-hover:border-[#ff6b00]/50 group-hover:bg-[#ff6b00]/15 group-hover:text-[#ff6b00]">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-(--c-line)/[0.12] bg-(--c-surface-2) font-mono text-[12px] font-semibold text-(--c-ink-4) transition-all group-hover:border-[#ff6b00]/50 group-hover:bg-[#ff6b00]/15 group-hover:text-[#ff6b00]">
             {option.letter}
           </span>
-          <span className="flex-1 pt-0.5 text-[13px] leading-relaxed text-white/70 group-hover:text-white">
+          <span className="flex-1 pt-0.5 text-[13px] leading-relaxed text-(--c-ink-3) group-hover:text-(--c-ink)">
             {option.text}
           </span>
-          <span className="shrink-0 text-white/0 transition-all group-hover:translate-x-0.5 group-hover:text-[#ff6b00]">
+          <span className="shrink-0 text-(--c-ink)/0 transition-all group-hover:translate-x-0.5 group-hover:text-[#ff6b00]">
             →
           </span>
         </motion.button>

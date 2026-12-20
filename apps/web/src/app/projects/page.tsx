@@ -7,7 +7,7 @@ export const metadata = {
   description: "Case studies and previous work from Codeebe.",
 };
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export default async function ProjectsPage() {
   const projects = await getProjects();
@@ -18,7 +18,7 @@ export default async function ProjectsPage() {
         eyebrow="Portfolio"
         title="Our"
         titleAccent="projects"
-        description="Explore platforms, stores, and tools we've delivered, synced from the Codeebe API."
+        description="Explore the platforms, stores, and tools we have delivered."
       />
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (

@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function PackageInquiryPage() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#090909] pb-24 pt-[8rem] sm:pb-28 sm:pt-[9.5rem]">
+    <div className="relative min-h-screen overflow-hidden bg-(--c-bg) pb-24 pt-[8rem] sm:pb-28 sm:pt-[9.5rem]">
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -22,7 +22,7 @@ export default function PackageInquiryPage() {
       <div className="site-container relative">
         <Suspense
           fallback={
-            <div className="mx-auto max-w-3xl animate-pulse rounded-[28px] border border-white/[0.06] bg-[#121212] p-16 text-center text-[#9CA3AF]">
+            <div className="mx-auto max-w-3xl animate-pulse rounded-[28px] border border-(--c-line)/[0.08] bg-(--c-surface) p-16 text-center text-(--c-ink-6)">
               Loading…
             </div>
           }

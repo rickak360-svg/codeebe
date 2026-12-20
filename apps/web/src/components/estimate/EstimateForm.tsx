@@ -68,7 +68,7 @@ export function EstimateForm() {
     return (
       <div className="card-surface p-6 sm:p-8">
         <p className="text-sm font-medium text-[#ff6600]">Your basic estimate</p>
-        <h2 className="mt-2 text-3xl font-bold text-white">
+        <h2 className="mt-2 text-3xl font-bold text-(--c-ink)">
           {formatInr(estimate.minPrice)} – {formatInr(estimate.maxPrice)}
         </h2>
         <p className="mt-1 text-sm text-zinc-500">
@@ -76,24 +76,24 @@ export function EstimateForm() {
         </p>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
+          <div className="rounded-xl border border-(--c-line-solid) bg-(--c-surface) p-4">
             <p className="text-xs font-medium uppercase text-zinc-500">Timeline</p>
-            <p className="mt-1 font-medium text-white">{estimate.timelineLabel}</p>
+            <p className="mt-1 font-medium text-(--c-ink)">{estimate.timelineLabel}</p>
           </div>
-          <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
+          <div className="rounded-xl border border-(--c-line-solid) bg-(--c-surface) p-4">
             <p className="text-xs font-medium uppercase text-zinc-500">Suggested package</p>
-            <p className="mt-1 font-medium text-white">{estimate.suggestedPackage}</p>
+            <p className="mt-1 font-medium text-(--c-ink)">{estimate.suggestedPackage}</p>
           </div>
         </div>
 
         <div className="mt-6">
-          <p className="text-sm font-medium text-white">Feature summary</p>
-          <p className="mt-1 text-sm text-zinc-400">{estimate.summary}</p>
+          <p className="text-sm font-medium text-(--c-ink)">Feature summary</p>
+          <p className="mt-1 text-sm text-(--c-ink-6)">{estimate.summary}</p>
         </div>
 
         <div className="mt-6">
-          <p className="text-sm font-medium text-white">Codeebe provides</p>
-          <ul className="mt-2 space-y-1 text-sm text-zinc-400">
+          <p className="text-sm font-medium text-(--c-ink)">Codeebe provides</p>
+          <ul className="mt-2 space-y-1 text-sm text-(--c-ink-6)">
             {estimate.codeebeProvides.map((item) => (
               <li key={item} className="flex gap-2">
                 <span className="text-[#ff6600]">✓</span>
@@ -103,7 +103,7 @@ export function EstimateForm() {
           </ul>
         </div>
 
-        <p className="mt-6 rounded-xl border border-zinc-800 bg-zinc-900 p-4 text-sm text-zinc-400">
+        <p className="mt-6 rounded-xl border border-(--c-line-solid) bg-(--c-surface) p-4 text-sm text-(--c-ink-6)">
           {estimate.marketComparisonNote}
         </p>
 
@@ -136,7 +136,7 @@ export function EstimateForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
       {error && (
-        <p className="rounded-lg border border-red-900/50 bg-red-950/50 px-4 py-3 text-sm text-red-300">
+        <p className="rounded-lg border border-red-500/20 bg-red-500/[0.07] px-4 py-3 text-sm text-red-600">
           {error}. Make sure the API is running (<code>pnpm dev:api</code>).
         </p>
       )}
@@ -144,7 +144,7 @@ export function EstimateForm() {
       <fieldset className="grid gap-4 sm:grid-cols-2">
         <legend className="sr-only">Contact</legend>
         <div>
-          <label className="text-sm font-medium text-zinc-300" htmlFor="fullName">
+          <label className="text-sm font-medium text-(--c-ink-3)" htmlFor="fullName">
             Full name *
           </label>
           <input
@@ -155,7 +155,7 @@ export function EstimateForm() {
           />
         </div>
         <div>
-          <label className="text-sm font-medium text-zinc-300" htmlFor="email">
+          <label className="text-sm font-medium text-(--c-ink-3)" htmlFor="email">
             Email *
           </label>
           <input
@@ -167,7 +167,7 @@ export function EstimateForm() {
           />
         </div>
         <div>
-          <label className="text-sm font-medium text-zinc-300" htmlFor="phone">
+          <label className="text-sm font-medium text-(--c-ink-3)" htmlFor="phone">
             Phone *
           </label>
           <input
@@ -178,7 +178,7 @@ export function EstimateForm() {
           />
         </div>
         <div>
-          <label className="text-sm font-medium text-zinc-300" htmlFor="companyName">
+          <label className="text-sm font-medium text-(--c-ink-3)" htmlFor="companyName">
             Company / business name
           </label>
           <input
@@ -190,7 +190,7 @@ export function EstimateForm() {
       </fieldset>
 
       <div>
-        <label className="text-sm font-medium text-zinc-300" htmlFor="projectType">
+        <label className="text-sm font-medium text-(--c-ink-3)" htmlFor="projectType">
           Project type *
         </label>
         <select
@@ -209,7 +209,7 @@ export function EstimateForm() {
       </div>
 
       <div>
-        <label className="text-sm font-medium text-zinc-300" htmlFor="description">
+        <label className="text-sm font-medium text-(--c-ink-3)" htmlFor="description">
           Short project description *
         </label>
         <textarea
@@ -223,12 +223,12 @@ export function EstimateForm() {
       </div>
 
       <div>
-        <p className="text-sm font-medium text-zinc-300">Required features</p>
+        <p className="text-sm font-medium text-(--c-ink-3)">Required features</p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {featureOptions.map((feature) => (
             <label
               key={feature}
-              className="flex cursor-pointer items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/50 px-3 py-2 text-sm text-zinc-300 hover:border-[#ff6600]/40"
+              className="flex cursor-pointer items-center gap-2 rounded-lg border border-(--c-line-solid) bg-(--c-surface-2) px-3 py-2 text-sm text-(--c-ink-3) hover:border-[#ff6600]/40"
             >
               <input
                 type="checkbox"
@@ -243,7 +243,7 @@ export function EstimateForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="text-sm font-medium text-zinc-300" htmlFor="timeline">
+          <label className="text-sm font-medium text-(--c-ink-3)" htmlFor="timeline">
             Timeline *
           </label>
           <select
@@ -261,7 +261,7 @@ export function EstimateForm() {
           </select>
         </div>
         <div>
-          <label className="text-sm font-medium text-zinc-300" htmlFor="budgetRange">
+          <label className="text-sm font-medium text-(--c-ink-3)" htmlFor="budgetRange">
             Budget range
           </label>
           <select

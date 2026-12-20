@@ -16,7 +16,12 @@ export function toTeamMember(row: DbTeamMember): TeamMember {
   };
 }
 
-export function toPublicTeamMember(row: DbTeamMember): PublicTeamMember {
+export function toPublicTeamMember(
+  row: Pick<
+    DbTeamMember,
+    'id' | 'name' | 'role' | 'bio' | 'imageUrl' | 'linkedInUrl'
+  >,
+): PublicTeamMember {
   return {
     id: row.id,
     name: row.name,

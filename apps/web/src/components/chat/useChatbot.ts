@@ -38,19 +38,56 @@ export function useChatbot() {
   const [error, setError] = useState<string | null>(null);
   
   const isOpenRef = useRef(isOpen);
+  const sessionIdRef = useRef(sessionId);
+  const initializingRef = useRef(false);
   
   useEffect(() => {
     isOpenRef.current = isOpen;
   }, [isOpen]);
 
-  // Initialize session on mount
   useEffect(() => {
-    initializeSession();
-  }, []);
+    sessionIdRef.current = sessionId;
+  }, [sessionId]);
 
   const initializeSession = async () => {
+    if (initializingRef.current || sessionIdRef.current) return;
+    initializingRef.current = true;
     try {
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+      const storedId =
+        typeof window !== 'undefined'
+          ? window.sessionStorage.getItem('codeebe-chat-session')
+          : null;
+
+      if (storedId) {
+        const existing = await fetch(`${apiUrl}/chat/session/${storedId}`);
+        if (existing.ok) {
+          const data = await existing.json();
+          setSessionId(data.sessionId);
+          if (Array.isArray(data.messages) && data.messages.length > 0) {
+            setMessages(
+              data.messages.map((m: ChatMessage, i: number) => ({
+                id: `${data.sessionId}-${i}`,
+                role: m.role,
+                content: m.content,
+                timestamp: m.timestamp ?? new Date().toISOString(),
+              })),
+            );
+          } else {
+            setMessages([
+              {
+                id: Date.now().toString(),
+                role: 'assistant',
+                content: "Hi! 👋 I'm here to help you bring your project to life. What are you looking to build?",
+                timestamp: new Date().toISOString(),
+              },
+            ]);
+          }
+          if (data.extractedData) setExtractedData(data.extractedData);
+          return;
+        }
+      }
+
       const response = await fetch(`${apiUrl}/chat/session`, {
         method: 'GET',
       });
@@ -59,6 +96,7 @@ export function useChatbot() {
       
       const data = await response.json();
       setSessionId(data.sessionId);
+      window.sessionStorage.setItem('codeebe-chat-session', data.sessionId);
       
       // Add welcome message
       const welcomeMessage: ChatMessage = {
@@ -71,6 +109,8 @@ export function useChatbot() {
     } catch (err) {
       console.error('Failed to initialize chat:', err);
       setError('Chat is currently unavailable. Please try again later.');
+    } finally {
+      initializingRef.current = false;
     }
   };
 
@@ -96,16 +136,16 @@ export function useChatbot() {
         body: JSON.stringify({
           sessionId,
           message: text.trim(),
-          conversationHistory: messages.slice(-10).map(m => ({
-            role: m.role,
-            content: m.content,
-          })),
         }),
       });
 
       if (!response.ok) throw new Error('Failed to send message');
 
       const data: ChatResponse = await response.json();
+      if (data.sessionId && data.sessionId !== sessionId) {
+        setSessionId(data.sessionId);
+        window.sessionStorage.setItem('codeebe-chat-session', data.sessionId);
+      }
 
       const assistantMessage: ChatMessage = {
         id: (Date.now() + 1).toString(),
@@ -142,7 +182,7 @@ export function useChatbot() {
     } finally {
       setIsTyping(false);
     }
-  }, [sessionId, messages]);
+  }, [sessionId]);
 
   const triggerEstimate = useCallback(async () => {
     if (!extractedData || !sessionId) {
@@ -202,6 +242,7 @@ export function useChatbot() {
     setIsOpen(prev => !prev);
     if (!isOpen) {
       setUnreadCount(0);
+      void initializeSession();
     }
   }, [isOpen]);
 
@@ -210,7 +251,10 @@ export function useChatbot() {
     setShowCalendly(false);
     setExtractedData(null);
     setError(null);
-    initializeSession();
+    setSessionId('');
+    sessionIdRef.current = '';
+    window.sessionStorage.removeItem('codeebe-chat-session');
+    void initializeSession();
   }, []);
 
   return {
