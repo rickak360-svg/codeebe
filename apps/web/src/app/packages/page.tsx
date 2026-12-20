@@ -5,12 +5,12 @@ import { PackagesCta } from "@/components/packages/PackagesCta";
 export const metadata = {
   title: "Packages — Codeebe | Configure Your Project",
   description:
-    "Configure your web, e-commerce, SaaS, AI, mobile, or cloud project. Choose your service, project type, and package for an instant estimate.",
+    "Choose a website, store, subscription product, smart helper, or mobile app and get an instant estimate.",
 };
 
 export default function PackagesPage() {
   return (
-    <div className="min-h-screen bg-[#090909]">
+    <div className="min-h-screen bg-(--c-bg)">
       <PackagesHero />
       <PackageConfigurator />
       <PackagesCta />

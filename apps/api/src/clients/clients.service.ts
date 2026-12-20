@@ -26,6 +26,17 @@ export class ClientsService {
       where: { email: normalized },
       orderBy: { createdAt: 'desc' },
       take: 20,
+      select: {
+        id: true,
+        projectType: true,
+        status: true,
+        score: true,
+        scoreLabel: true,
+        createdAt: true,
+        quotationToken: true,
+        tokenExpiresAt: true,
+        estimate: true,
+      },
     });
 
     const now = new Date();

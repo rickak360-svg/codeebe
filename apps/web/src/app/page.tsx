@@ -1,18 +1,17 @@
 import { HeroPremium } from "@/components/landing/HeroPremium";
-import { TrustMarquee } from "@/components/landing/TrustMarquee";
-import { BentoGrid } from "@/components/landing/BentoGrid";
-import { ExpertiseSection } from "@/components/landing/ExpertiseSection";
-import { WhyCodeebeSection } from "@/components/landing/WhyCodeebeSection";
+import { HomeServices } from "@/components/landing/HomeServices";
+import { HomeFeaturePair } from "@/components/landing/HomeFeaturePair";
 import { ProcessTimeline } from "@/components/landing/ProcessTimeline";
-import { PortfolioGrid } from "@/components/landing/PortfolioGrid";
+import { HomeWork } from "@/components/landing/HomeWork";
+import { HomeWaysToWork } from "@/components/landing/HomeWaysToWork";
 import { FaqAccordion } from "@/components/landing/FaqAccordion";
-import { FinalCta } from "@/components/landing/FinalCta";
-import { NeedHelpButton } from "@/components/landing/NeedHelpButton";
+import { HomeContact } from "@/components/landing/HomeContact";
+import { WaveDivider } from "@/components/landing/WaveDivider";
 import { showcaseSlugs } from "@/data/landing";
 import { getProjects } from "@/lib/projects";
 import type { Project } from "@/lib/projects";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 function orderProjectsForLanding(projects: Project[]): Project[] {
   const featured = showcaseSlugs
@@ -31,15 +30,16 @@ export default async function HomePage() {
   return (
     <div className="landing-page font-[family-name:var(--font-family-body)] selection:bg-[#ff6b00] selection:text-[#1a0a00]">
       <HeroPremium />
-      <TrustMarquee />
-      <BentoGrid />
-      <ExpertiseSection />
-      <WhyCodeebeSection />
+      <HomeServices />
+      <WaveDivider />
+      <HomeWork projects={orderProjectsForLanding(projects)} />
+      <HomeFeaturePair />
+      <WaveDivider flip />
       <ProcessTimeline />
-      <PortfolioGrid projects={orderProjectsForLanding(projects)} />
+      <HomeWaysToWork />
+      <WaveDivider />
       <FaqAccordion />
-      <FinalCta />
-      <NeedHelpButton />
+      <HomeContact />
     </div>
   );
 }

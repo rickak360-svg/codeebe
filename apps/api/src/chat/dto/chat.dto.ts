@@ -1,4 +1,11 @@
-import { IsString, IsOptional, IsArray, ValidateNested, IsEmail } from 'class-validator';
+import {
+  IsString,
+  IsOptional,
+  IsArray,
+  ValidateNested,
+  IsEmail,
+  MaxLength,
+} from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class ChatMessage {
@@ -17,6 +24,7 @@ export class SendMessageDto {
   sessionId: string;
 
   @IsString()
+  @MaxLength(2000)
   message: string;
 
   @IsArray()

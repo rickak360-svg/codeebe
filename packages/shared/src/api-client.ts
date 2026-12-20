@@ -1,5 +1,7 @@
 import type {
   AdminOverview,
+  CaptureLeadPayload,
+  CaptureLeadResponse,
   CreateLeadPayload,
   CreateLeadResponse,
   HealthResponse,
@@ -72,6 +74,13 @@ export function createApiClient(baseUrl: string, options: ApiClientOptions = {})
         throw new Error(`API request failed: ${res.status}`);
       }
       return res.json() as Promise<HelloResponse>;
+    },
+
+    captureLead(payload: CaptureLeadPayload): Promise<CaptureLeadResponse> {
+      return request<CaptureLeadResponse>("/leads/capture", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
     },
 
     createLead(payload: CreateLeadPayload): Promise<CreateLeadResponse> {

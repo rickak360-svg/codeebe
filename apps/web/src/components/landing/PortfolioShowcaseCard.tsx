@@ -25,8 +25,8 @@ export const PortfolioShowcaseCard = memo(
         ref={ref}
         href={`/projects/${project.slug}`}
         data-carousel-card={isGrid ? undefined : true}
-        className={`group relative flex w-full flex-col justify-end overflow-hidden rounded-2xl border border-white/[0.06] bg-[#111] transition hover:border-[#ff6b00]/25 hover:shadow-[0_20px_50px_-20px_rgba(255,107,0,0.35)] ${
-          isGrid ? "aspect-video" : "aspect-video [transform:translate3d(0,0,0)] [backface-visibility:hidden]"
+        className={`group relative flex w-full flex-col justify-end overflow-hidden rounded-2xl border border-(--c-line)/[0.08] bg-(--c-surface-3) transition hover:border-[#ff6b00]/25 hover:shadow-[0_20px_50px_-20px_rgba(255,107,0,0.35)] ${
+          isGrid ? "aspect-[1024/530]" : "aspect-[1024/530] [transform:translate3d(0,0,0)] [backface-visibility:hidden]"
         }`}
         style={
           isGrid
@@ -56,7 +56,7 @@ export const PortfolioShowcaseCard = memo(
           />
         ) : (
           <div
-            className="absolute inset-0 bg-gradient-to-br from-[#ff6b00]/20 via-[#1a1a1a] to-[#0a0a0a]"
+            className="absolute inset-0 bg-gradient-to-br from-[#ff6b00]/20 via-(--c-surface-3) to-(--c-surface-3)"
             aria-hidden
           />
         )}

@@ -46,7 +46,7 @@ function PlaceholderThumb({
       className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden select-none"
       aria-hidden="true"
     >
-      <div className="absolute inset-0" style={{ background: `linear-gradient(135deg,${c1}22 0%,${c2}14 50%,#0a0a0a 100%)` }} />
+      <div className="absolute inset-0" style={{ background: `linear-gradient(135deg,${c1}22 0%,${c2}14 50%,var(--c-bg) 100%)` }} />
       <div
         className="absolute inset-0 opacity-[0.07]"
         style={{
@@ -61,7 +61,7 @@ function PlaceholderThumb({
       >
         {initials(name)}
       </div>
-      <p className="relative z-10 mt-3 max-w-[80%] truncate text-center text-[13px] font-semibold text-white/70">{name}</p>
+      <p className="relative z-10 mt-3 max-w-[80%] truncate text-center text-[13px] font-semibold text-(--c-ink-3)">{name}</p>
       <div className="relative z-10 mt-2 flex flex-wrap justify-center gap-1 px-4">
         {tech.slice(0, 3).map((t) => (
           <span key={t} className="rounded px-1.5 py-0.5 font-mono text-[9px] font-medium" style={{ background: `${c1}18`, color: `${c1}cc` }}>
@@ -80,7 +80,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="card-surface group flex flex-col overflow-hidden transition hover:border-[#ff6600]/40 hover:shadow-[0_0_30px_rgba(255,102,0,0.1)]">
       {/* Thumbnail */}
-      <div className="relative h-44 w-full overflow-hidden bg-zinc-900/60">
+      <div className="relative aspect-[1024/530] w-full overflow-hidden bg-(--c-surface-3)">
         {thumb ? (
           <Image
             src={thumb}
@@ -99,11 +99,11 @@ export function ProjectCard({ project }: { project: Project }) {
 
       {/* Body */}
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-[17px] font-semibold text-white">{project.name}</h3>
-        <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-zinc-400">{project.shortDescription}</p>
+        <h3 className="text-[17px] font-semibold text-(--c-ink)">{project.name}</h3>
+        <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-(--c-ink-6)">{project.shortDescription}</p>
         <div className="mt-4 flex flex-wrap gap-1.5">
           {project.techStack.slice(0, 4).map((tag) => (
-            <span key={tag} className="rounded-md border border-zinc-800 bg-zinc-900 px-2 py-0.5 font-mono text-[10.5px] text-zinc-500">
+            <span key={tag} className="rounded-md border border-(--c-line-solid) bg-(--c-surface) px-2 py-0.5 font-mono text-[10.5px] text-zinc-500">
               {tag}
             </span>
           ))}

@@ -22,7 +22,7 @@ export function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+      <h2 className="mt-2 text-3xl font-bold tracking-tight text-(--c-ink) sm:text-4xl">
         {title}
         {titleAccent && (
           <>
@@ -32,7 +32,7 @@ export function SectionHeading({
         )}
       </h2>
       {description && (
-        <p className={`mt-3 text-base text-zinc-400 ${align === "center" ? "mx-auto" : ""}`}>
+        <p className={`mt-3 text-base text-(--c-ink-6) ${align === "center" ? "mx-auto" : ""}`}>
           {description}
         </p>
       )}

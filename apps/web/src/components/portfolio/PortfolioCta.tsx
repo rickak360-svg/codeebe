@@ -7,7 +7,7 @@ import { siteConfig } from "@/config/site";
 
 export function PortfolioCta() {
   return (
-    <section className="border-t border-white/[0.06] bg-white/[0.015] py-20 sm:py-24">
+    <section className="border-t border-(--c-line)/[0.08] bg-(--c-surface-4) py-20 sm:py-24">
       <div className="site-container">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -20,12 +20,12 @@ export function PortfolioCta() {
           <p className="relative mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#ff6b00]/80">
             Your project next?
           </p>
-          <h2 className="relative font-[family-name:var(--font-family-display)] text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="relative font-[family-name:var(--font-family-display)] text-3xl font-bold text-(--c-ink) sm:text-4xl">
             Let&apos;s add your product to this list
           </h2>
-          <p className="relative mx-auto mt-4 max-w-md text-[14px] leading-relaxed text-white/50">
+          <p className="relative mx-auto mt-4 max-w-md text-[14px] leading-relaxed text-(--c-ink-5)">
             We&apos;re taking on new projects. Tell us what you need and we&apos;ll send a
-            detailed estimate and SRS within 24 hours.
+            detailed estimate and project plan within 24 hours.
           </p>
           <div className="relative mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
@@ -39,7 +39,7 @@ export function PortfolioCta() {
               href={siteConfig.calendlyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-xl border border-white/10 px-7 py-3 text-sm font-medium text-white/60 hover:border-white/20 hover:text-white transition-all"
+              className="flex items-center gap-2 rounded-xl border border-(--c-line)/10 px-7 py-3 text-sm font-medium text-(--c-ink-4) hover:border-(--c-line)/20 hover:text-(--c-ink) transition-all"
             >
               <MaterialIcon name="calendar_today" className="!text-[15px]" />
               Book a Discovery Call

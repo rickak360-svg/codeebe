@@ -4,6 +4,8 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import { CacheKeys, CacheTtl } from '../cache/cache.keys';
+import { CacheService } from '../cache/cache.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { toPublicProject, toShowcaseProject } from './project.mapper';
 import type {
@@ -14,24 +16,60 @@ import type {
 
 @Injectable()
 export class ProjectsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly cache: CacheService,
+  ) {}
 
   async findPublished(): Promise<PublicShowcaseProject[]> {
-    const rows = await this.prisma.showcaseProject.findMany({
-      where: { published: true },
-      orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+    return this.cache.wrap(CacheKeys.projects, CacheTtl.cms, async () => {
+      const rows = await this.prisma.showcaseProject.findMany({
+        where: { published: true },
+        orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+        select: {
+          slug: true,
+          name: true,
+          category: true,
+          shortDescription: true,
+          techStack: true,
+          overview: true,
+          problemSolved: true,
+          keyFeatures: true,
+          businessValue: true,
+          costRange: true,
+        },
+      });
+      return rows.map(toPublicProject);
     });
-    return rows.map(toPublicProject);
   }
 
   async findPublishedBySlug(slug: string): Promise<PublicShowcaseProject> {
+    const cached = await this.cache.get<PublicShowcaseProject>(
+      CacheKeys.project(slug),
+    );
+    if (cached) return cached;
+
     const row = await this.prisma.showcaseProject.findFirst({
       where: { slug, published: true },
+      select: {
+        slug: true,
+        name: true,
+        category: true,
+        shortDescription: true,
+        techStack: true,
+        overview: true,
+        problemSolved: true,
+        keyFeatures: true,
+        businessValue: true,
+        costRange: true,
+      },
     });
     if (!row) {
       throw new NotFoundException(`Project "${slug}" not found`);
     }
-    return toPublicProject(row);
+    const project = toPublicProject(row);
+    await this.cache.set(CacheKeys.project(slug), project, CacheTtl.cms);
+    return project;
   }
 
   async findAllAdmin(): Promise<ShowcaseProject[]> {
@@ -57,6 +95,7 @@ export class ProjectsService {
       const row = await this.prisma.showcaseProject.create({
         data: this.toCreateData(input, slug),
       });
+      await this.invalidatePublicCache(row.slug);
       return toShowcaseProject(row);
     } catch (error) {
       if (
@@ -76,6 +115,11 @@ export class ProjectsService {
     if (input.slug !== undefined) {
       input.slug = this.normalizeSlug(input.slug);
     }
+
+    const existing = await this.prisma.showcaseProject.findUnique({
+      where: { id },
+      select: { slug: true },
+    });
 
     try {
       const row = await this.prisma.showcaseProject.update({
@@ -109,6 +153,7 @@ export class ProjectsService {
           ...(input.sortOrder !== undefined && { sortOrder: input.sortOrder }),
         },
       });
+      await this.invalidatePublicCache(existing?.slug, row.slug);
       return toShowcaseProject(row);
     } catch (error) {
       if (
@@ -129,7 +174,8 @@ export class ProjectsService {
 
   async remove(id: string): Promise<void> {
     try {
-      await this.prisma.showcaseProject.delete({ where: { id } });
+      const row = await this.prisma.showcaseProject.delete({ where: { id } });
+      await this.invalidatePublicCache(row.slug);
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -142,11 +188,24 @@ export class ProjectsService {
   }
 
   async countStats(): Promise<{ total: number; published: number }> {
-    const [total, published] = await Promise.all([
-      this.prisma.showcaseProject.count(),
-      this.prisma.showcaseProject.count({ where: { published: true } }),
-    ]);
-    return { total, published };
+    const groups = await this.prisma.showcaseProject.groupBy({
+      by: ['published'],
+      _count: { _all: true },
+    });
+    const published =
+      groups.find((g) => g.published)?._count._all ?? 0;
+    const unpublished =
+      groups.find((g) => !g.published)?._count._all ?? 0;
+    return { total: published + unpublished, published };
+  }
+
+  private async invalidatePublicCache(...slugs: Array<string | undefined>) {
+    const keys = [
+      CacheKeys.projects,
+      CacheKeys.adminOverview,
+      ...slugs.filter((slug): slug is string => Boolean(slug)).map(CacheKeys.project),
+    ];
+    await this.cache.del(...keys);
   }
 
   private toCreateData(

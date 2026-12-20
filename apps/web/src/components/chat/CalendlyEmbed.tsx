@@ -38,14 +38,14 @@ export function CalendlyEmbed({ onClose, prefillData }: CalendlyEmbedProps) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
+      <div className="flex items-center justify-between border-b border-(--c-line)/[0.08] px-4 py-3">
         <div className="flex items-center gap-2">
           <MaterialIcon name="calendar_today" className="!text-[18px] text-[#ff6b00]" />
-          <span className="text-[13px] font-semibold text-white">Schedule a Discovery Call</span>
+          <span className="text-[13px] font-semibold text-(--c-ink)">Schedule a Discovery Call</span>
         </div>
         <button
           onClick={onClose}
-          className="flex h-7 w-7 items-center justify-center rounded-lg text-white/40 transition-colors hover:bg-white/5 hover:text-white/70"
+          className="flex h-7 w-7 items-center justify-center rounded-lg text-(--c-ink-6) transition-colors hover:bg-(--c-line)/[0.05] hover:text-(--c-ink)"
         >
           <MaterialIcon name="close" className="!text-[18px]" />
         </button>

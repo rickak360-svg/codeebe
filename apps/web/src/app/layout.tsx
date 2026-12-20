@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { Bricolage_Grotesque, JetBrains_Mono, Outfit } from "next/font/google";
+import { Preloader } from "@/components/layout/Preloader";
 import { SiteLayout } from "@/components/layout/SiteLayout";
 import "./globals.css";
 
-const hankenGrotesk = Hanken_Grotesk({
+const bricolage = Bricolage_Grotesque({
   variable: "--font-family-display",
   subsets: ["latin"],
-  weight: ["400", "700", "800"],
+  weight: ["500", "600", "700", "800"],
 });
 
-const inter = Inter({
+const outfit = Outfit({
   variable: "--font-family-body",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -22,15 +22,8 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["500"],
 });
 
-const ethnocentric = localFont({
-  src: "../fonts/ethnocentric.woff",
-  variable: "--font-family-ethno",
-  weight: "400",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Codeebe | Premium Product Engineering Studio",
+  title: "Codeebe | Product Studio",
   description:
     "We build SaaS, automation, AI workflows and product platforms with product-first thinking, clean architecture, and launch-ready delivery.",
   icons: {
@@ -50,10 +43,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      style={{ colorScheme: "dark" }}
-      className={`dark ${hankenGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${ethnocentric.variable} h-full`}
+      suppressHydrationWarning
+      className={`${bricolage.variable} ${outfit.variable} ${jetbrainsMono.variable} h-full`}
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("codeebe-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}try{var d=document.documentElement;if(sessionStorage.getItem("codeebe-preloader-seen")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("pl-skip");else{d.classList.add("preloading");setTimeout(function(){d.classList.remove("preloading")},12000)}}catch(e){}`,
+          }}
+        />
+        <noscript>
+          <style>{`#site-preloader{display:none!important}`}</style>
+        </noscript>
         <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
         <link rel="icon" href="/icon.png" type="image/png" sizes="512x512" />
         <link rel="apple-touch-icon" href="/apple-icon.png" sizes="180x180" />
@@ -63,6 +64,7 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full flex-col bg-[var(--background)] font-[family-name:var(--font-family-body)] text-[var(--foreground)] antialiased">
+        <Preloader />
         <SiteLayout>{children}</SiteLayout>
       </body>
     </html>

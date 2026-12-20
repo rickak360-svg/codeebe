@@ -37,7 +37,17 @@ export type Lead = {
   estimate?: EstimateResult;
 };
 
+export type CaptureLeadInput = {
+  leadId?: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  companyName?: string;
+};
+
 export type CreateLeadInput = {
+  /** Existing partially-captured lead to complete instead of creating a new row. */
+  leadId?: string;
   fullName: string;
   email: string;
   phone: string;

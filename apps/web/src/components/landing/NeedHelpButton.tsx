@@ -6,7 +6,7 @@ import { MaterialIcon } from "@/components/home/MaterialIcon";
 import { siteConfig } from "@/config/site";
 
 const linkClassName =
-  "fixed bottom-6 left-1/2 z-40 flex items-center gap-2 rounded-full bg-[#111111] px-4 py-2.5 text-sm font-medium text-white shadow-[0_8px_24px_-6px_rgba(0,0,0,0.45)] transition-[background-color,box-shadow] duration-300 hover:bg-[#1a1a1a] hover:shadow-[0_10px_28px_-6px_rgba(0,0,0,0.5)] sm:bottom-8 sm:px-5 sm:py-3";
+  "fixed bottom-6 left-1/2 z-40 flex items-center gap-2 rounded-full border border-(--c-line)/10 bg-(--c-surface) px-4 py-2.5 text-sm font-medium text-(--c-ink) shadow-[0_8px_24px_-6px_rgba(47,38,32,0.16)] transition-[background-color,box-shadow] duration-300 hover:bg-(--c-surface-3) hover:shadow-[0_10px_28px_-6px_rgba(47,38,32,0.2)] sm:bottom-8 sm:px-5 sm:py-3";
 
 function getXOffset(inHero: boolean, width: number, viewportWidth: number) {
   const rightPadding = viewportWidth >= 640 ? 24 : 16;

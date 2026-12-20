@@ -1,4 +1,13 @@
-import { Body, Controller, Get, NotFoundException, Param, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  NotFoundException,
+  Param,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
 import {
@@ -6,7 +15,10 @@ import {
   QUEUES,
   type ExampleJobPayload,
 } from '@codeebe/queue';
+import { AdminGuard } from '../auth/admin.guard';
 
+@UseGuards(AdminGuard)
+@Throttle({ default: { limit: 20, ttl: 60_000 } })
 @Controller('jobs')
 export class JobsController {
   constructor(

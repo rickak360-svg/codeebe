@@ -5,14 +5,17 @@ import {
 } from '@nestjs/common';
 import { LeadSource, LeadStatus as DbLeadStatus, Prisma } from '@prisma/client';
 import { randomUUID } from 'crypto';
+import { CacheKeys } from '../cache/cache.keys';
+import { CacheService } from '../cache/cache.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { MailService } from '../mail/mail.service';
 import { AiService } from '../ai/ai.service';
 import { WhatsAppService } from '../notifications/whatsapp.service';
-import { toLead } from './lead.mapper';
+import { LEAD_LIST_SELECT, toLead } from './lead.mapper';
 import { computeLeadScore } from './lead-score.utils';
 import { generateMarketComparison, generateSRS } from './srs.generator';
 import type {
+  CaptureLeadInput,
   CreateLeadInput,
   EstimateResult,
   Lead,
@@ -42,6 +45,11 @@ const CODEEBE_PROVIDES = [
   'Post-launch support options',
 ];
 
+/** Marker for leads that finished step 1 (contact) but not the brief itself. */
+const INCOMPLETE_PROJECT_TYPE = 'Brief not completed';
+const INCOMPLETE_DESCRIPTION =
+  'Visitor shared contact details in the project brief but did not finish it. Follow up to understand their requirement.';
+
 const VALID_STATUSES: LeadStatus[] = [
   'new',
   'contacted',
@@ -58,6 +66,7 @@ export class LeadsService {
     private readonly mail: MailService,
     private readonly ai: AiService,
     private readonly whatsapp: WhatsAppService,
+    private readonly cache: CacheService,
   ) {}
 
   async create(
@@ -72,28 +81,36 @@ export class LeadsService {
     const quotationToken = randomUUID();
     const tokenExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
 
-    const row = await this.prisma.lead.create({
-      data: {
-        fullName: input.fullName.trim(),
-        email: input.email.trim().toLowerCase(),
-        phone: input.phone.trim(),
-        companyName: input.companyName?.trim() || null,
-        projectType: input.projectType,
-        description: input.description.trim(),
-        features: input.features ?? [],
-        timeline: input.timeline,
-        budgetRange: input.budgetRange?.trim() || null,
-        source: input.source ? (input.source as LeadSource) : null,
-        status: DbLeadStatus.new,
-        estimate: estimate as unknown as Prisma.InputJsonValue,
-        srs: srs as unknown as Prisma.InputJsonValue,
-        marketComparison: marketComparison as unknown as Prisma.InputJsonValue,
-        quotationToken,
-        tokenExpiresAt,
-        score,
-        scoreLabel,
-      },
-    });
+    const data = {
+      fullName: input.fullName.trim(),
+      email: input.email.trim().toLowerCase(),
+      phone: input.phone.trim(),
+      companyName: input.companyName?.trim() || null,
+      projectType: input.projectType,
+      description: input.description.trim(),
+      features: input.features ?? [],
+      timeline: input.timeline,
+      budgetRange: input.budgetRange?.trim() || null,
+      source: input.source ? (input.source as LeadSource) : null,
+      status: DbLeadStatus.new,
+      estimate: estimate as unknown as Prisma.InputJsonValue,
+      srs: srs as unknown as Prisma.InputJsonValue,
+      marketComparison: marketComparison as unknown as Prisma.InputJsonValue,
+      quotationToken,
+      tokenExpiresAt,
+      score,
+      scoreLabel,
+    } satisfies Prisma.LeadUncheckedCreateInput;
+
+    // Complete the lead captured in step 1 instead of creating a duplicate.
+    const partial = input.leadId
+      ? await this.findIncompleteLead(input.leadId, data.email)
+      : null;
+    const row = partial
+      ? await this.prisma.lead.update({ where: { id: partial.id }, data })
+      : await this.prisma.lead.create({ data });
+
+    void this.cache.del(CacheKeys.adminOverview);
 
     // Enrich the quotation with AI in the background, then email once ready so
     // the recipient's link shows the AI version. Falls back to the templates
@@ -109,6 +126,61 @@ export class LeadsService {
     });
 
     return { lead: toLead(row), estimate };
+  }
+
+  /**
+   * Saves contact details as soon as the visitor finishes step 1 of the brief
+   * modal, so the team can follow up even if they never finish the brief.
+   * No quotation email / WhatsApp is sent at this point.
+   */
+  async capture(input: CaptureLeadInput): Promise<{ leadId: string }> {
+    const contact = {
+      fullName: input.fullName.trim(),
+      email: input.email.trim().toLowerCase(),
+      phone: input.phone.trim(),
+      companyName: input.companyName?.trim() || null,
+    };
+
+    if (input.leadId) {
+      const existing = await this.prisma.lead.findUnique({
+        where: { id: input.leadId },
+      });
+      if (existing && existing.projectType === INCOMPLETE_PROJECT_TYPE) {
+        await this.prisma.lead.update({
+          where: { id: existing.id },
+          data: contact,
+        });
+        return { leadId: existing.id };
+      }
+    }
+
+    const row = await this.prisma.lead.create({
+      data: {
+        ...contact,
+        projectType: INCOMPLETE_PROJECT_TYPE,
+        description: INCOMPLETE_DESCRIPTION,
+        features: [],
+        timeline: 'Not provided',
+        source: LeadSource.estimate,
+        status: DbLeadStatus.new,
+        score: 0,
+        scoreLabel: 'cold',
+      },
+    });
+    void this.cache.del(CacheKeys.adminOverview);
+    return { leadId: row.id };
+  }
+
+  private async findIncompleteLead(id: string, email: string) {
+    const existing = await this.prisma.lead.findUnique({ where: { id } });
+    if (
+      existing &&
+      existing.projectType === INCOMPLETE_PROJECT_TYPE &&
+      existing.email === email
+    ) {
+      return existing;
+    }
+    return null;
   }
 
   private async enrichAndNotify(
@@ -141,6 +213,10 @@ export class LeadsService {
               ai.marketComparison as unknown as Prisma.InputJsonValue,
           },
         });
+        await this.cache.del(
+          CacheKeys.quotation(mail.quotationToken),
+          CacheKeys.quotationPdf(mail.quotationToken),
+        );
       }
     } catch (err) {
       console.error('[AI] Quotation enrichment failed:', err);
@@ -200,12 +276,16 @@ export class LeadsService {
   async findAll(): Promise<Lead[]> {
     const rows = await this.prisma.lead.findMany({
       orderBy: { createdAt: 'desc' },
+      select: LEAD_LIST_SELECT,
     });
     return rows.map(toLead);
   }
 
   async findOne(id: string): Promise<Lead> {
-    const row = await this.prisma.lead.findUnique({ where: { id } });
+    const row = await this.prisma.lead.findUnique({
+      where: { id },
+      select: LEAD_LIST_SELECT,
+    });
     if (!row) {
       throw new NotFoundException(`Lead ${id} not found`);
     }
@@ -221,7 +301,9 @@ export class LeadsService {
       const row = await this.prisma.lead.update({
         where: { id },
         data: { status: status as DbLeadStatus },
+        select: LEAD_LIST_SELECT,
       });
+      void this.cache.del(CacheKeys.adminOverview);
       return toLead(row);
     } catch (error) {
       if (

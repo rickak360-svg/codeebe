@@ -25,7 +25,7 @@ export function ChatInput({ onSend, disabled, placeholder = "Type your message..
   };
 
   return (
-    <div className="border-t border-white/[0.06] bg-[#0a0a0a] p-3">
+    <div className="border-t border-(--c-line)/[0.08] bg-(--c-bg) p-3">
       <div className="flex items-center gap-2">
         <input
           type="text"
@@ -34,7 +34,7 @@ export function ChatInput({ onSend, disabled, placeholder = "Type your message..
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           disabled={disabled}
-          className="flex-1 rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 py-2.5 text-[13px] text-white placeholder:text-white/30 focus:border-[#ff6b00]/30 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/20"
+          className="flex-1 rounded-xl border border-(--c-line)/[0.1] bg-(--c-surface) px-4 py-2.5 text-[13px] text-(--c-ink) placeholder:text-(--c-ink-8) focus:border-[#ff6b00]/30 focus:outline-none focus:ring-2 focus:ring-[#ff6b00]/20"
         />
         <button
           onClick={handleSend}

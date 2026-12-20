@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    localPatterns: [
+      { pathname: "/sections/**" },
+      { pathname: "/**" },
+    ],
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
       { protocol: "https", hostname: "**.amazonaws.com", pathname: "/**" },

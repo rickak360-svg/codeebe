@@ -9,13 +9,13 @@ export const metadata = {
     "Explore SaaS platforms, e-commerce stores, marketplaces, and custom software projects delivered by Codeebe.",
 };
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export default async function PortfolioPage() {
   const projects = await getProjects();
 
   return (
-    <main className="bg-[#0a0a0a]">
+    <main className="bg-(--c-bg)">
       <PortfolioHero count={projects.length} />
       <PortfolioList projects={projects} />
       <PortfolioCta />

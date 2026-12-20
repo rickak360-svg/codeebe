@@ -70,7 +70,20 @@ export type LeadStatus =
   | "converted"
   | "lost";
 
+export type CaptureLeadPayload = {
+  /** Returned by an earlier capture call; reuse when the visitor edits step 1. */
+  leadId?: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  companyName?: string;
+};
+
+export type CaptureLeadResponse = { leadId: string };
+
 export type CreateLeadPayload = {
+  /** Complete the lead created by captureLead instead of creating a duplicate. */
+  leadId?: string;
   fullName: string;
   email: string;
   phone: string;

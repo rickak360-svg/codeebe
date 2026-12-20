@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { CacheService } from './cache/cache.service';
 import { PrismaService } from './prisma/prisma.service';
 
 describe('AppController', () => {
@@ -11,6 +12,13 @@ describe('AppController', () => {
       controllers: [AppController],
       providers: [
         AppService,
+        {
+          provide: CacheService,
+          useValue: {
+            wrap: (_key: string, _ttl: number, factory: () => Promise<unknown>) =>
+              factory(),
+          },
+        },
         {
           provide: PrismaService,
           useValue: {

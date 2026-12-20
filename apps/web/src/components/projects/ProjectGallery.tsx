@@ -83,7 +83,7 @@ export function ProjectGallery({ images, name }: Props) {
       onMouseLeave={() => setPaused(false)}
     >
       {/* main stage (vintage frame) */}
-      <div className="group relative h-[clamp(420px,74vh,780px)] w-full overflow-hidden rounded-2xl border-[3px] border-[#d9c4a3]/25 bg-[#0d0d0d] p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] ring-1 ring-black/40">
+      <div className="group relative h-[clamp(420px,74vh,780px)] w-full overflow-hidden rounded-2xl border-[3px] border-[#d9c4a3]/55 bg-(--c-surface) p-1.5 shadow-[0_24px_60px_-24px_rgba(47,38,32,0.22)] ring-1 ring-(--c-line)/10">
         {/* inner framed area */}
         <div className="relative h-full w-full overflow-hidden rounded-xl border border-[#e9d9bd]/15">
           <AnimatePresence initial={false} custom={direction} mode="popLayout">

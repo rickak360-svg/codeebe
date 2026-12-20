@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 
-const LOGO_PATH = "/logo.png";
+const LOGO_PATH = "/logo-light.png";
 
 type Size = "md" | "lg";
 type Variant = "full" | "header";
@@ -28,6 +28,7 @@ type Props = {
   showTagline?: boolean;
   size?: Size;
   variant?: Variant;
+  onDark?: boolean;
 };
 
 export function BrandLogo({
@@ -35,6 +36,7 @@ export function BrandLogo({
   showTagline = false,
   size = "md",
   variant = "full",
+  onDark = false,
 }: Props) {
   const isHeader = variant === "header";
   const dimensions = isHeader ? headerDimensions : sizeDimensions[size];
@@ -47,14 +49,35 @@ export function BrandLogo({
       href="/"
       className={`inline-flex shrink-0 items-center ${isHeader ? "header-brand-logo h-9 leading-none" : "gap-3"} ${className}`}
     >
-      <Image
-        src={LOGO_PATH}
-        alt={siteConfig.name}
-        width={dimensions.width}
-        height={dimensions.height}
-        className={imageClass}
-        priority
-      />
+      {onDark ? (
+        <Image
+          src="/logo.png"
+          alt={siteConfig.name}
+          width={dimensions.width}
+          height={dimensions.height}
+          className={imageClass}
+          priority
+        />
+      ) : (
+        <>
+          <Image
+            src={LOGO_PATH}
+            alt={siteConfig.name}
+            width={dimensions.width}
+            height={dimensions.height}
+            className={`theme-light-only ${imageClass}`}
+            priority
+          />
+          <Image
+            src="/logo.png"
+            alt=""
+            aria-hidden
+            width={dimensions.width}
+            height={dimensions.height}
+            className={`theme-dark-only ${imageClass}`}
+          />
+        </>
+      )}
       {showTagline && variant === "full" && (
         <span className="hidden text-[10px] font-semibold tracking-[0.2em] text-zinc-500 lg:block">
           {siteConfig.tagline}

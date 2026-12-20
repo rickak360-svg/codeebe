@@ -65,13 +65,13 @@ function ProgressIndicator({
                   ? "rgba(255,122,0,0.12)"
                   : step.done
                     ? "rgba(34,197,94,0.08)"
-                    : "rgba(255,255,255,0.03)",
+                    : "color-mix(in srgb, var(--c-line) 4%, transparent)",
               borderColor:
                 currentStep === step.num
                   ? "rgba(255,122,0,0.4)"
                   : step.done
                     ? "rgba(34,197,94,0.3)"
-                    : "rgba(255,255,255,0.08)",
+                    : "color-mix(in srgb, var(--c-line) 8%, transparent)",
             }}
             style={{ border: "1px solid" }}
           >
@@ -83,8 +83,8 @@ function ProgressIndicator({
                     ? PRIMARY
                     : step.done
                       ? SUCCESS
-                      : "rgba(255,255,255,0.08)",
-                color: currentStep === step.num || step.done ? "#090909" : "#9CA3AF",
+                      : "color-mix(in srgb, var(--c-line) 8%, transparent)",
+                color: currentStep === step.num || step.done ? "#090909" : "var(--c-ink-6)",
               }}
             >
               {step.done && currentStep !== step.num ? (
@@ -95,7 +95,7 @@ function ProgressIndicator({
             </span>
             <span
               className="hidden text-[12px] font-medium sm:inline"
-              style={{ color: currentStep === step.num ? "#FFFFFF" : "#9CA3AF" }}
+              style={{ color: currentStep === step.num ? "var(--c-ink)" : "var(--c-ink-6)" }}
             >
               {step.label}
             </span>
@@ -104,7 +104,7 @@ function ProgressIndicator({
             <div
               className="mx-1 h-px w-6 transition-colors duration-300 sm:mx-2 sm:w-12"
               style={{
-                background: step.done ? SUCCESS : "rgba(255,255,255,0.08)",
+                background: step.done ? SUCCESS : "color-mix(in srgb, var(--c-line) 8%, transparent)",
               }}
             />
           )}
@@ -113,6 +113,15 @@ function ProgressIndicator({
     </div>
   );
 }
+
+const SERVICE_HIGHLIGHTS: Record<ServiceId, string[]> = {
+  "web-development": ["Business sites", "Landing pages", "Web apps"],
+  ecommerce: ["Online checkout", "Catalog tools", "Multi-vendor"],
+  saas: ["Sign-in & billing", "Dashboards", "Team access"],
+  "ai-solutions": ["Assistants", "Automation", "Smart reports"],
+  "mobile-apps": ["iPhone & Android", "Push alerts", "App store launch"],
+  "cloud-devops": ["Safe releases", "Monitoring", "After-launch care"],
+};
 
 function ServiceCard({
   service,
@@ -126,29 +135,27 @@ function ServiceCard({
   index: number;
 }) {
   return (
-    <motion.button
-      type="button"
+    <motion.article
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.06, duration: 0.45 }}
-      whileHover={{ y: -6, scale: 1.01 }}
-      whileTap={{ scale: 0.98 }}
+      whileHover={{ y: -4 }}
       onClick={onSelect}
-      className="group relative w-full overflow-hidden rounded-[24px] p-6 text-left transition-shadow duration-300"
+      className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-[24px] p-6 transition-shadow duration-300"
       style={{
         background: selected
-          ? "linear-gradient(135deg, rgba(255,122,0,0.12) 0%, rgba(18,18,18,0.95) 60%)"
-          : "rgba(18,18,18,0.7)",
+          ? "linear-gradient(135deg, rgba(255,122,0,0.12) 0%, var(--c-surface) 60%)"
+          : "color-mix(in srgb, var(--c-surface) 90%, transparent)",
         border: selected
           ? `1.5px solid ${PRIMARY}`
-          : "1px solid rgba(255,255,255,0.08)",
+          : "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
         boxShadow: selected
-          ? "0 0 48px -12px rgba(255,122,0,0.45), 0 24px 48px -24px rgba(0,0,0,0.8)"
-          : "0 8px 32px -16px rgba(0,0,0,0.6)",
+          ? "0 0 48px -12px rgba(255,122,0,0.45), 0 24px 48px -24px rgba(0,0,0,0.5)"
+          : "0 8px 32px -16px rgba(0,0,0,0.35)",
         backdropFilter: "blur(20px)",
       }}
     >
-      <motion.div
+      <div
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
@@ -156,42 +163,88 @@ function ServiceCard({
         }}
       />
 
-      <motion.div
-        className="absolute right-4 top-4 flex h-7 w-7 items-center justify-center rounded-full"
-        animate={{
-          background: selected ? PRIMARY : "rgba(255,255,255,0.06)",
-          scale: selected ? 1 : 0.9,
-        }}
-      >
-        {selected && <MaterialIcon name="check" className="!text-[16px] text-[#090909]" />}
-      </motion.div>
+      <div className="relative flex flex-1 flex-col">
+        <div className="mb-4 flex items-start justify-between">
+          <div
+            className="flex h-12 w-12 items-center justify-center rounded-2xl"
+            style={{ background: "rgba(255,122,0,0.12)" }}
+          >
+            <MaterialIcon name={service.icon} className="!text-[24px]" style={{ color: PRIMARY }} />
+          </div>
+          <span
+            className="flex h-7 w-7 items-center justify-center rounded-full"
+            style={{
+              background: selected ? PRIMARY : "color-mix(in srgb, var(--c-line) 6%, transparent)",
+            }}
+          >
+            {selected && <MaterialIcon name="check" className="!text-[16px] text-[#090909]" />}
+          </span>
+        </div>
 
-      <div className="relative">
-        <motion.div
-          className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl"
-          style={{ background: "rgba(255,122,0,0.12)" }}
-          whileHover={{ rotate: [0, -5, 5, 0] }}
-          transition={{ duration: 0.4 }}
-        >
-          <MaterialIcon name={service.icon} className="!text-[24px]" style={{ color: PRIMARY }} />
-        </motion.div>
-
-        <h3 className="mb-2 font-[family-name:var(--font-family-display)] text-lg font-bold text-white sm:text-xl">
+        <h3 className="mb-2 font-[family-name:var(--font-family-display)] text-lg font-bold text-(--c-ink) sm:text-xl">
           {service.title}
         </h3>
-        <p className="mb-5 text-[13px] leading-relaxed text-[#9CA3AF]">{service.description}</p>
+        <p className="mb-4 text-[13px] leading-relaxed text-(--c-ink-6)">{service.description}</p>
 
-        <motion.div
-          className="inline-flex items-center gap-2 rounded-xl px-3 py-1.5"
-          style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.06)" }}
-        >
-          <span className="text-[10px] uppercase tracking-wider text-[#9CA3AF]">From</span>
-          <span className="font-[family-name:var(--font-family-display)] text-base font-bold text-white">
-            {formatINR(service.startingPrice)}
+        <div className="mb-5 flex flex-wrap gap-1.5">
+          {SERVICE_HIGHLIGHTS[service.id].map((h) => (
+            <span
+              key={h}
+              className="rounded-lg px-2.5 py-1 text-[11px] font-medium text-(--c-ink-4)"
+              style={{
+                background: "color-mix(in srgb, var(--c-line) 5%, transparent)",
+                border: "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
+              }}
+            >
+              {h}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-auto flex items-baseline justify-between border-t border-(--c-line)/[0.08] pt-4">
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-[10px] uppercase tracking-wider text-(--c-ink-6)">From</span>
+            <span className="font-[family-name:var(--font-family-display)] text-lg font-bold text-(--c-ink)">
+              {formatINR(service.startingPrice)}
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-1 text-[11px] text-(--c-ink-6)">
+            <MaterialIcon name="schedule" className="!text-[13px]" style={{ color: PRIMARY }} />
+            from {service.baseWeeks} wks
           </span>
-        </motion.div>
+        </div>
+
+        <div className="mt-4 grid grid-cols-[1fr_auto] gap-2">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect();
+            }}
+            className="flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-semibold transition-all hover:brightness-110 active:scale-[0.98]"
+            style={{
+              background: selected ? "rgba(255,122,0,0.15)" : PRIMARY,
+              color: selected ? PRIMARY : "#090909",
+              border: selected ? `1px solid ${PRIMARY}` : "1px solid transparent",
+              boxShadow: selected ? "none" : "0 8px 24px -10px rgba(255,122,0,0.6)",
+            }}
+          >
+            {selected ? "Selected" : "Configure & price"}
+            <MaterialIcon name={selected ? "check_circle" : "arrow_forward"} className="!text-[16px]" />
+          </button>
+          <Link
+            href={`/contact?service=${service.id}`}
+            onClick={(e) => e.stopPropagation()}
+            className="flex items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-[13px] font-medium text-(--c-ink-3) transition-all hover:border-[#FF7A00]/40 hover:text-(--c-ink)"
+            style={{ borderColor: "color-mix(in srgb, var(--c-line) 14%, transparent)" }}
+            aria-label={`Talk to us about ${service.title}`}
+          >
+            <MaterialIcon name="chat" className="!text-[15px]" />
+            Talk to us
+          </Link>
+        </div>
       </div>
-    </motion.button>
+    </motion.article>
   );
 }
 
@@ -219,22 +272,20 @@ function BuildApproachCard({
     : null;
 
   return (
-    <motion.button
-      type="button"
+    <motion.article
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.08, duration: 0.4 }}
-      whileHover={{ y: -4, scale: 1.01 }}
-      whileTap={{ scale: 0.98 }}
+      whileHover={{ y: -4 }}
       onClick={onSelect}
-      className="group relative w-full overflow-hidden rounded-[24px] p-6 text-left sm:p-7"
+      className="group relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[24px] p-6 text-left sm:p-7"
       style={{
         background: selected
-          ? "linear-gradient(135deg, rgba(255,122,0,0.12) 0%, rgba(18,18,18,0.95) 60%)"
-          : "rgba(18,18,18,0.8)",
+          ? "linear-gradient(135deg, rgba(255,122,0,0.12) 0%, var(--c-surface) 60%)"
+          : "color-mix(in srgb, var(--c-surface) 94%, transparent)",
         border: selected
           ? `1.5px solid ${PRIMARY}`
-          : "1px solid rgba(255,255,255,0.08)",
+          : "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
         boxShadow: selected
           ? "0 0 40px -12px rgba(255,122,0,0.4)"
           : "0 8px 32px -16px rgba(0,0,0,0.5)",
@@ -257,17 +308,17 @@ function BuildApproachCard({
         <MaterialIcon name={approach.icon} className="!text-[24px]" style={{ color: PRIMARY }} />
       </motion.div>
 
-      <h3 className="mb-2 font-[family-name:var(--font-family-display)] text-xl font-bold text-white">
+      <h3 className="mb-2 font-[family-name:var(--font-family-display)] text-xl font-bold text-(--c-ink)">
         {approach.label}
       </h3>
-      <p className="mb-4 text-[13px] leading-relaxed text-[#9CA3AF]">{approach.description}</p>
+      <p className="mb-4 text-[13px] leading-relaxed text-(--c-ink-6)">{approach.description}</p>
 
       <motion.div className="mb-4 flex flex-wrap gap-1.5">
         {approach.platforms.map((platform) => (
           <span
             key={platform}
-            className="rounded-lg px-2.5 py-1 text-[11px] font-medium text-white/60"
-            style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)" }}
+            className="rounded-lg px-2.5 py-1 text-[11px] font-medium text-(--c-ink-4)"
+            style={{ background: "color-mix(in srgb, var(--c-line) 5%, transparent)", border: "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)" }}
           >
             {platform}
           </span>
@@ -277,15 +328,33 @@ function BuildApproachCard({
       {previewEstimate && (
         <motion.div
           className="inline-flex items-center gap-2 rounded-xl px-3 py-1.5"
-          style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.06)" }}
+          style={{ background: "color-mix(in srgb, var(--c-line) 5%, transparent)", border: "1px solid color-mix(in srgb, var(--c-line) 6%, transparent)" }}
         >
-          <span className="text-[10px] uppercase tracking-wider text-[#9CA3AF]">From</span>
-          <span className="font-[family-name:var(--font-family-display)] text-base font-bold text-white">
+          <span className="text-[10px] uppercase tracking-wider text-(--c-ink-6)">From</span>
+          <span className="font-[family-name:var(--font-family-display)] text-base font-bold text-(--c-ink)">
             {previewEstimate.priceFormatted}
           </span>
         </motion.div>
       )}
-    </motion.button>
+
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onSelect();
+        }}
+        className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-semibold transition-all hover:brightness-110 active:scale-[0.98]"
+        style={{
+          background: selected ? "rgba(255,122,0,0.15)" : PRIMARY,
+          color: selected ? PRIMARY : "#090909",
+          border: selected ? `1px solid ${PRIMARY}` : "1px solid transparent",
+          boxShadow: selected ? "none" : "0 8px 24px -10px rgba(255,122,0,0.6)",
+        }}
+      >
+        {selected ? "Selected" : `Choose ${approach.label}`}
+        <MaterialIcon name={selected ? "check_circle" : "arrow_forward"} className="!text-[16px]" />
+      </button>
+    </motion.article>
   );
 }
 
@@ -311,9 +380,9 @@ function ProjectTypeChip({
       onClick={onSelect}
       className="relative rounded-2xl px-4 py-3 text-[13px] font-medium transition-all duration-200"
       style={{
-        background: selected ? "rgba(255,122,0,0.15)" : "rgba(18,18,18,0.8)",
-        border: selected ? `1.5px solid ${PRIMARY}` : "1px solid rgba(255,255,255,0.08)",
-        color: selected ? "#FFFFFF" : "#9CA3AF",
+        background: selected ? "rgba(255,122,0,0.15)" : "color-mix(in srgb, var(--c-surface) 94%, transparent)",
+        border: selected ? `1.5px solid ${PRIMARY}` : "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
+        color: selected ? "var(--c-ink)" : "var(--c-ink-6)",
         boxShadow: selected ? "0 0 24px -6px rgba(255,122,0,0.4)" : "none",
         backdropFilter: "blur(12px)",
       }}
@@ -348,13 +417,13 @@ function FeatureValue({ value }: { value: boolean | string }) {
   }
   if (value === false) {
     return (
-      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.04] text-white/20">
+      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-(--c-surface-2) text-(--c-ink-9)">
         <MaterialIcon name="remove" className="!text-[14px]" />
       </span>
     );
   }
   return (
-    <span className="text-[12px] font-medium text-white/70">{value}</span>
+    <span className="text-[12px] font-medium text-(--c-ink-3)">{value}</span>
   );
 }
 
@@ -383,13 +452,13 @@ function PackageCard({
       className="relative flex cursor-pointer flex-col rounded-[24px] p-6 transition-all duration-300 sm:p-7"
       style={{
         background: selected
-          ? "linear-gradient(180deg, rgba(255,122,0,0.1) 0%, rgba(18,18,18,0.95) 40%)"
-          : "rgba(18,18,18,0.8)",
+          ? "linear-gradient(180deg, rgba(255,122,0,0.1) 0%, var(--c-surface) 40%)"
+          : "color-mix(in srgb, var(--c-surface) 94%, transparent)",
         border: selected
           ? `2px solid ${PRIMARY}`
           : isPopular
             ? `1.5px solid rgba(255,122,0,0.5)`
-            : "1px solid rgba(255,255,255,0.08)",
+            : "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
         boxShadow: isPopular
           ? "0 0 60px -12px rgba(255,122,0,0.35), 0 32px 64px -32px rgba(0,0,0,0.8)"
           : selected
@@ -419,9 +488,9 @@ function PackageCard({
         <span
           className="mb-4 inline-flex w-fit rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider"
           style={{
-            background: "rgba(255,255,255,0.06)",
-            color: "#9CA3AF",
-            border: "1px solid rgba(255,255,255,0.08)",
+            background: "color-mix(in srgb, var(--c-line) 6%, transparent)",
+            color: "var(--c-ink-6)",
+            border: "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
           }}
         >
           {pkg.badge}
@@ -430,16 +499,16 @@ function PackageCard({
 
       {isPopular && <motion.div className="mb-4 h-3" />}
 
-      <h3 className="font-[family-name:var(--font-family-display)] text-2xl font-bold text-white">
+      <h3 className="font-[family-name:var(--font-family-display)] text-2xl font-bold text-(--c-ink)">
         {pkg.name}
       </h3>
-      <p className="mt-1 text-[13px] text-[#9CA3AF]">{pkg.tagline}</p>
+      <p className="mt-1 text-[13px] text-(--c-ink-6)">{pkg.tagline}</p>
 
-      <div className="my-5 rounded-2xl p-4" style={{ background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.06)" }}>
-        <p className="font-[family-name:var(--font-family-display)] text-3xl font-bold text-white">
+      <div className="my-5 rounded-2xl p-4" style={{ background: "var(--c-surface-2)", border: "1px solid color-mix(in srgb, var(--c-line) 6%, transparent)" }}>
+        <p className="font-[family-name:var(--font-family-display)] text-3xl font-bold text-(--c-ink)">
           {estimate.priceFormatted}
         </p>
-        <p className="mt-1 text-[12px] text-[#9CA3AF]">
+        <p className="mt-1 text-[12px] text-(--c-ink-6)">
           <MaterialIcon name="schedule" className="!text-[13px] mr-1 align-middle" style={{ color: PRIMARY }} />
           {estimate.timeline}
         </p>
@@ -447,7 +516,7 @@ function PackageCard({
 
       <ul className="mb-6 flex-1 space-y-2">
         {pkg.highlights.map((h) => (
-          <li key={h} className="flex items-center gap-2 text-[12.5px] text-white/60">
+          <li key={h} className="flex items-center gap-2 text-[12.5px] text-(--c-ink-4)">
             <span className="h-1 w-1 rounded-full" style={{ background: PRIMARY }} />
             {h}
           </li>
@@ -459,9 +528,9 @@ function PackageCard({
         whileTap={{ scale: 0.97 }}
         className="flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-sm font-semibold transition-colors"
         style={{
-          background: selected ? PRIMARY : "rgba(255,255,255,0.05)",
-          color: selected ? "#090909" : "#FFFFFF",
-          border: selected ? "none" : "1px solid rgba(255,255,255,0.1)",
+          background: selected ? PRIMARY : "color-mix(in srgb, var(--c-line) 5%, transparent)",
+          color: selected ? "#090909" : "var(--c-ink)",
+          border: selected ? "none" : "1px solid color-mix(in srgb, var(--c-line) 10%, transparent)",
           boxShadow: selected ? "0 8px 32px -8px rgba(255,122,0,0.5)" : "none",
         }}
         onClick={(e) => {
@@ -492,29 +561,29 @@ function ComparisonSection({
       transition={{ delay: 0.2 }}
       className="mt-12 overflow-hidden rounded-[24px]"
       style={{
-        background: "rgba(18,18,18,0.6)",
-        border: "1px solid rgba(255,255,255,0.08)",
+        background: "color-mix(in srgb, var(--c-surface) 92%, transparent)",
+        border: "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
         backdropFilter: "blur(20px)",
       }}
     >
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
-        className="flex w-full items-center justify-between px-6 py-5 text-left transition-colors hover:bg-white/[0.02]"
+        className="flex w-full items-center justify-between px-6 py-5 text-left transition-colors hover:bg-(--c-line)/[0.03]"
       >
         <motion.div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em]" style={{ color: `${PRIMARY}cc` }}>
             Full comparison
           </p>
-          <h3 className="mt-1 font-[family-name:var(--font-family-display)] text-xl font-bold text-white">
+          <h3 className="mt-1 font-[family-name:var(--font-family-display)] text-xl font-bold text-(--c-ink)">
             Package feature breakdown
           </h3>
         </motion.div>
         <motion.span
           animate={{ rotate: expanded ? 180 : 0 }}
-          className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/[0.04]"
+          className="flex h-8 w-8 items-center justify-center rounded-xl bg-(--c-surface-2)"
         >
-          <MaterialIcon name="expand_more" className="!text-[20px] text-white/50" />
+          <MaterialIcon name="expand_more" className="!text-[20px] text-(--c-ink-5)" />
         </motion.span>
       </button>
 
@@ -535,8 +604,8 @@ function ComparisonSection({
             >
               <table className="w-full min-w-[600px] border-collapse">
                 <thead>
-                  <tr className="border-b border-white/[0.06]">
-                    <th className="px-3 py-4 text-left text-[11px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
+                  <tr className="border-b border-(--c-line)/[0.08]">
+                    <th className="px-3 py-4 text-left text-[11px] font-semibold uppercase tracking-wider text-(--c-ink-6)">
                       Feature
                     </th>
                     {packageTiers.map((pkg) => (
@@ -555,7 +624,7 @@ function ComparisonSection({
                         <span
                           className="block text-[13px] font-semibold"
                           style={{
-                            color: pkg.popular ? PRIMARY : "#FFFFFF",
+                            color: pkg.popular ? PRIMARY : "var(--c-ink)",
                           }}
                         >
                           {pkg.name}
@@ -565,18 +634,18 @@ function ComparisonSection({
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b border-white/[0.04] bg-white/[0.02]">
-                    <td className="px-3 py-3 text-[12px] font-medium text-[#9CA3AF]">Price</td>
+                  <tr className="border-b border-(--c-line)/[0.06] bg-(--c-surface)">
+                    <td className="px-3 py-3 text-[12px] font-medium text-(--c-ink-6)">Price</td>
                     {packageTiers.map((pkg) => (
-                      <td key={pkg.id} className="px-3 py-3 text-center text-[12px] font-semibold text-white">
+                      <td key={pkg.id} className="px-3 py-3 text-center text-[12px] font-semibold text-(--c-ink)">
                         {estimates[pkg.id].priceFormatted}
                       </td>
                     ))}
                   </tr>
-                  <tr className="border-b border-white/[0.04]">
-                    <td className="px-3 py-3 text-[12px] font-medium text-[#9CA3AF]">Timeline</td>
+                  <tr className="border-b border-(--c-line)/[0.06]">
+                    <td className="px-3 py-3 text-[12px] font-medium text-(--c-ink-6)">Timeline</td>
                     {packageTiers.map((pkg) => (
-                      <td key={pkg.id} className="px-3 py-3 text-center text-[12px] text-white/60">
+                      <td key={pkg.id} className="px-3 py-3 text-center text-[12px] text-(--c-ink-4)">
                         {estimates[pkg.id].timeline}
                       </td>
                     ))}
@@ -587,9 +656,9 @@ function ComparisonSection({
                       initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.02 }}
-                      className={i % 2 === 0 ? "bg-white/[0.015]" : ""}
+                      className={i % 2 === 0 ? "bg-(--c-surface-4)" : ""}
                     >
-                      <td className="px-3 py-3.5 text-[13px] text-white/70">{row.label}</td>
+                      <td className="px-3 py-3.5 text-[13px] text-(--c-ink-3)">{row.label}</td>
                       {packageTiers.map((pkg) => (
                         <td
                           key={pkg.id}
@@ -641,7 +710,7 @@ function StickySummary({
       transition={{ type: "spring", stiffness: 300, damping: 30 }}
       className="fixed bottom-0 left-0 right-0 z-[120]"
       style={{
-        background: "linear-gradient(180deg, transparent 0%, rgba(9,9,9,0.95) 20%)",
+        background: "linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--c-bg) 96%, transparent) 20%)",
         paddingBottom: "env(safe-area-inset-bottom, 0px)",
       }}
     >
@@ -652,7 +721,7 @@ function StickySummary({
         <div
           className="flex flex-col gap-4 rounded-[24px] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
           style={{
-            background: "rgba(18,18,18,0.95)",
+            background: "var(--c-surface)",
             border: `1px solid rgba(255,122,0,0.25)`,
             backdropFilter: "blur(24px)",
             boxShadow: "0 -8px 48px -12px rgba(255,122,0,0.2), 0 24px 48px -24px rgba(0,0,0,0.8)",
@@ -685,8 +754,8 @@ function StickySummary({
             </Link>
             <Link
               href={contactUrl}
-              className="flex flex-1 items-center justify-center gap-2 rounded-2xl border px-5 py-3 text-sm font-medium text-white/70 transition-all hover:border-white/20 hover:text-white sm:flex-none"
-              style={{ borderColor: "rgba(255,255,255,0.12)" }}
+              className="flex flex-1 items-center justify-center gap-2 rounded-2xl border px-5 py-3 text-sm font-medium text-(--c-ink-3) transition-all hover:border-(--c-line)/20 hover:text-(--c-ink) sm:flex-none"
+              style={{ borderColor: "color-mix(in srgb, var(--c-line) 12%, transparent)" }}
             >
               <MaterialIcon name="support_agent" className="!text-[16px]" />
               Talk to Expert
@@ -711,10 +780,10 @@ function SummaryItem({
 }) {
   return (
     <div>
-      <p className="text-[10px] uppercase tracking-wider text-[#9CA3AF]">{label}</p>
+      <p className="text-[10px] uppercase tracking-wider text-(--c-ink-6)">{label}</p>
       <p
         className={`font-medium ${large ? "text-lg" : "text-[13px]"}`}
-        style={{ color: highlight ? PRIMARY : "#FFFFFF" }}
+        style={{ color: highlight ? PRIMARY : "var(--c-ink)" }}
       >
         {value}
       </p>
@@ -776,6 +845,12 @@ export function PackageConfigurator() {
   const selectedProject = projectTypes.find((p) => p.id === projectTypeId);
   const selectedPackage = packageTiers.find((p) => p.id === packageId);
 
+  const scrollToStep = useCallback((anchor: string) => {
+    window.setTimeout(() => {
+      document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+  }, []);
+
   const handleServiceSelect = useCallback((id: ServiceId) => {
     setServiceId(id);
     setBuildApproachId(null);
@@ -783,20 +858,23 @@ export function PackageConfigurator() {
     setPackageId(null);
     setTypeSearch("");
     if (isMobile) setMobileStep(2);
-  }, [isMobile]);
+    scrollToStep(serviceNeedsBuildApproach(id) ? "step-build" : "step-type");
+  }, [isMobile, scrollToStep]);
 
   const handleBuildSelect = useCallback((id: BuildApproachId) => {
     setBuildApproachId(id);
     setProjectTypeId(null);
     setPackageId(null);
     if (isMobile) setMobileStep(3);
-  }, [isMobile]);
+    scrollToStep("step-type");
+  }, [isMobile, scrollToStep]);
 
   const handleTypeSelect = useCallback((id: string) => {
     setProjectTypeId(id);
     setPackageId(null);
     if (isMobile) setMobileStep(packageStepNum);
-  }, [isMobile, packageStepNum]);
+    scrollToStep("step-package");
+  }, [isMobile, packageStepNum, scrollToStep]);
 
   const estimates = useMemo(() => {
     if (!serviceId || !projectTypeId) return null;
@@ -851,7 +929,7 @@ export function PackageConfigurator() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             onClick={() => setMobileStep((s) => Math.max(1, s - 1))}
-            className="mb-6 flex items-center gap-1.5 text-[13px] text-[#9CA3AF] transition-colors hover:text-white"
+            className="mb-6 flex items-center gap-1.5 text-[13px] text-(--c-ink-6) transition-colors hover:text-(--c-ink)"
           >
             <MaterialIcon name="arrow_back" className="!text-[16px]" />
             Back
@@ -863,11 +941,12 @@ export function PackageConfigurator() {
           {showStep(1) && (
             <motion.div
               key="step-1"
+              id="choose-service"
               variants={stepVariants}
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="mb-12"
+              className="mb-12 scroll-mt-28"
             >
               <StepHeader
                 step={1}
@@ -875,7 +954,7 @@ export function PackageConfigurator() {
                 subtitle="Select the category that best matches your project vision."
               />
               <motion.div
-                className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+                className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
               >
                 {services.map((service, i) => (
                   <ServiceCard
@@ -896,16 +975,17 @@ export function PackageConfigurator() {
           {serviceId && needsBuildApproach && showStep(2) && (
             <motion.div
               key="step-build"
+              id="step-build"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
-              className="mb-12"
+              className="mb-12 scroll-mt-28"
             >
               <StepHeader
                 step={2}
                 title="Choose build approach"
-                subtitle="CMS platforms cost less and launch faster. Custom builds offer full flexibility."
+                subtitle="Ready-made options cost less and launch faster. Custom builds offer full flexibility."
                 selectedLabel={selectedService?.title}
               />
               <div className="grid gap-4 sm:grid-cols-2">
@@ -929,11 +1009,12 @@ export function PackageConfigurator() {
           {typeStepReady && showStep(typeStepNum) && (
             <motion.div
               key="step-type"
+              id="step-type"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }}
-              className="mb-12"
+              className="mb-12 scroll-mt-28"
             >
               <StepHeader
                 step={typeStepNum}
@@ -952,24 +1033,24 @@ export function PackageConfigurator() {
                 transition={{ delay: 0.15 }}
                 className="mb-5 flex items-center gap-3 rounded-2xl px-4 py-3"
                 style={{
-                  background: "rgba(18,18,18,0.8)",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "color-mix(in srgb, var(--c-surface) 94%, transparent)",
+                  border: "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
                   backdropFilter: "blur(12px)",
                 }}
               >
-                <MaterialIcon name="search" className="!text-[18px] text-[#9CA3AF]" />
+                <MaterialIcon name="search" className="!text-[18px] text-(--c-ink-6)" />
                 <input
                   type="text"
                   placeholder="Search project types..."
                   value={typeSearch}
                   onChange={(e) => setTypeSearch(e.target.value)}
-                  className="flex-1 bg-transparent text-[14px] text-white outline-none placeholder:text-[#9CA3AF]/60"
+                  className="flex-1 bg-transparent text-[14px] text-(--c-ink) outline-none placeholder:text-(--c-ink-6)/60"
                 />
                 {typeSearch && (
                   <button
                     type="button"
                     onClick={() => setTypeSearch("")}
-                    className="text-[#9CA3AF] hover:text-white"
+                    className="text-(--c-ink-6) hover:text-(--c-ink)"
                   >
                     <MaterialIcon name="close" className="!text-[16px]" />
                   </button>
@@ -987,7 +1068,7 @@ export function PackageConfigurator() {
                   />
                 ))}
                 {filteredTypes.length === 0 && (
-                  <p className="py-8 text-center text-[14px] text-[#9CA3AF]">
+                  <p className="py-8 text-center text-[14px] text-(--c-ink-6)">
                     No project types match your search.
                   </p>
                 )}
@@ -1001,6 +1082,8 @@ export function PackageConfigurator() {
           {projectTypeId && serviceId && typeStepReady && showStep(packageStepNum) && estimates && (
             <motion.div
               key="step-package"
+              id="step-package"
+              className="scroll-mt-28"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
@@ -1042,13 +1125,13 @@ export function PackageConfigurator() {
                     border: "1px solid rgba(255,122,0,0.15)",
                   }}
                 >
-                  <p className="text-[13px] text-[#9CA3AF]">
+                  <p className="text-[13px] text-(--c-ink-6)">
                     Professional estimate:{" "}
-                    <span className="font-semibold text-white">
+                    <span className="font-semibold text-(--c-ink)">
                       {estimates.professional.priceFormatted}
                     </span>
                     {" · "}
-                    <span className="text-white/70">{estimates.professional.timeline}</span>
+                    <span className="text-(--c-ink-3)">{estimates.professional.timeline}</span>
                   </p>
                 </motion.div>
               )}
@@ -1162,10 +1245,10 @@ function StepHeader({
           </span>
         )}
       </div>
-      <h2 className="font-[family-name:var(--font-family-display)] text-2xl font-bold text-white sm:text-3xl lg:text-4xl">
+      <h2 className="font-[family-name:var(--font-family-display)] text-2xl font-bold text-(--c-ink) sm:text-3xl lg:text-4xl">
         {title}
       </h2>
-      <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-[#9CA3AF]">{subtitle}</p>
+      <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-(--c-ink-6)">{subtitle}</p>
     </motion.div>
   );
 }
@@ -1177,15 +1260,15 @@ function SelectedPill({ label, onEdit }: { label: string; onEdit: () => void }) 
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
       onClick={onEdit}
-      className="flex items-center gap-2 rounded-full px-4 py-2 text-[12px] font-medium text-white/70 transition-colors hover:text-white"
+      className="flex items-center gap-2 rounded-full px-4 py-2 text-[12px] font-medium text-(--c-ink-3) transition-colors hover:text-(--c-ink)"
       style={{
-        background: "rgba(18,18,18,0.8)",
-        border: "1px solid rgba(255,255,255,0.08)",
+        background: "color-mix(in srgb, var(--c-surface) 94%, transparent)",
+        border: "1px solid color-mix(in srgb, var(--c-line) 8%, transparent)",
       }}
     >
       <MaterialIcon name="check_circle" className="!text-[14px]" style={{ color: SUCCESS }} />
       {label}
-      <MaterialIcon name="edit" className="!text-[13px] text-[#9CA3AF]" />
+      <MaterialIcon name="edit" className="!text-[13px] text-(--c-ink-6)" />
     </motion.button>
   );
 }

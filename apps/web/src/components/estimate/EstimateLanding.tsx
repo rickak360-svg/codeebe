@@ -10,14 +10,14 @@ const BENEFITS = [
   {
     icon: "auto_awesome",
     color: "#ff6b00",
-    title: "AI-Powered Analysis",
-    desc: "Your brief is analyzed instantly — project type, features, and timeline are pre-filled for you.",
+    title: "A helpful first read",
+    desc: "Your brief is reviewed instantly — project type, features, and timeline are filled in for you.",
   },
   {
     icon: "description",
     color: "#8b5cf6",
-    title: "Full SRS Document",
-    desc: "Receive a structured Software Requirements Specification with scope, tech stack, and functional requirements.",
+    title: "A clear project plan",
+    desc: "Receive a written plan with scope, the pieces included, and what the product should do.",
   },
   {
     icon: "payments",
@@ -66,7 +66,7 @@ export function EstimateLanding() {
     <>
       <ProjectBriefModal open={modalOpen} onClose={() => setModalOpen(false)} />
 
-      <div className="relative min-h-screen overflow-hidden bg-[#0a0a0a]">
+      <div className="relative min-h-screen overflow-hidden bg-(--c-bg)">
         {/* Ambient glows */}
         <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-[#ff6b00]/[0.06] blur-[120px]" aria-hidden />
         <div className="pointer-events-none absolute -left-20 top-1/2 h-[300px] w-[300px] rounded-full bg-[#8b5cf6]/[0.04] blur-[100px]" aria-hidden />
@@ -89,11 +89,11 @@ export function EstimateLanding() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08, duration: 0.4 }}
-              className="font-[family-name:var(--font-family-display)] text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-[3.25rem]"
+              className="font-[family-name:var(--font-family-display)] text-4xl font-bold leading-tight text-(--c-ink) sm:text-5xl lg:text-[3.25rem]"
             >
               Get your project{" "}
               <span className="bg-gradient-to-r from-[#ff6b00] to-[#ff9a00] bg-clip-text text-transparent">
-                estimate & SRS
+                estimate & plan
               </span>{" "}
               in minutes
             </motion.h1>
@@ -102,10 +102,10 @@ export function EstimateLanding() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.14, duration: 0.38 }}
-              className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-white/50"
+              className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-(--c-ink-5)"
             >
               Answer 5 guided questions about your project. Our system instantly generates a detailed
-              quotation, SRS, market comparison, and delivery roadmap — sent straight to your inbox.
+              quotation, project plan, market comparison, and delivery roadmap — sent straight to your inbox.
             </motion.p>
 
             <motion.div
@@ -128,7 +128,7 @@ export function EstimateLanding() {
                 href={siteConfig.calendlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-xl border border-white/10 px-7 py-3.5 text-[15px] font-medium text-white/60 transition-all hover:border-white/20 hover:text-white"
+                className="flex items-center gap-2 rounded-xl border border-(--c-line)/10 px-7 py-3.5 text-[15px] font-medium text-(--c-ink-4) transition-all hover:border-(--c-line)/20 hover:text-(--c-ink)"
               >
                 <MaterialIcon name="calendar_today" className="!text-[16px]" />
                 Book a Discovery Call
@@ -143,8 +143,8 @@ export function EstimateLanding() {
             transition={{ delay: 0.28, duration: 0.4 }}
             className="mx-auto mb-16 max-w-3xl"
           >
-            <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] px-6 py-5">
-              <p className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-white/30">
+            <div className="rounded-2xl border border-(--c-line)/[0.08] bg-(--c-surface) px-6 py-5">
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-(--c-ink-8)">
                 How it works — 5 steps
               </p>
               <div className="flex flex-wrap items-center gap-y-3">
@@ -154,10 +154,10 @@ export function EstimateLanding() {
                       <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#ff6b00]/15 text-[10px] font-bold text-[#ff6b00]">
                         {s.step}
                       </span>
-                      <span className="text-[12.5px] font-medium text-white/65">{s.label}</span>
+                      <span className="text-[12.5px] font-medium text-(--c-ink-4)">{s.label}</span>
                     </div>
                     {i < STEPS.length - 1 && (
-                      <span className="mx-3 text-white/15">→</span>
+                      <span className="mx-3 text-[#b5a79c]">→</span>
                     )}
                   </div>
                 ))}
@@ -168,7 +168,7 @@ export function EstimateLanding() {
           {/* ── Benefits grid ── */}
           <div className="mx-auto max-w-5xl">
             <div className="mb-8 text-center">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-white/30">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-(--c-ink-8)">
                 What you receive
               </p>
             </div>
@@ -179,7 +179,7 @@ export function EstimateLanding() {
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.32 + i * 0.06, duration: 0.36 }}
-                  className="group relative overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 transition-colors hover:border-white/10 hover:bg-white/[0.04]"
+                  className="group relative overflow-hidden rounded-xl border border-(--c-line)/[0.08] bg-(--c-surface) p-5 transition-colors hover:border-(--c-line)/10 hover:bg-(--c-line)/[0.04]"
                 >
                   {/* Subtle color glow */}
                   <div
@@ -193,8 +193,8 @@ export function EstimateLanding() {
                   >
                     <MaterialIcon name={b.icon} className="!text-[20px]" style={{ color: b.color }} />
                   </div>
-                  <p className="mb-1.5 text-[13.5px] font-semibold text-white/85">{b.title}</p>
-                  <p className="text-[12.5px] leading-relaxed text-white/40">{b.desc}</p>
+                  <p className="mb-1.5 text-[13.5px] font-semibold text-(--c-ink)/85">{b.title}</p>
+                  <p className="text-[12.5px] leading-relaxed text-(--c-ink-6)">{b.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -216,7 +216,7 @@ export function EstimateLanding() {
               Open Project Brief Wizard
               <MaterialIcon name="arrow_forward" className="!text-[15px] transition-transform group-hover:translate-x-1" />
             </button>
-            <p className="mt-3 text-[11px] text-white/25">
+            <p className="mt-3 text-[11px] text-(--c-ink-8)">
               Free · No sign-up required · Quotation link expires in 24h
             </p>
           </motion.div>

@@ -4,6 +4,8 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import { CacheKeys, CacheTtl } from '../cache/cache.keys';
+import { CacheService } from '../cache/cache.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { toPublicServices, toServiceItem } from './service.mapper';
 import type {
@@ -14,14 +16,24 @@ import type {
 
 @Injectable()
 export class ServicesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly cache: CacheService,
+  ) {}
 
   async findPublished(): Promise<PublicServicesResponse> {
-    const rows = await this.prisma.serviceItem.findMany({
-      where: { published: true },
-      orderBy: [{ sortOrder: 'asc' }, { title: 'asc' }],
+    return this.cache.wrap(CacheKeys.services, CacheTtl.cms, async () => {
+      const rows = await this.prisma.serviceItem.findMany({
+        where: { published: true },
+        orderBy: [{ sortOrder: 'asc' }, { title: 'asc' }],
+        select: {
+          kind: true,
+          title: true,
+          description: true,
+        },
+      });
+      return toPublicServices(rows);
     });
-    return toPublicServices(rows);
   }
 
   async findAllAdmin(): Promise<ServiceItem[]> {
@@ -44,6 +56,7 @@ export class ServicesService {
     const row = await this.prisma.serviceItem.create({
       data: this.toCreateData(input),
     });
+    await this.invalidatePublicCache();
     return toServiceItem(row);
   }
 
@@ -64,6 +77,7 @@ export class ServicesService {
           ...(input.sortOrder !== undefined && { sortOrder: input.sortOrder }),
         },
       });
+      await this.invalidatePublicCache();
       return toServiceItem(row);
     } catch (error) {
       if (
@@ -79,6 +93,7 @@ export class ServicesService {
   async remove(id: string): Promise<void> {
     try {
       await this.prisma.serviceItem.delete({ where: { id } });
+      await this.invalidatePublicCache();
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -91,11 +106,17 @@ export class ServicesService {
   }
 
   async countStats(): Promise<{ total: number; published: number }> {
-    const [total, published] = await Promise.all([
-      this.prisma.serviceItem.count(),
-      this.prisma.serviceItem.count({ where: { published: true } }),
-    ]);
-    return { total, published };
+    const groups = await this.prisma.serviceItem.groupBy({
+      by: ['published'],
+      _count: { _all: true },
+    });
+    const published = groups.find((g) => g.published)?._count._all ?? 0;
+    const unpublished = groups.find((g) => !g.published)?._count._all ?? 0;
+    return { total: published + unpublished, published };
+  }
+
+  private async invalidatePublicCache() {
+    await this.cache.del(CacheKeys.services, CacheKeys.adminOverview);
   }
 
   private toCreateData(

@@ -3,11 +3,12 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { MaterialIcon } from "@/components/home/MaterialIcon";
+import { SectionVisual } from "@/components/brand/SectionVisual";
 import { siteConfig } from "@/config/site";
 
 export function ServicesCta() {
   return (
-    <section className="border-t border-white/[0.06] py-20 sm:py-24">
+    <section className="border-t border-(--c-line)/[0.08] py-20 sm:py-24">
       <div className="site-container">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -20,13 +21,18 @@ export function ServicesCta() {
           <p className="relative mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#ff6b00]/80">
             Start Today
           </p>
-          <h2 className="relative font-[family-name:var(--font-family-display)] text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="relative font-[family-name:var(--font-family-display)] text-3xl font-bold text-(--c-ink) sm:text-4xl">
             Ready to build your product?
           </h2>
-          <p className="relative mx-auto mt-4 max-w-md text-[14px] leading-relaxed text-white/50">
+          <p className="relative mx-auto mt-4 max-w-md text-[14px] leading-relaxed text-(--c-ink-5)">
             Use our Project Brief Wizard to describe what you need. We&apos;ll send a detailed
-            estimate, SRS, and delivery roadmap to your inbox — free, in under 2 minutes.
+            estimate, project plan, and delivery roadmap to your inbox — free, in under 2 minutes.
           </p>
+          <SectionVisual
+            name="services-cta"
+            alt="Start a product build with Codeebe"
+            className="relative mx-auto mt-8 max-w-2xl"
+          />
           <div className="relative mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/estimate"
@@ -39,7 +45,7 @@ export function ServicesCta() {
               href={siteConfig.calendlyUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-xl border border-white/10 px-7 py-3 text-sm font-medium text-white/60 hover:border-white/20 hover:text-white transition-all"
+              className="flex items-center gap-2 rounded-xl border border-(--c-line)/10 px-7 py-3 text-sm font-medium text-(--c-ink-4) hover:border-(--c-line)/20 hover:text-(--c-ink) transition-all"
             >
               <MaterialIcon name="calendar_today" className="!text-[15px]" />
               Book a Discovery Call

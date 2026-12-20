@@ -16,7 +16,7 @@ export function ExpertiseSection() {
             Core expertise
           </h2>
           <p className="landing-lead mt-4">
-            End-to-end product engineering for teams that need reliability, speed, and clarity.
+            End-to-end product work for teams that need reliability, speed, and clarity.
           </p>
         </Reveal>
 

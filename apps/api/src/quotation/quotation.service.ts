@@ -4,6 +4,8 @@ import {
   GoneException,
 } from '@nestjs/common';
 import { InterestLevel } from '@prisma/client';
+import { CacheKeys, CacheTtl } from '../cache/cache.keys';
+import { CacheService } from '../cache/cache.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { MailService } from '../mail/mail.service';
 import type { SRSDocument, MarketComparison } from '../leads/srs.generator';
@@ -15,11 +17,41 @@ export class QuotationService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly mail: MailService,
+    private readonly cache: CacheService,
   ) {}
 
   async getByToken(token: string) {
+    const cached = await this.cache.get<Record<string, unknown>>(
+      CacheKeys.quotation(token),
+    );
+    if (cached) {
+      if (
+        cached.expiresAt &&
+        new Date(String(cached.expiresAt)) < new Date()
+      ) {
+        throw new GoneException(
+          'This quotation link has expired. Please submit a new project brief.',
+        );
+      }
+      return cached;
+    }
+
     const lead = await this.prisma.lead.findUnique({
       where: { quotationToken: token },
+      select: {
+        id: true,
+        fullName: true,
+        projectType: true,
+        timeline: true,
+        features: true,
+        estimate: true,
+        srs: true,
+        marketComparison: true,
+        interestLevel: true,
+        tokenExpiresAt: true,
+        createdAt: true,
+        quotationViewed: true,
+      },
     });
 
     if (!lead) {
@@ -38,7 +70,7 @@ export class QuotationService {
       }).catch(() => {});
     }
 
-    return {
+    const payload = {
       id: lead.id,
       fullName: lead.fullName,
       projectType: lead.projectType,
@@ -48,9 +80,11 @@ export class QuotationService {
       srs: lead.srs,
       marketComparison: lead.marketComparison,
       interestLevel: lead.interestLevel,
-      expiresAt: lead.tokenExpiresAt,
-      createdAt: lead.createdAt,
+      expiresAt: lead.tokenExpiresAt?.toISOString() ?? null,
+      createdAt: lead.createdAt.toISOString(),
     };
+    await this.cache.set(CacheKeys.quotation(token), payload, CacheTtl.quotation);
+    return payload;
   }
 
   async markInterest(token: string, level: 'interested' | 'meeting_requested') {
@@ -79,6 +113,10 @@ export class QuotationService {
         status: updatedStatus as any,
       },
     });
+    await this.cache.del(
+      CacheKeys.quotation(token),
+      CacheKeys.adminOverview,
+    );
 
     // Notify admin (non-blocking)
     const adminEmail = process.env.ADMIN_NOTIFY_EMAIL;
@@ -102,8 +140,29 @@ export class QuotationService {
   }
 
   async getPdfByToken(token: string): Promise<Buffer> {
+    const cachedPdf = await this.cache.get<{
+      expiresAt: string | null;
+      data: string;
+    }>(CacheKeys.quotationPdf(token));
+    if (cachedPdf) {
+      if (cachedPdf.expiresAt && new Date(cachedPdf.expiresAt) < new Date()) {
+        throw new GoneException('This quotation link has expired.');
+      }
+      return Buffer.from(cachedPdf.data, 'base64');
+    }
+
     const lead = await this.prisma.lead.findUnique({
       where: { quotationToken: token },
+      select: {
+        fullName: true,
+        projectType: true,
+        timeline: true,
+        estimate: true,
+        srs: true,
+        marketComparison: true,
+        tokenExpiresAt: true,
+        createdAt: true,
+      },
     });
 
     if (!lead) {
@@ -118,7 +177,7 @@ export class QuotationService {
       throw new NotFoundException('Quotation data is not ready yet.');
     }
 
-    return buildQuotationPdf({
+    const pdf = await buildQuotationPdf({
       fullName: lead.fullName,
       projectType: lead.projectType,
       timeline: lead.timeline,
@@ -127,5 +186,14 @@ export class QuotationService {
       marketComparison: lead.marketComparison as unknown as MarketComparison,
       createdAt: lead.createdAt.toISOString(),
     });
+    await this.cache.set(
+      CacheKeys.quotationPdf(token),
+      {
+        expiresAt: lead.tokenExpiresAt?.toISOString() ?? null,
+        data: pdf.toString('base64'),
+      },
+      CacheTtl.quotationPdf,
+    );
+    return pdf;
   }
 }

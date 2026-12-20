@@ -19,7 +19,7 @@ export function toServiceItem(row: DbServiceItem): ServiceItem {
 }
 
 export function toPublicServices(
-  rows: DbServiceItem[],
+  rows: Array<Pick<DbServiceItem, 'kind' | 'title' | 'description'>>,
 ): PublicServicesResponse {
   const cards: PublicServiceCard[] = [];
   const badges: string[] = [];

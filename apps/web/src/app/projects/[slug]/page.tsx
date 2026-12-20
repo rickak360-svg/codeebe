@@ -7,7 +7,7 @@ import { getAllProjectSlugs, getProjectBySlug } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export async function generateStaticParams() {
   const slugs = await getAllProjectSlugs();
@@ -41,11 +41,11 @@ export default async function ProjectDetailPage({ params }: Props) {
 
       <div className="site-container relative z-10">
         {/* breadcrumb */}
-        <nav className="mb-6 flex items-center gap-1.5 text-[12px] text-white/40">
-          <Link href="/" className="transition-colors hover:text-white/70">Home</Link>
-          <span className="text-white/20">/</span>
-          <Link href="/portfolio" className="transition-colors hover:text-white/70">Portfolio</Link>
-          <span className="text-white/20">/</span>
+        <nav className="mb-6 flex items-center gap-1.5 text-[12px] text-(--c-ink-6)">
+          <Link href="/" className="transition-colors hover:text-(--c-ink)">Home</Link>
+          <span className="text-(--c-ink-9)">/</span>
+          <Link href="/portfolio" className="transition-colors hover:text-(--c-ink)">Portfolio</Link>
+          <span className="text-(--c-ink-9)">/</span>
           <span className="text-[#ff6b00]/80">{project.name}</span>
         </nav>
 
@@ -58,10 +58,10 @@ export default async function ProjectDetailPage({ params }: Props) {
             </p>
             <span className="h-px w-8 bg-[#ff6b00]/30" />
           </div>
-          <h1 className="font-[family-name:var(--font-family-display)] text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+          <h1 className="font-[family-name:var(--font-family-display)] text-3xl font-bold leading-tight text-(--c-ink) sm:text-4xl lg:text-5xl">
             {project.name}
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-[14.5px] leading-relaxed text-white/50">
+          <p className="mx-auto mt-4 max-w-xl text-[14.5px] leading-relaxed text-(--c-ink-5)">
             {project.overview}
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
@@ -90,21 +90,21 @@ export default async function ProjectDetailPage({ params }: Props) {
             <section>
               <div className="mb-3 flex items-center gap-2">
                 <MaterialGlyph name="target" />
-                <h2 className="text-lg font-semibold text-white">Problem solved</h2>
+                <h2 className="text-lg font-semibold text-(--c-ink)">Problem solved</h2>
               </div>
-              <p className="text-[14.5px] leading-relaxed text-white/55">{project.problemSolved}</p>
+              <p className="text-[14.5px] leading-relaxed text-(--c-ink-5)">{project.problemSolved}</p>
             </section>
 
             <section>
               <div className="mb-4 flex items-center gap-2">
                 <MaterialGlyph name="bolt" />
-                <h2 className="text-lg font-semibold text-white">Key features</h2>
+                <h2 className="text-lg font-semibold text-(--c-ink)">Key features</h2>
               </div>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {project.keyFeatures.map((f) => (
                   <li
                     key={f}
-                    className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 text-[13.5px] text-white/65"
+                    className="flex items-start gap-3 rounded-xl border border-(--c-line)/[0.08] bg-(--c-surface) px-4 py-3 text-[13.5px] text-(--c-ink-4)"
                   >
                     <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#ff6b00]/10">
                       <span className="material-symbols-outlined !text-[14px] text-[#ff6b00]">check</span>
@@ -118,9 +118,9 @@ export default async function ProjectDetailPage({ params }: Props) {
             <section>
               <div className="mb-3 flex items-center gap-2">
                 <MaterialGlyph name="trending_up" />
-                <h2 className="text-lg font-semibold text-white">Business value</h2>
+                <h2 className="text-lg font-semibold text-(--c-ink)">Business value</h2>
               </div>
-              <p className="text-[14.5px] leading-relaxed text-white/55">{project.businessValue}</p>
+              <p className="text-[14.5px] leading-relaxed text-(--c-ink-5)">{project.businessValue}</p>
             </section>
           </div>
 
@@ -128,26 +128,26 @@ export default async function ProjectDetailPage({ params }: Props) {
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <div className="space-y-4">
               <div className="rounded-2xl border border-[#ff6b00]/15 bg-gradient-to-b from-[#ff6b00]/[0.06] to-transparent p-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-(--c-ink-6)">
                   Similar project cost range
                 </p>
                 <p className="mt-2 font-[family-name:var(--font-family-display)] text-2xl font-bold text-[#ff6b00]">
                   {project.costRange}
                 </p>
-                <p className="mt-2 text-[12px] leading-relaxed text-white/40">
+                <p className="mt-2 text-[12px] leading-relaxed text-(--c-ink-6)">
                   Indicative range based on comparable scope — final pricing depends on your requirements.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6">
-                <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40">
+              <div className="rounded-2xl border border-(--c-line)/[0.1] bg-(--c-surface) p-6">
+                <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-(--c-ink-6)">
                   Built with
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {project.techStack.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-white/55"
+                      className="rounded-md border border-(--c-line)/10 bg-(--c-surface) px-2 py-0.5 font-mono text-[11px] text-(--c-ink-5)"
                     >
                       {tag}
                     </span>
@@ -155,16 +155,16 @@ export default async function ProjectDetailPage({ params }: Props) {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 text-center">
-                <p className="text-[13.5px] font-medium text-white">Want something similar?</p>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-white/45">
+              <div className="rounded-2xl border border-(--c-line)/[0.1] bg-(--c-surface) p-6 text-center">
+                <p className="text-[13.5px] font-medium text-(--c-ink)">Want something similar?</p>
+                <p className="mt-1 text-[12.5px] leading-relaxed text-(--c-ink-6)">
                   Get a tailored estimate for your project in minutes.
                 </p>
                 <div className="mt-4 flex flex-col gap-2">
                   <ButtonLink href="/estimate" className="w-full">Get an estimate</ButtonLink>
                   <Link
                     href="/portfolio"
-                    className="inline-flex items-center justify-center gap-1 text-[13px] font-medium text-white/45 transition-colors hover:text-[#ff6b00]"
+                    className="inline-flex items-center justify-center gap-1 text-[13px] font-medium text-(--c-ink-6) transition-colors hover:text-[#ff6b00]"
                   >
                     <span className="material-symbols-outlined !text-[15px]">arrow_back</span>
                     All projects

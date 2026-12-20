@@ -25,6 +25,7 @@ enum InterestLevel {
 enum LeadSource {
   estimate
   contact
+  chat
 }
 
 enum ServiceKind {
@@ -61,6 +62,8 @@ model Lead {
   @@index([email])
   @@index([quotationToken])
   @@index([score(sort: Desc)])
+  @@index([status])
+  @@index([scoreLabel])
 }
 
 model ShowcaseProject {

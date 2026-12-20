@@ -10,94 +10,147 @@ import { siteConfig } from "@/config/site";
 
 // ─── Step definitions ──────────────────────────────────────────────────────────
 
-type SingleOption = { value: string; icon: string; desc: string; color: string };
+type SingleOption = { value: string; label?: string; icon: string; desc: string; color: string };
 
 type Step =
   | { id: string; question: string; subtitle: string; type: "single"; options: SingleOption[] }
   | { id: string; question: string; subtitle: string; type: "multi"; options: string[] }
+  | { id: string; question: string; subtitle: string; type: "contact" }
   | { id: string; question: string; subtitle: string; type: "form" };
 
 const STEPS: Step[] = [
   {
+    id: "contact",
+    question: "Let's start with you",
+    subtitle: "Where should we send your free estimate? We'll never spam you.",
+    type: "contact",
+  },
+  {
     id: "projectType",
-    question: "What are you building?",
-    subtitle: "Choose the type of project that best describes your idea",
+    question: "What do you need?",
+    subtitle: "Tap the one that sounds closest. Not sure? Pick the last option.",
     type: "single",
     options: [
       { value: "Landing Page",        icon: "web",             desc: "Single page to promote your brand",        color: "#3b82f6" },
       { value: "Business Website",    icon: "business",        desc: "Multi-page company or portfolio site",      color: "#8b5cf6" },
-      { value: "WordPress Website",   icon: "article",         desc: "CMS-powered, easy to update yourself",      color: "#0ea5e9" },
-      { value: "eCommerce",           icon: "storefront",      desc: "Online store with cart & checkout",         color: "#10b981" },
-      { value: "SaaS MVP",            icon: "rocket_launch",   desc: "Multi-tenant software product",             color: "#ff6b00" },
+      { value: "WordPress Website",   label: "Easy-to-edit website", icon: "article", desc: "A site your team can update", color: "#0ea5e9" },
+      { value: "eCommerce",           label: "Online store", icon: "storefront", desc: "Online store with cart and checkout", color: "#10b981" },
+      { value: "SaaS MVP",            label: "Subscription product", icon: "rocket_launch", desc: "A product customers sign in and pay for", color: "#ff6b00" },
       { value: "Marketplace",         icon: "diversity_3",     desc: "Connect buyers & sellers on one platform",  color: "#a855f7" },
-      { value: "CRM/Admin Dashboard", icon: "dashboard",       desc: "Internal tool or admin panel",              color: "#06b6d4" },
+      { value: "CRM/Admin Dashboard", label: "Team dashboard", icon: "dashboard", desc: "An internal tool for your team", color: "#06b6d4" },
       { value: "Booking Platform",    icon: "event_available", desc: "Appointments, reservations or ticketing",   color: "#f59e0b" },
-      { value: "Mobile App",          icon: "phone_iphone",    desc: "iOS, Android or cross-platform app",        color: "#ec4899" },
-      { value: "Automation Workflow", icon: "auto_awesome",    desc: "AI, bots or process automation",            color: "#6366f1" },
+      { value: "Mobile App",          label: "Mobile app", icon: "phone_iphone", desc: "An app for iPhone, Android, or both", color: "#ec4899" },
+      { value: "Automation Workflow", label: "Smart automation", icon: "auto_awesome", desc: "Helpers and steps that run on their own", color: "#6366f1" },
       { value: "Portfolio / Blog",    icon: "feed",            desc: "Personal site, blog or case studies",       color: "#14b8a6" },
-      { value: "Custom Software",     icon: "terminal",        desc: "Something unique — you tell us",            color: "#94a3b8" },
-    ],
-  },
-  {
-    id: "tech",
-    question: "Which platform or tech?",
-    subtitle: "We'll recommend the best stack — but your preference matters",
-    type: "single",
-    options: [
-      { value: "WordPress / CMS",           icon: "article",      desc: "Easy to manage content sites",       color: "#21759b" },
-      { value: "Shopify",                    icon: "shopping_bag", desc: "Battle-tested for e-commerce",       color: "#96bf48" },
-      { value: "Next.js / React",            icon: "code",         desc: "Modern, fast & SEO-friendly",        color: "#64748b" },
-      { value: "React Native / Flutter",     icon: "phone_iphone", desc: "One codebase for iOS & Android",     color: "#61dafb" },
-      { value: "Custom Stack (Node/Python)", icon: "build",        desc: "Full control over architecture",     color: "#ff6b00" },
-      { value: "No Preference",              icon: "help",         desc: "Let us recommend the right tool",    color: "#6b7280" },
+      { value: "Custom Software",     label: "Not sure / something else", icon: "help", desc: "Tell us your idea and we'll suggest the best option", color: "#94a3b8" },
     ],
   },
   {
     id: "features",
-    question: "Which features do you need?",
-    subtitle: "Pick all that apply — you can always change these later",
+    question: "What should it do?",
+    subtitle: "Pick everything that applies. You can change this later.",
     type: "multi",
     options: [
-      "Login / Auth",
+      "Customer sign-in",
       "Admin Panel",
-      "Payment Gateway",
+      "Online payments",
       "Booking / Calendar",
-      "WhatsApp Integration",
+      "WhatsApp messages",
       "Email Automation",
-      "Blog / CMS",
+      "Blog and easy editing",
       "Product Management",
       "User Dashboard",
-      "Analytics",
-      "API Integration",
-      "SEO Setup",
+      "Reports",
+      "Connect other tools",
+      "Search-friendly pages",
       "Other (describe below)",
     ],
   },
   {
     id: "timeline",
     question: "When do you need it?",
-    subtitle: "Timeline shapes team allocation and overall cost",
+    subtitle: "A rough idea is fine.",
     type: "single",
     options: [
-      { value: "Urgent: 1-2 weeks",   icon: "bolt",           desc: "Rush delivery — premium pricing applies", color: "#ef4444" },
-      { value: "Standard: 3-5 weeks", icon: "schedule",       desc: "Our recommended sweet spot",              color: "#ff6b00" },
-      { value: "Flexible: 6+ weeks",  icon: "calendar_month", desc: "More time = more polish & lower cost",    color: "#22c55e" },
+      { value: "Urgent: 1-2 weeks",   label: "As soon as possible", icon: "bolt",           desc: "1–2 weeks. Rush delivery costs a bit more", color: "#ef4444" },
+      { value: "Standard: 3-5 weeks", label: "Within a month or so", icon: "schedule",       desc: "3–5 weeks. Our recommended pace",          color: "#ff6b00" },
+      { value: "Flexible: 6+ weeks",  label: "No rush",              icon: "calendar_month", desc: "6+ weeks. More polish, lower cost",        color: "#22c55e" },
+    ],
+  },
+  {
+    id: "budget",
+    question: "What budget feels comfortable?",
+    subtitle: "This only helps us suggest the right plan. It's not a commitment.",
+    type: "single",
+    options: [
+      { value: "Below ₹25,000",         icon: "savings",        desc: "Simple pages and basics",          color: "#22c55e" },
+      { value: "₹25,000 - ₹50,000",     icon: "payments",       desc: "Small business website",           color: "#14b8a6" },
+      { value: "₹50,000 - ₹1,00,000",   icon: "account_balance_wallet", desc: "Website with more features", color: "#3b82f6" },
+      { value: "₹1,00,000 - ₹3,00,000", icon: "trending_up",    desc: "Online store or custom tool",      color: "#8b5cf6" },
+      { value: "₹3,00,000+",            icon: "rocket_launch",  desc: "Large or complex product",         color: "#ff6b00" },
+      { value: "Not sure yet",          icon: "help",           desc: "Help me understand the cost",      color: "#94a3b8" },
     ],
   },
   {
     id: "describe",
-    question: "Describe your project",
-    subtitle: "A few sentences is enough. The more detail, the better your estimate.",
+    question: "Anything else we should know?",
+    subtitle: "Optional. Type it, or tap the mic and just talk.",
     type: "form",
   },
 ];
 
+/** Plain-language labels shown to clients; the original value is what we send to the API. */
+const FEATURE_LABELS: Record<string, string> = {
+  "Admin Panel": "Manage my content & orders",
+  "User Dashboard": "Customer account area",
+  "Reports": "Reports & numbers",
+  "Product Management": "Add & edit my products",
+  "Connect other tools": "Connect other software",
+  "Search-friendly pages": "Show up on Google",
+  "Email Automation": "Automatic emails",
+};
+
 // ─── State ─────────────────────────────────────────────────────────────────────
 
-type Answers = { projectType: string; tech: string; features: string[]; timeline: string; otherFeature: string };
-const defaultAnswers: Answers = { projectType: "", tech: "", features: [], timeline: "", otherFeature: "" };
+type Answers = { projectType: string; budget: string; features: string[]; timeline: string; otherFeature: string };
+const defaultAnswers: Answers = { projectType: "", budget: "", features: [], timeline: "", otherFeature: "" };
 
-type Props = { open: boolean; onClose: () => void };
+type Contact = { fullName: string; phone: string; email: string; companyName: string };
+const defaultContact: Contact = { fullName: "", phone: "", email: "", companyName: "" };
+
+const inputClass =
+  "w-full rounded-xl border border-[var(--landing-border)] bg-[var(--landing-surface-lowest)] px-4 py-3 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground)]/35 transition-colors focus:border-[#ff6b00]/50 focus:outline-none focus:ring-1 focus:ring-[#ff6b00]/30";
+
+// Minimal typing for the browser speech API (not in lib.dom everywhere).
+type SpeechRecognitionLike = {
+  lang: string;
+  interimResults: boolean;
+  continuous: boolean;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onend: (() => void) | null;
+  onerror: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
+
+function getSpeechRecognition(): SpeechRecognitionCtor | null {
+  if (typeof window === "undefined") return null;
+  const w = window as unknown as {
+    SpeechRecognition?: SpeechRecognitionCtor;
+    webkitSpeechRecognition?: SpeechRecognitionCtor;
+  };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+}
+
+type Props = {
+  open: boolean;
+  onClose: () => void;
+  /** Idea typed in the hero; prefilled into the final "anything else" step. */
+  initialIdea?: string;
+  /** Project type picked/guessed in the hero; preselected in the "what do you need" step. */
+  initialType?: string;
+};
 
 // ─── Spring presets ────────────────────────────────────────────────────────────
 
@@ -108,11 +161,17 @@ const SPRING_SLIDE  = { type: "spring", stiffness: 380, damping: 38, mass: 0.9 }
 
 // ─── Component ─────────────────────────────────────────────────────────────────
 
-export function ProjectBriefModal({ open, onClose }: Props) {
+export function ProjectBriefModal({ open, onClose, initialIdea, initialType }: Props) {
   const reduced = useReducedMotion();
   const [stepIndex, setStepIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [answers, setAnswers] = useState<Answers>(defaultAnswers);
+  const [contact, setContact] = useState<Contact>(defaultContact);
+  const [leadId, setLeadId] = useState<string | undefined>(undefined);
+  const [notes, setNotes] = useState("");
+  const [listening, setListening] = useState(false);
+  const [voiceSupported, setVoiceSupported] = useState(false);
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<{ min: number; max: number; summary: string } | null>(null);
@@ -121,6 +180,13 @@ export function ProjectBriefModal({ open, onClose }: Props) {
 
   const totalSteps = STEPS.length;
   const step = STEPS[stepIndex];
+
+  // Carry over what the visitor already told us on the hero.
+  useEffect(() => {
+    if (!open) return;
+    if (initialIdea?.trim()) setNotes((n) => (n.trim() ? n : initialIdea.trim()));
+    if (initialType) setAnswers((a) => (a.projectType ? a : { ...a, projectType: initialType }));
+  }, [open, initialIdea, initialType]);
 
   // lock body scroll
   useEffect(() => {
@@ -135,22 +201,88 @@ export function ProjectBriefModal({ open, onClose }: Props) {
     const handler = (e: KeyboardEvent) => { if (e.key === "Escape") handleClose(); };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [open, success]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // clear auto-advance on unmount
-  useEffect(() => () => { if (advanceTimer.current) clearTimeout(advanceTimer.current); }, []);
+  // clear auto-advance / voice input on unmount
+  useEffect(() => () => {
+    if (advanceTimer.current) clearTimeout(advanceTimer.current);
+    recognitionRef.current?.stop();
+  }, []);
+
+  useEffect(() => { setVoiceSupported(getSpeechRecognition() !== null); }, []);
+
+  function stopListening() {
+    recognitionRef.current?.stop();
+    recognitionRef.current = null;
+    setListening(false);
+  }
+
+  function toggleVoice() {
+    if (listening) { stopListening(); return; }
+    const Ctor = getSpeechRecognition();
+    if (!Ctor) return;
+    const rec = new Ctor();
+    rec.lang = "en-IN";
+    rec.interimResults = false;
+    rec.continuous = true;
+    rec.onresult = (e) => {
+      let text = "";
+      for (let i = 0; i < e.results.length; i++) text += e.results[i][0].transcript + " ";
+      const spoken = text.trim();
+      if (spoken) setNotes((n) => (n ? `${n.trimEnd()} ${spoken}` : spoken));
+    };
+    rec.onend = () => setListening(false);
+    rec.onerror = () => setListening(false);
+    recognitionRef.current = rec;
+    try { rec.start(); setListening(true); } catch { setListening(false); }
+  }
 
   function handleClose() {
     if (advanceTimer.current) clearTimeout(advanceTimer.current);
+    stopListening();
+    const finished = success !== null;
     onClose();
     setTimeout(() => {
       setStepIndex(0);
       setDirection(1);
-      setAnswers(defaultAnswers);
       setError(null);
-      setSuccess(null);
       setAdvancing(null);
+      // Keep what they typed if they close early, so reopening doesn't create a duplicate lead.
+      if (finished) {
+        setAnswers(defaultAnswers);
+        setContact(defaultContact);
+        setLeadId(undefined);
+        setNotes("");
+        setSuccess(null);
+      }
     }, 350);
+  }
+
+  /** Step 1: save contact details right away so we never lose the lead. */
+  async function handleContactSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError(null);
+    const digits = contact.phone.replace(/\D/g, "");
+    if (contact.fullName.trim().length < 2) { setError("Please enter your name."); return; }
+    if (digits.length < 10) { setError("Please enter a valid 10-digit mobile number."); return; }
+    setSubmitting(true);
+    try {
+      const res = await api.captureLead({
+        leadId,
+        fullName: contact.fullName.trim(),
+        email: contact.email.trim(),
+        phone: contact.phone.trim(),
+        companyName: contact.companyName.trim() || undefined,
+      });
+      setLeadId(res.leadId);
+      goNext();
+    } catch (err) {
+      // Don't block the visitor if saving fails; the final submit still sends everything.
+      console.error("[brief] capture failed", err);
+      goNext();
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   function goNext() {
@@ -199,22 +331,24 @@ export function ProjectBriefModal({ open, onClose }: Props) {
     e.preventDefault();
     setError(null);
     setSubmitting(true);
-    const fd = new FormData(e.currentTarget);
-    const description = String(fd.get("description") ?? "").trim();
-    if (description.length < 20) {
-      setError("Please write at least a sentence about your project.");
-      setSubmitting(false);
-      return;
-    }
+    stopListening();
+    const projectType = answers.projectType || "Custom Software";
+    const extra = notes.trim();
+    const description =
+      extra || `No extra details given. The client selected: ${projectType}. Please follow up to understand the requirement.`;
     try {
       const res = await api.createLead({
-        fullName: String(fd.get("fullName")),
-        email: String(fd.get("email")),
-        phone: String(fd.get("phone")),
-        projectType: answers.projectType || "Custom Software",
-        description: `[Tech: ${answers.tech}]${answers.otherFeature ? `\n[Other feature: ${answers.otherFeature}]` : ""}\n${description}`,
+        leadId,
+        fullName: contact.fullName.trim(),
+        email: contact.email.trim(),
+        phone: contact.phone.trim(),
+        companyName: contact.companyName.trim() || undefined,
+        projectType,
+        // Clients don't pick a tech stack; the team recommends one.
+        description: `[Tech: No Preference]${answers.otherFeature ? `\n[Other feature: ${answers.otherFeature}]` : ""}\n${description}`,
         features: answers.features,
         timeline: answers.timeline || "Standard: 3-5 weeks",
+        budgetRange: answers.budget || undefined,
         source: "estimate",
       });
       setSuccess({ min: res.estimate.minPrice, max: res.estimate.maxPrice, summary: res.estimate.summary });
@@ -265,7 +399,7 @@ export function ProjectBriefModal({ open, onClose }: Props) {
                   <MaterialIcon name="edit_note" className="!text-[18px] text-[#ff6b00]" />
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-[var(--foreground)]">Project Brief</p>
+                  <p className="text-sm font-semibold text-[var(--foreground)]">Free Project Estimate</p>
                   <AnimatePresence mode="wait">
                     <motion.p
                       key={stepIndex}
@@ -365,7 +499,7 @@ export function ProjectBriefModal({ open, onClose }: Props) {
                                 backgroundColor: `${c}0d`,
                                 boxShadow: `0 0 0 1px ${c}30, 0 8px 28px -8px ${c}30`,
                               } : undefined}
-                              className="group relative flex cursor-pointer flex-col gap-3 overflow-hidden rounded-xl border border-[var(--landing-border)] p-4 text-left transition-colors hover:border-white/10 hover:bg-white/[0.03]"
+                              className="group relative flex cursor-pointer flex-col gap-3 overflow-hidden rounded-xl border border-[var(--landing-border)] p-4 text-left transition-colors hover:border-(--c-line)/10 hover:bg-(--c-surface)"
                             >
                               {/* Colored top accent bar */}
                               <div
@@ -395,7 +529,7 @@ export function ProjectBriefModal({ open, onClose }: Props) {
                               {/* Text */}
                               <div className="space-y-0.5">
                                 <p className={`text-[13px] font-semibold leading-snug transition-colors duration-150 ${selected ? "text-[var(--foreground)]" : "text-[var(--foreground)]/80"}`}>
-                                  {opt.value}
+                                  {opt.label ?? opt.value}
                                 </p>
                                 <p className="text-[11px] leading-snug text-[var(--foreground)]/40">
                                   {opt.desc}
@@ -415,9 +549,9 @@ export function ProjectBriefModal({ open, onClose }: Props) {
                                     style={{ background: c }}
                                   >
                                     {isAdvancing ? (
-                                      <MaterialIcon name="progress_activity" className="animate-spin !text-[11px] text-white" />
+                                      <MaterialIcon name="progress_activity" className="animate-spin !text-[11px] text-(--c-ink)" />
                                     ) : (
-                                      <MaterialIcon name="check" className="!text-[11px] text-white" />
+                                      <MaterialIcon name="check" className="!text-[11px] text-(--c-ink)" />
                                     )}
                                   </motion.span>
                                 )}
@@ -463,7 +597,7 @@ export function ProjectBriefModal({ open, onClose }: Props) {
                                   </motion.span>
                                 )}
                               </AnimatePresence>
-                              {f}
+                              {FEATURE_LABELS[f] ?? f}
                             </motion.button>
                           );
                         })}
@@ -493,6 +627,66 @@ export function ProjectBriefModal({ open, onClose }: Props) {
                       </div>
                     )}
 
+                    {/* Step 1: contact details */}
+                    {step.type === "contact" && (
+                      <motion.form
+                        id="contact-form"
+                        onSubmit={handleContactSubmit}
+                        initial={reduced ? false : { opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.1, duration: 0.24 }}
+                        className="space-y-3"
+                      >
+                        <input
+                          name="fullName"
+                          required
+                          autoComplete="name"
+                          value={contact.fullName}
+                          onChange={(e) => setContact((c) => ({ ...c, fullName: e.target.value }))}
+                          placeholder="Your name"
+                          className={inputClass}
+                        />
+                        <input
+                          name="phone"
+                          type="tel"
+                          required
+                          inputMode="tel"
+                          autoComplete="tel"
+                          value={contact.phone}
+                          onChange={(e) => setContact((c) => ({ ...c, phone: e.target.value }))}
+                          placeholder="WhatsApp / mobile number"
+                          className={inputClass}
+                        />
+                        <input
+                          name="email"
+                          type="email"
+                          required
+                          autoComplete="email"
+                          value={contact.email}
+                          onChange={(e) => setContact((c) => ({ ...c, email: e.target.value }))}
+                          placeholder="Email (your estimate is sent here)"
+                          className={inputClass}
+                        />
+                        <input
+                          name="companyName"
+                          autoComplete="organization"
+                          value={contact.companyName}
+                          onChange={(e) => setContact((c) => ({ ...c, companyName: e.target.value }))}
+                          placeholder="Business name (optional)"
+                          className={inputClass}
+                        />
+                        <p className="flex items-center gap-1.5 text-[11px] text-[var(--foreground)]/40">
+                          <MaterialIcon name="lock" className="!text-[13px]" />
+                          Your details are private and used only to send your estimate.
+                        </p>
+                        {error && (
+                          <motion.p initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="text-xs text-red-600">
+                            {error}
+                          </motion.p>
+                        )}
+                      </motion.form>
+                    )}
+
                     {/* Final form step */}
                     {step.type === "form" && (
                       <motion.form
@@ -503,29 +697,42 @@ export function ProjectBriefModal({ open, onClose }: Props) {
                         transition={{ delay: 0.1, duration: 0.24 }}
                         className="space-y-3"
                       >
-                        <textarea
-                          name="description"
-                          required
-                          rows={4}
-                          placeholder="Tell us about your project — what it does, who it's for, any specific requirements…"
-                          className="w-full resize-none rounded-xl border border-[var(--landing-border)] bg-[var(--landing-surface-lowest)] px-4 py-3 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground)]/35 transition-colors focus:border-[#ff6b00]/50 focus:outline-none focus:ring-1 focus:ring-[#ff6b00]/30"
-                        />
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                          <input name="fullName" required placeholder="Your name"
-                            className="rounded-xl border border-[var(--landing-border)] bg-[var(--landing-surface-lowest)] px-4 py-3 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground)]/35 transition-colors focus:border-[#ff6b00]/50 focus:outline-none focus:ring-1 focus:ring-[#ff6b00]/30"
+                        <div className="relative">
+                          <textarea
+                            name="description"
+                            rows={5}
+                            maxLength={3000}
+                            value={notes}
+                            onChange={(e) => setNotes(e.target.value)}
+                            placeholder="Example: I run a clothing shop in Pune. I want customers to order online and pay by UPI."
+                            className={`${inputClass} resize-none ${voiceSupported ? "pr-14" : ""}`}
                           />
-                          <input name="email" type="email" required placeholder="Email address"
-                            className="rounded-xl border border-[var(--landing-border)] bg-[var(--landing-surface-lowest)] px-4 py-3 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground)]/35 transition-colors focus:border-[#ff6b00]/50 focus:outline-none focus:ring-1 focus:ring-[#ff6b00]/30"
-                          />
+                          {voiceSupported && (
+                            <button
+                              type="button"
+                              onClick={toggleVoice}
+                              aria-label={listening ? "Stop voice input" : "Speak your requirement"}
+                              aria-pressed={listening}
+                              className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
+                                listening
+                                  ? "animate-pulse bg-red-500 text-white"
+                                  : "bg-[#ff6b00]/15 text-[#ff6b00] hover:bg-[#ff6b00]/25"
+                              }`}
+                            >
+                              <MaterialIcon name={listening ? "stop" : "mic"} className="!text-[18px]" />
+                            </button>
+                          )}
                         </div>
-                        <input name="phone" required placeholder="Phone number"
-                          className="w-full rounded-xl border border-[var(--landing-border)] bg-[var(--landing-surface-lowest)] px-4 py-3 text-sm text-[var(--foreground)] placeholder:text-[var(--foreground)]/35 transition-colors focus:border-[#ff6b00]/50 focus:outline-none focus:ring-1 focus:ring-[#ff6b00]/30"
-                        />
+                        <p className="text-[11px] text-[var(--foreground)]/40">
+                          {listening
+                            ? "Listening… speak in English or Hinglish, then tap stop."
+                            : "You can skip this. We'll call you to understand the details."}
+                        </p>
                         {error && (
                           <motion.p
                             initial={{ opacity: 0, y: -4 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="text-xs text-red-400"
+                            className="text-xs text-red-600"
                           >
                             {error}
                           </motion.p>
@@ -568,10 +775,10 @@ export function ProjectBriefModal({ open, onClose }: Props) {
                     )}
                   </AnimatePresence>
 
-                  {step.type === "form" ? (
+                  {step.type === "form" || step.type === "contact" ? (
                     <motion.button
                       type="submit"
-                      form="brief-form"
+                      form={step.type === "contact" ? "contact-form" : "brief-form"}
                       disabled={submitting}
                       whileHover={reduced ? undefined : { scale: 1.03 }}
                       whileTap={reduced ? undefined : { scale: 0.97 }}
@@ -581,18 +788,25 @@ export function ProjectBriefModal({ open, onClose }: Props) {
                       {submitting ? (
                         <>
                           <MaterialIcon name="progress_activity" className="animate-spin !text-[16px]" />
-                          Sending…
+                          {step.type === "contact" ? "Saving…" : "Sending…"}
+                        </>
+                      ) : step.type === "contact" ? (
+                        <>
+                          Continue
+                          <MaterialIcon name="arrow_forward" className="!text-[15px]" />
                         </>
                       ) : (
                         <>
                           <MaterialIcon name="send" className="!text-[15px]" />
-                          Get my estimate
+                          Get my free estimate
                         </>
                       )}
                     </motion.button>
                   ) : (
-                    // Show Continue only on multi-select (single-select auto-advances)
-                    step.type === "multi" && (
+                    // Single-select auto-advances on tap; show Continue when an answer is already
+                    // set (prefilled from the hero, or after going Back). Multi-select always has it.
+                    (step.type === "multi" ||
+                      (step.type === "single" && !!answers[step.id as keyof Answers])) && (
                       <motion.button
                         type="button"
                         onClick={goNext}
@@ -601,7 +815,7 @@ export function ProjectBriefModal({ open, onClose }: Props) {
                         transition={SPRING_CARD}
                         className="flex items-center gap-2 rounded-xl bg-[#ff6b00] px-5 py-2.5 text-sm font-semibold text-[#1a0a00] shadow-[0_6px_24px_-6px_rgba(255,107,0,0.55)] hover:bg-[#ff8533]"
                       >
-                        {answers.features.length === 0 ? "Skip" : "Continue"}
+                        {step.type === "multi" && answers.features.length === 0 ? "Skip" : "Continue"}
                         <MaterialIcon name="arrow_forward" className="!text-[15px]" />
                       </motion.button>
                     )
@@ -674,7 +888,7 @@ function SuccessView({ min, max, summary, onClose, reduced }: {
         className="w-full space-y-1.5 text-left"
       >
         {[
-          "Full SRS (Software Requirements Specification)",
+          "A clear project plan",
           "Phase-wise delivery roadmap",
           "Market comparison (Codeebe vs agencies)",
           "One-click to schedule a discovery call",

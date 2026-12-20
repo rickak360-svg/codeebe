@@ -4,6 +4,8 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import { CacheKeys, CacheTtl } from '../cache/cache.keys';
+import { CacheService } from '../cache/cache.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { toPublicTeamMember, toTeamMember } from './team.mapper';
 import type {
@@ -14,14 +16,27 @@ import type {
 
 @Injectable()
 export class TeamService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly cache: CacheService,
+  ) {}
 
   async findPublished(): Promise<PublicTeamMember[]> {
-    const rows = await this.prisma.teamMember.findMany({
-      where: { published: true },
-      orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+    return this.cache.wrap(CacheKeys.team, CacheTtl.cms, async () => {
+      const rows = await this.prisma.teamMember.findMany({
+        where: { published: true },
+        orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+        select: {
+          id: true,
+          name: true,
+          role: true,
+          bio: true,
+          imageUrl: true,
+          linkedInUrl: true,
+        },
+      });
+      return rows.map(toPublicTeamMember);
     });
-    return rows.map(toPublicTeamMember);
   }
 
   async findAllAdmin(): Promise<TeamMember[]> {
@@ -44,6 +59,7 @@ export class TeamService {
     const row = await this.prisma.teamMember.create({
       data: this.toCreateData(input),
     });
+    await this.invalidatePublicCache();
     return toTeamMember(row);
   }
 
@@ -68,6 +84,7 @@ export class TeamService {
           ...(input.sortOrder !== undefined && { sortOrder: input.sortOrder }),
         },
       });
+      await this.invalidatePublicCache();
       return toTeamMember(row);
     } catch (error) {
       if (
@@ -83,6 +100,7 @@ export class TeamService {
   async remove(id: string): Promise<void> {
     try {
       await this.prisma.teamMember.delete({ where: { id } });
+      await this.invalidatePublicCache();
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -95,11 +113,17 @@ export class TeamService {
   }
 
   async countStats(): Promise<{ total: number; published: number }> {
-    const [total, published] = await Promise.all([
-      this.prisma.teamMember.count(),
-      this.prisma.teamMember.count({ where: { published: true } }),
-    ]);
-    return { total, published };
+    const groups = await this.prisma.teamMember.groupBy({
+      by: ['published'],
+      _count: { _all: true },
+    });
+    const published = groups.find((g) => g.published)?._count._all ?? 0;
+    const unpublished = groups.find((g) => !g.published)?._count._all ?? 0;
+    return { total: published + unpublished, published };
+  }
+
+  private async invalidatePublicCache() {
+    await this.cache.del(CacheKeys.team, CacheKeys.adminOverview);
   }
 
   private toCreateData(

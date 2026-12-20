@@ -11,6 +11,8 @@ Codeebe is a pnpm monorepo with four deployables:
 
 Postgres (**Neon**) and Redis (**Upstash**) are already managed externally — nothing to deploy for those.
 
+The API now uses Redis as a response cache (projects/team/services/health/quotations) and for chat sessions. Keep `REDIS_URL` set even if you turn the jobs demo off.
+
 ---
 
 ## 1. Backend: API + Worker
@@ -27,6 +29,7 @@ Both platforms auto-detect Node + pnpm.
   - Root directory: repo root (or set **Config path** to `apps/worker/railway.toml`)
   - Build command: `pnpm install --frozen-lockfile && pnpm --filter @codeebe/worker... build`
   - Start command: `pnpm --filter @codeebe/worker start`
+  - The worker only processes the `/jobs` demo queue. Lead email/AI work already runs inside the API. If you are not using `/jobs`, pause or delete the worker service on Railway — an idle always-on Node process is billed 24/7.
 
 > **Note:** The `...` suffix builds `@codeebe/queue` first. Each app also has a `prebuild` script as a fallback.
 

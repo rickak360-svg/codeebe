@@ -21,7 +21,7 @@ import {
 const PRIMARY = "#FF7A00";
 
 const INPUT_CLASS =
-  "w-full rounded-2xl border border-white/[0.08] bg-black/40 px-4 py-3.5 text-[14px] text-white placeholder:text-white/25 outline-none transition-all duration-200 focus:border-[#FF7A00]/50 focus:bg-black/55 focus:shadow-[0_0_0_3px_rgba(255,122,0,0.12)]";
+  "w-full rounded-2xl border border-(--c-line)/[0.1] bg-(--c-surface) px-4 py-3.5 text-[14px] text-(--c-ink) placeholder:text-(--c-ink-8) outline-none transition-all duration-200 focus:border-[#FF7A00]/50 focus:bg-(--c-surface) focus:shadow-[0_0_0_3px_rgba(255,122,0,0.12)]";
 
 function isServiceId(v: string | null): v is ServiceId {
   return (
@@ -174,12 +174,12 @@ export function PackageInquiryForm() {
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/packages#plans"
-            className="inline-flex items-center gap-1.5 text-[13px] text-[#9CA3AF] transition-colors hover:text-white"
+            className="inline-flex items-center gap-1.5 text-[13px] text-(--c-ink-6) transition-colors hover:text-(--c-ink)"
           >
             <MaterialIcon name="arrow_back" className="!text-[16px]" />
             Edit configuration
           </Link>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-[11px] font-medium text-[#9CA3AF]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-(--c-line)/[0.1] bg-(--c-surface) px-3 py-1.5 text-[11px] font-medium text-(--c-ink-6)">
             <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
             Configuration complete
           </span>
@@ -190,10 +190,10 @@ export function PackageInquiryForm() {
           <p className="mb-3 font-mono text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#FF7A00]/75">
             Your estimate
           </p>
-          <h1 className="font-[family-name:var(--font-family-display)] text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+          <h1 className="font-[family-name:var(--font-family-display)] text-4xl font-bold tracking-tight text-(--c-ink) sm:text-5xl lg:text-[3.5rem]">
             {selection.estimate.priceFormatted}
           </h1>
-          <p className="mt-3 text-[15px] text-[#9CA3AF]">
+          <p className="mt-3 text-[15px] text-(--c-ink-6)">
             {selection.pkg.name} package · {selection.estimate.timeline} delivery
           </p>
         </div>
@@ -203,7 +203,7 @@ export function PackageInquiryForm() {
           {chips.map((chip) => (
             <div
               key={chip.label}
-              className="inline-flex items-center gap-2 rounded-2xl border border-white/[0.08] bg-[#121212]/90 px-3.5 py-2 backdrop-blur-md"
+              className="inline-flex items-center gap-2 rounded-2xl border border-(--c-line)/[0.1] bg-(--c-surface)/90 px-3.5 py-2 backdrop-blur-md"
             >
               <MaterialIcon
                 name={chip.icon}
@@ -211,10 +211,10 @@ export function PackageInquiryForm() {
                 style={{ color: PRIMARY }}
               />
               <div className="text-left">
-                <p className="text-[9px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
+                <p className="text-[9px] font-semibold uppercase tracking-wider text-(--c-ink-6)">
                   {chip.label}
                 </p>
-                <p className="text-[12.5px] font-medium text-white">{chip.value}</p>
+                <p className="text-[12.5px] font-medium text-(--c-ink)">{chip.value}</p>
               </div>
             </div>
           ))}
@@ -226,11 +226,11 @@ export function PackageInquiryForm() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.08, duration: 0.4 }}
-          className="relative overflow-hidden rounded-[28px] border border-white/[0.08] p-6 sm:p-8"
+          className="relative overflow-hidden rounded-[28px] border border-(--c-line)/[0.1] p-6 sm:p-8"
           style={{
             background:
-              "linear-gradient(165deg, rgba(255,122,0,0.07) 0%, rgba(18,18,18,0.92) 28%, rgba(18,18,18,0.96) 100%)",
-            boxShadow: "0 32px 80px -40px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.03) inset",
+              "linear-gradient(165deg, rgba(255,122,0,0.08) 0%, var(--c-surface) 28%, var(--c-surface-5) 100%)",
+            boxShadow: "0 32px 80px -40px rgba(0,0,0,0.85), 0 0 0 1px color-mix(in srgb, var(--c-line) 4%, transparent) inset",
             backdropFilter: "blur(24px)",
           }}
         >
@@ -243,16 +243,16 @@ export function PackageInquiryForm() {
           />
 
           <div className="mb-7">
-            <h2 className="font-[family-name:var(--font-family-display)] text-xl font-bold text-white sm:text-2xl">
+            <h2 className="font-[family-name:var(--font-family-display)] text-xl font-bold text-(--c-ink) sm:text-2xl">
               Where should we send this?
             </h2>
-            <p className="mt-1.5 text-[13.5px] text-[#9CA3AF]">
+            <p className="mt-1.5 text-[13.5px] text-(--c-ink-6)">
               Share your details — we&apos;ll email your estimate and notify our team.
             </p>
           </div>
 
           {error && (
-            <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-red-500/20 bg-red-500/[0.07] px-4 py-3 text-[13px] text-red-300">
+            <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-red-500/20 bg-red-500/[0.07] px-4 py-3 text-[13px] text-red-600">
               <MaterialIcon name="error" className="!text-[18px] mt-0.5 shrink-0" />
               <span>{error}</span>
             </div>
@@ -333,7 +333,7 @@ export function PackageInquiryForm() {
             {loading ? "Sending…" : "Send my estimate"}
           </motion.button>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12px] text-[#9CA3AF]">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[12px] text-(--c-ink-6)">
             <span className="inline-flex items-center gap-1.5">
               <MaterialIcon name="lock" className="!text-[14px] text-[#FF7A00]/70" />
               Private & secure
@@ -348,9 +348,9 @@ export function PackageInquiryForm() {
             </span>
           </div>
 
-          <p className="mt-5 text-center text-[13px] leading-relaxed text-[#9CA3AF]">
+          <p className="mt-5 text-center text-[13px] leading-relaxed text-(--c-ink-6)">
             Final pricing is{" "}
-            <span className="font-medium text-white/80">negotiable</span>
+            <span className="font-medium text-(--c-line)">negotiable</span>
             {" "}based on your exact scope, features, and timeline.
           </p>
         </motion.form>
@@ -372,7 +372,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="mb-2 block text-[12px] font-medium text-white/55">
+      <label htmlFor={htmlFor} className="mb-2 block text-[12px] font-medium text-(--c-ink-5)">
         {label}
         {required && <span className="text-[#FF7A00]"> *</span>}
       </label>
@@ -384,13 +384,13 @@ function Field({
 function EmptyState() {
   return (
     <div className="mx-auto max-w-md text-center">
-      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-white/[0.08] bg-[#121212]">
+      <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-(--c-line)/[0.1] bg-(--c-surface)">
         <MaterialIcon name="tune" className="!text-[28px] text-[#FF7A00]" />
       </div>
-      <h1 className="mt-5 font-[family-name:var(--font-family-display)] text-2xl font-bold text-white">
+      <h1 className="mt-5 font-[family-name:var(--font-family-display)] text-2xl font-bold text-(--c-ink)">
         No package selected
       </h1>
-      <p className="mt-2 text-[14px] text-[#9CA3AF]">
+      <p className="mt-2 text-[14px] text-(--c-ink-6)">
         Configure a service and package first, then we&apos;ll collect your details here.
       </p>
       <Link
@@ -412,16 +412,16 @@ function SuccessState({ price, emailHint }: { price: string; emailHint: string }
       className="relative mx-auto max-w-lg overflow-hidden rounded-[28px] border border-[#22C55E]/20 p-8 text-center sm:p-10"
       style={{
         background:
-          "linear-gradient(180deg, rgba(34,197,94,0.08) 0%, rgba(18,18,18,0.95) 40%)",
+          "linear-gradient(180deg, rgba(34,197,94,0.1) 0%, var(--c-surface) 40%)",
       }}
     >
       <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#22C55E]/15 ring-1 ring-[#22C55E]/30">
         <MaterialIcon name="check_circle" className="!text-[36px] text-[#22C55E]" />
       </div>
-      <h1 className="mt-6 font-[family-name:var(--font-family-display)] text-3xl font-bold text-white">
+      <h1 className="mt-6 font-[family-name:var(--font-family-display)] text-3xl font-bold text-(--c-ink)">
         You&apos;re all set
       </h1>
-      <p className="mx-auto mt-3 max-w-sm text-[14px] leading-relaxed text-[#9CA3AF]">
+      <p className="mx-auto mt-3 max-w-sm text-[14px] leading-relaxed text-(--c-ink-6)">
         Your {price} estimate is on the way. {emailHint} Our team has been notified.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -433,7 +433,7 @@ function SuccessState({ price, emailHint }: { price: string; emailHint: string }
         </Link>
         <Link
           href="/packages#plans"
-          className="rounded-2xl border border-white/10 px-6 py-3 text-sm text-white/70 hover:text-white"
+          className="rounded-2xl border border-(--c-line)/10 px-6 py-3 text-sm text-(--c-ink-3) hover:text-(--c-ink)"
         >
           Configure another
         </Link>

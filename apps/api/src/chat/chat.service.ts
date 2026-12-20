@@ -1,6 +1,8 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import OpenAI from 'openai';
 import { randomUUID } from 'crypto';
+import { CacheKeys } from '../cache/cache.keys';
+import { CacheService } from '../cache/cache.service';
 import { LeadsService } from '../leads/leads.service';
 import { MailService } from '../mail/mail.service';
 import type { ChatMessage, ExtractedLeadData } from './dto/chat.dto';
@@ -15,38 +17,60 @@ interface ConversationSession {
   leadSubmitted?: boolean;
 }
 
+type StoredSession = {
+  sessionId: string;
+  messages: ChatMessage[];
+  createdAt: string;
+  lastActivity: string;
+  extractedData?: Partial<ExtractedLeadData>;
+  leadSubmitted?: boolean;
+};
+
+const MAX_SESSION_MESSAGES = 24;
+const OPENAI_HISTORY_LIMIT = 12;
+
 @Injectable()
-export class ChatService {
+export class ChatService implements OnModuleDestroy {
   private readonly logger = new Logger(ChatService.name);
   private readonly client: OpenAI | null;
   private readonly model: string;
   private readonly enabled: boolean;
   private readonly sessions: Map<string, ConversationSession> = new Map();
   private readonly sessionTTL: number;
+  private readonly cleanupTimer: NodeJS.Timeout;
+  private readonly systemPrompt: string;
 
   constructor(
     private readonly leadsService: LeadsService,
     private readonly mailService: MailService,
+    private readonly cache: CacheService,
   ) {
     const apiKey = process.env.OPENAI_API_KEY;
     this.model = process.env.OPENAI_CHAT_MODEL ?? 'gpt-4o-mini';
     this.enabled = process.env.CHAT_ENABLED !== 'false' && !!apiKey;
-    this.client = apiKey ? new OpenAI({ apiKey }) : null;
+    this.client = apiKey
+      ? new OpenAI({ apiKey, timeout: 20_000, maxRetries: 1 })
+      : null;
     this.sessionTTL = Number(process.env.CHAT_SESSION_TTL ?? 3600) * 1000;
+    this.systemPrompt = this.buildSystemPrompt();
 
     if (!this.enabled) {
       this.logger.warn('Chat disabled (set OPENAI_API_KEY and CHAT_ENABLED!=false to enable)');
     }
 
-    // Cleanup expired sessions every 10 minutes
-    setInterval(() => this.cleanupExpiredSessions(), 10 * 60 * 1000);
+    this.cleanupTimer = setInterval(() => this.cleanupExpiredSessions(), 10 * 60 * 1000);
+    this.cleanupTimer.unref?.();
+  }
+
+  onModuleDestroy() {
+    clearInterval(this.cleanupTimer);
   }
 
   get isEnabled(): boolean {
     return this.enabled;
   }
 
-  createSession(): string {
+  async createSession(): Promise<string> {
     const sessionId = randomUUID();
     const session: ConversationSession = {
       sessionId,
@@ -54,18 +78,30 @@ export class ChatService {
       createdAt: new Date(),
       lastActivity: new Date(),
     };
-    this.sessions.set(sessionId, session);
-    this.logger.log(`Created chat session: ${sessionId}`);
+    await this.saveSession(session);
     return sessionId;
   }
 
-  getSession(sessionId: string): ConversationSession | null {
-    const session = this.sessions.get(sessionId);
+  async getSession(sessionId: string): Promise<ConversationSession | null> {
+    let session = this.sessions.get(sessionId) ?? null;
+    if (!session) {
+      const stored = await this.cache.get<StoredSession>(
+        CacheKeys.chatSession(sessionId),
+      );
+      if (stored) {
+        session = {
+          ...stored,
+          createdAt: new Date(stored.createdAt),
+          lastActivity: new Date(stored.lastActivity),
+        };
+        this.sessions.set(sessionId, session);
+      }
+    }
     if (!session) return null;
 
     const age = Date.now() - session.lastActivity.getTime();
     if (age > this.sessionTTL) {
-      this.sessions.delete(sessionId);
+      await this.deleteSession(sessionId);
       return null;
     }
 
@@ -93,10 +129,10 @@ export class ChatService {
       };
     }
 
-    let session = this.getSession(sessionId);
+    let session = await this.getSession(sessionId);
     if (!session) {
-      sessionId = this.createSession();
-      session = this.getSession(sessionId)!;
+      sessionId = await this.createSession();
+      session = (await this.getSession(sessionId))!;
     }
 
     // Add user message to history
@@ -105,15 +141,21 @@ export class ChatService {
       content: userMessage,
       timestamp: new Date().toISOString(),
     });
+    if (session.messages.length > MAX_SESSION_MESSAGES) {
+      session.messages = session.messages.slice(-MAX_SESSION_MESSAGES);
+    }
     session.lastActivity = new Date();
 
     try {
       const completion = await this.client.chat.completions.create({
         model: this.model,
         temperature: 0.7,
+        max_tokens: 400,
         messages: [
-          { role: 'system', content: this.getSystemPrompt() },
-          ...session.messages.map(m => ({ role: m.role, content: m.content })),
+          { role: 'system', content: this.systemPrompt },
+          ...session.messages
+            .slice(-OPENAI_HISTORY_LIMIT)
+            .map((m) => ({ role: m.role, content: m.content })),
         ],
       });
 
@@ -125,6 +167,7 @@ export class ChatService {
         content: assistantMessage,
         timestamp: new Date().toISOString(),
       });
+      await this.saveSession(session);
 
       // Check if we should extract data or show Calendly
       const shouldShowCalendly = this.shouldShowCalendly(assistantMessage, userMessage);
@@ -132,6 +175,7 @@ export class ChatService {
 
       if (extractedData) {
         session.extractedData = { ...session.extractedData, ...extractedData };
+        await this.saveSession(session);
       }
 
       // Auto-submit lead + notify admin when customer wants an estimate and we have enough data
@@ -182,7 +226,7 @@ export class ChatService {
   }
 
   async completeChat(sessionId: string, extractedData: ExtractedLeadData): Promise<{ success: boolean; leadId?: string }> {
-    const session = this.getSession(sessionId);
+    const session = await this.getSession(sessionId);
     if (!session) {
       this.logger.warn(`Attempted to complete non-existent session: ${sessionId}`);
       return { success: false };
@@ -236,7 +280,7 @@ export class ChatService {
       }
 
       this.logger.log(`Lead created from chat session ${sessionId}: ${lead.id}`);
-      this.sessions.delete(sessionId);
+      await this.deleteSession(sessionId);
 
       return { success: true, leadId: lead.id };
     } catch (err) {
@@ -326,12 +370,19 @@ export class ChatService {
       if (local) heuristic.fullName = local.replace(/[._0-9]+/g, ' ').trim() || local;
     }
 
-    // Only try AI extraction if we have enough conversation
-    if (session.messages.length < 4) {
-      const merged = { ...session.extractedData, ...heuristic };
+    const mergedHeuristic = { ...session.extractedData, ...heuristic };
+    if (mergedHeuristic.email && mergedHeuristic.projectType) {
       return {
-        shouldCollect: !!(merged.email && merged.projectType),
-        extractedData: Object.keys(heuristic).length ? merged : undefined,
+        shouldCollect: true,
+        extractedData: mergedHeuristic,
+      };
+    }
+
+    // Skip the extra OpenAI extraction call until the chat looks lead-ready.
+    if (!this.shouldRunAiExtraction(session, heuristic)) {
+      return {
+        shouldCollect: !!(mergedHeuristic.email && mergedHeuristic.projectType),
+        extractedData: Object.keys(heuristic).length ? mergedHeuristic : undefined,
       };
     }
 
@@ -354,9 +405,12 @@ Infer projectType from context (e.g. clothing store -> E-Commerce). Return ONLY 
       const completion = await this.client.chat.completions.create({
         model: this.model,
         temperature: 0.3,
+        max_tokens: 300,
         response_format: { type: 'json_object' },
         messages: [
-          ...session.messages.slice(-12).map(m => ({ role: m.role, content: m.content })),
+          ...session.messages
+            .slice(-OPENAI_HISTORY_LIMIT)
+            .map((m) => ({ role: m.role, content: m.content })),
           { role: 'user', content: extractionPrompt },
         ],
       });
@@ -402,7 +456,47 @@ Infer projectType from context (e.g. clothing store -> E-Commerce). Return ONLY 
     return explicitScheduleIntent || (assistantOffersScheduling && userLower.includes('yes'));
   }
 
-  private getSystemPrompt(): string {
+  private shouldRunAiExtraction(
+    session: ConversationSession,
+    heuristic: Partial<ExtractedLeadData>,
+  ): boolean {
+    if (session.messages.length < 4) return false;
+    if (heuristic.email) return true;
+    const userText = session.messages
+      .filter((m) => m.role === 'user')
+      .map((m) => m.content)
+      .join(' ');
+    if (/\b\d{10,}\b/.test(userText)) return true;
+    if (/estimate|quote|quotation|budget|timeline|email/i.test(userText)) {
+      return true;
+    }
+    return session.messages.length >= 10 && session.messages.length % 4 === 0;
+  }
+
+  private async saveSession(session: ConversationSession): Promise<void> {
+    this.sessions.set(session.sessionId, session);
+    const ttlSeconds = Math.max(1, Math.ceil(this.sessionTTL / 1000));
+    const stored: StoredSession = {
+      sessionId: session.sessionId,
+      messages: session.messages,
+      createdAt: session.createdAt.toISOString(),
+      lastActivity: session.lastActivity.toISOString(),
+      extractedData: session.extractedData,
+      leadSubmitted: session.leadSubmitted,
+    };
+    await this.cache.set(
+      CacheKeys.chatSession(session.sessionId),
+      stored,
+      ttlSeconds,
+    );
+  }
+
+  private async deleteSession(sessionId: string): Promise<void> {
+    this.sessions.delete(sessionId);
+    await this.cache.del(CacheKeys.chatSession(sessionId));
+  }
+
+  private buildSystemPrompt(): string {
     return `You are a friendly sales consultant for Codeebe, a premium product engineering studio in India.
 
 Your goal: Qualify leads and gather project requirements conversationally through a structured approach.
@@ -489,7 +583,7 @@ Be natural and conversational while following this structure. The goal is to und
     }
 
     if (cleaned > 0) {
-      this.logger.log(`Cleaned up ${cleaned} expired chat sessions`);
+      this.logger.debug(`Cleaned up ${cleaned} expired chat sessions`);
     }
   }
 }

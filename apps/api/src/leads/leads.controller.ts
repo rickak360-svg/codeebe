@@ -8,7 +8,11 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
-import { CreateLeadDto, UpdateLeadStatusDto } from './dto/create-lead.dto';
+import {
+  CaptureLeadDto,
+  CreateLeadDto,
+  UpdateLeadStatusDto,
+} from './dto/create-lead.dto';
 import { LeadsService } from './leads.service';
 import { AdminGuard } from '../auth/admin.guard';
 
@@ -17,6 +21,13 @@ export class LeadsController {
   constructor(private readonly leadsService: LeadsService) {}
 
   /** Public form submission — strictly rate-limited to prevent abuse. */
+  /** Step 1 of the brief modal: save contact details so drop-offs can be followed up. */
+  @Throttle({ default: { limit: 8, ttl: 60_000 } })
+  @Post('capture')
+  capture(@Body() body: CaptureLeadDto) {
+    return this.leadsService.capture(body);
+  }
+
   @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @Post()
   create(@Body() body: CreateLeadDto) {

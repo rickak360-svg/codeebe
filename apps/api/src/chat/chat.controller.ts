@@ -1,4 +1,5 @@
 import { Controller, Post, Get, Body, Param, HttpException, HttpStatus } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { ChatService } from './chat.service';
 import { SendMessageDto, CompleteChatDto, ChatResponseDto } from './dto/chat.dto';
 
@@ -6,12 +7,14 @@ import { SendMessageDto, CompleteChatDto, ChatResponseDto } from './dto/chat.dto
 export class ChatController {
   constructor(private readonly chatService: ChatService) {}
 
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
   @Get('session')
-  createSession(): { sessionId: string } {
-    const sessionId = this.chatService.createSession();
+  async createSession(): Promise<{ sessionId: string }> {
+    const sessionId = await this.chatService.createSession();
     return { sessionId };
   }
 
+  @Throttle({ default: { limit: 20, ttl: 60_000 } })
   @Post('message')
   async sendMessage(@Body() dto: SendMessageDto): Promise<ChatResponseDto> {
     if (!this.chatService.isEnabled) {
@@ -30,6 +33,7 @@ export class ChatController {
     return result;
   }
 
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @Post('complete')
   async completeChat(@Body() dto: CompleteChatDto): Promise<{ success: boolean; leadId?: string; message: string }> {
     const result = await this.chatService.completeChat(dto.sessionId, dto.extractedData);
@@ -48,9 +52,10 @@ export class ChatController {
     );
   }
 
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @Get('session/:sessionId')
-  getSession(@Param('sessionId') sessionId: string) {
-    const session = this.chatService.getSession(sessionId);
+  async getSession(@Param('sessionId') sessionId: string) {
+    const session = await this.chatService.getSession(sessionId);
     
     if (!session) {
       throw new HttpException('Session not found or expired', HttpStatus.NOT_FOUND);

@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { MaterialIcon } from "@/components/home/MaterialIcon";
 import { useReducedMotion } from "@/components/landing/useReducedMotion";
+import { ThemeToggle } from "./ThemeToggle";
 
 type NavChild = { label: string; href: string; icon: string; desc: string };
 type NavLink  = { label: string; href: string; children?: NavChild[] };
@@ -25,8 +26,8 @@ const navItems: NavLink[] = [
     label: "Services",
     href: "/services",
     children: [
-      { label: "All Services", href: "/services#capabilities", icon: "widgets", desc: "SaaS, AI, mobile & more"  },
-      { label: "Tech Stack",   href: "/services#tech", icon: "memory",  desc: "Tools & frameworks we use" },
+      { label: "All Services", href: "/services#capabilities", icon: "widgets", desc: "Websites, apps, chatbots & more"  },
+      { label: "What you get", href: "/services#tech", icon: "redeem",  desc: "What you get at the end" },
       { label: "FAQ",          href: "/services#faq",  icon: "quiz",    desc: "Common questions answered" },
     ],
   },
@@ -34,10 +35,10 @@ const navItems: NavLink[] = [
     label: "Packages",
     href: "/packages",
     children: [
-      { label: "All Packages",     href: "/packages#plans",   icon: "inventory_2", desc: "Web, e-commerce & full build" },
-      { label: "Web Development", href: "/packages#plans",   icon: "language",    desc: "Business & marketing sites"   },
-      { label: "E-Commerce",      href: "/packages#plans",   icon: "storefront",  desc: "Stores & checkout flows"     },
-      { label: "Compare",         href: "/packages#compare", icon: "compare",     desc: "Side-by-side feature checklist" },
+      { label: "All Packages",     href: "/packages#plans",   icon: "inventory_2", desc: "Everything we offer, with prices" },
+      { label: "Web Development", href: "/packages#plans",   icon: "language",    desc: "Websites for your business"   },
+      { label: "E-Commerce",      href: "/packages#plans",   icon: "storefront",  desc: "Online stores that sell"     },
+      { label: "Compare",         href: "/packages#compare", icon: "compare",     desc: "See the packages side by side" },
     ],
   },
   { label: "Portfolio", href: "/portfolio" },
@@ -81,20 +82,29 @@ function MenuIcon({ open }: { open: boolean }) {
 }
 
 /* ── Desktop dropdown ────────────────────────────────────────────────────── */
-function NavDropdown({ item, active }: { item: NavLink; active: boolean }) {
-  const [open, setOpen] = useState(false);
+function NavDropdown({
+  item, active, openLabel, setOpenLabel,
+}: {
+  item: NavLink; active: boolean; openLabel: string | null; setOpenLabel: (v: string | null | ((p: string | null) => string | null)) => void;
+}) {
+  const open = openLabel === item.label;
+  /* Another dropdown took over: hide this one instantly so they never overlap. */
+  const switching = openLabel !== null && !open;
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hasChildren = Boolean(item.children?.length);
   const reduced = useReducedMotion();
   const pathname = usePathname();
 
-  const openMenu  = () => { if (closeTimer.current) clearTimeout(closeTimer.current); setOpen(true); };
-  const closeMenu = () => { closeTimer.current = setTimeout(() => setOpen(false), 120); };
-  const linkClass = `header-nav-link ${active ? "header-nav-link--active" : ""}`;
+  const openMenu  = () => { if (closeTimer.current) clearTimeout(closeTimer.current); setOpenLabel(item.label); };
+  const closeMenu = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setOpenLabel((p) => (p === item.label ? null : p)), 180);
+  };
+  const linkClass = `header-nav-link ${active ? "header-nav-link--active" : open ? "header-nav-link--open" : ""}`;
 
   if (!hasChildren) {
     return (
-      <li>
+      <li onMouseEnter={() => setOpenLabel(null)}>
         <Link
           href={item.href}
           className={linkClass}
@@ -107,7 +117,7 @@ function NavDropdown({ item, active }: { item: NavLink; active: boolean }) {
   }
 
   return (
-    <li className="relative" onMouseEnter={openMenu} onMouseLeave={closeMenu}>
+    <li className="group/nav relative" onMouseEnter={openMenu} onMouseLeave={closeMenu} data-switching={switching}>
       <Link
         href={item.href}
         className={linkClass}
@@ -127,52 +137,47 @@ function NavDropdown({ item, active }: { item: NavLink; active: boolean }) {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={reduced ? false : { opacity: 0, y: -6, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -4, scale: 0.97 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-1/2 top-[calc(100%+12px)] z-50 -translate-x-1/2"
+            initial={reduced ? false : { opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] } }}
+            exit={{ opacity: 0, y: -6, scale: 0.98, transition: { duration: 0.22, ease: [0.4, 0, 0.6, 1] } }}
+            style={{ transformOrigin: "top center", willChange: "opacity, transform" }}
+            className={`absolute left-1/2 top-[calc(100%+12px)] z-50 -translate-x-1/2 group-data-[switching=true]/nav:invisible`}
             onMouseEnter={openMenu}
             onMouseLeave={closeMenu}
           >
             <div className="mx-auto mb-[-1px] flex justify-center">
               <div className="h-2 w-4 overflow-hidden">
-                <div className="mx-auto h-2.5 w-2.5 rotate-45 border-l border-t border-[#ff6b00]/30 bg-[#131313]" />
+                <div className="mx-auto h-2.5 w-2.5 rotate-45 border-l border-t border-(--c-line-solid) bg-(--c-surface)" />
               </div>
             </div>
-            <div className="overflow-hidden rounded-xl border border-[#ff6b00]/20 bg-[#0f0f0f] shadow-[0_16px_48px_-8px_rgba(0,0,0,0.8),0_0_0_1px_rgba(255,107,0,0.06)]">
-              <div className="flex items-center gap-2 border-b border-white/[0.05] px-4 py-2.5">
-                <span className="flex gap-1">
-                  <span className="h-2 w-2 rounded-full bg-[#ff5f56]" />
-                  <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
-                  <span className="h-2 w-2 rounded-full bg-[#28c840]" />
-                </span>
-                <span className="font-mono text-[10px] text-white/25">~/{item.label.toLowerCase()}</span>
-              </div>
-              <div className="p-1.5">
+            <div className="w-[300px] overflow-hidden rounded-3xl border border-(--c-line-solid) bg-(--c-surface) p-2 shadow-[0_28px_60px_-24px_rgba(70,40,15,0.35),0_8px_20px_-12px_rgba(70,40,15,0.18)]">
+              <div className="space-y-0.5">
                 {item.children!.map((child) => (
                   <Link
                     key={child.href}
                     href={child.href}
-                    className="group flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-[#ff6b00]/[0.08]"
-                    onClick={() => { setOpen(false); scrollTopIfSamePath(child.href, pathname); }}
+                    className="group flex items-center gap-3.5 rounded-2xl px-3 py-3 transition-colors hover:bg-(--c-tint)"
+                    onClick={() => { setOpenLabel(null); scrollTopIfSamePath(child.href, pathname); }}
                   >
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.06] bg-white/[0.03] transition-colors group-hover:border-[#ff6b00]/30 group-hover:bg-[#ff6b00]/10">
-                      <MaterialIcon name={child.icon} className="!text-[15px] text-white/40 transition-colors group-hover:text-[#ff6b00]" />
-                    </div>
-                    <div className="min-w-[140px]">
-                      <p className="text-[13px] font-medium text-white/80 group-hover:text-white">{child.label}</p>
-                      <p className="mt-0.5 font-mono text-[10.5px] text-white/30 group-hover:text-white/45">{child.desc}</p>
-                    </div>
-                    <MaterialIcon name="arrow_forward" className="!text-[13px] ml-auto text-white/0 transition-all group-hover:translate-x-0.5 group-hover:text-[#ff6b00]/60" />
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-(--c-tint) text-[#ff6b00] transition-colors group-hover:bg-[#ff6b00] group-hover:text-white">
+                      <MaterialIcon name={child.icon} className="!text-[19px]" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[14px] font-semibold leading-tight text-(--c-ink)">{child.label}</span>
+                      <span className="mt-1 block text-[12px] leading-snug text-(--c-ink-7)">{child.desc}</span>
+                    </span>
+                    <MaterialIcon name="arrow_forward" className="!text-[16px] shrink-0 -translate-x-1 text-[#ff6b00] opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
                   </Link>
                 ))}
               </div>
-              <div className="border-t border-white/[0.04] px-4 py-2">
-                <span className="font-mono text-[9.5px] text-white/20">
-                  <span className="text-[#ff6b00]/40">→</span> press enter to navigate
-                </span>
-              </div>
+              <Link
+                href={item.href}
+                onClick={() => { setOpenLabel(null); scrollTopIfSamePath(item.href, pathname); }}
+                className="mt-1.5 flex items-center justify-between rounded-2xl bg-(--c-surface-2) px-4 py-3 text-[13px] font-semibold text-(--c-ink) transition-colors hover:bg-(--c-tint)"
+              >
+                <span>See everything in {item.label}</span>
+                <MaterialIcon name="arrow_forward" className="!text-[16px] text-[#ff6b00]" />
+              </Link>
             </div>
           </motion.div>
         )}
@@ -197,8 +202,8 @@ function MobileAccordionItem({
         <Link
           href={item.href}
           onClick={() => { if (!hasChildren) { scrollTopIfSamePath(item.href, pathname); onClose(); } }}
-          className={`flex-1 py-4 font-[family-name:var(--font-family-ethno)] text-[1.1rem] uppercase tracking-wider transition-colors duration-150 ${
-            active ? "text-[#ff6b00]" : "text-white/90 hover:text-white"
+          className={`flex-1 py-4 font-[family-name:var(--font-family-display)] text-[1.35rem] tracking-tight transition-colors duration-150 ${
+            active ? "text-[#ff6b00]" : "text-(--c-ink) hover:text-(--c-ink)"
           }`}
         >
           {item.label}
@@ -207,7 +212,7 @@ function MobileAccordionItem({
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-white/40 transition-colors hover:bg-white/5 hover:text-white/70"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-(--c-ink-6) transition-colors hover:bg-(--c-line)/[0.05] hover:text-(--c-ink)"
           >
             <motion.span
               animate={{ rotate: expanded ? 180 : 0 }}
@@ -219,7 +224,7 @@ function MobileAccordionItem({
           </button>
         )}
       </div>
-      <div className="h-px bg-white/[0.06]" />
+      <div className="h-px bg-(--c-line)/[0.08]" />
       <AnimatePresence initial={false}>
         {expanded && hasChildren && (
           <motion.ul
@@ -234,14 +239,14 @@ function MobileAccordionItem({
                 <Link
                   href={child.href}
                   onClick={() => { scrollTopIfSamePath(child.href, pathname); onClose(); }}
-                  className="group flex items-center gap-3 py-3 pl-4 text-white/50 transition-colors hover:text-white"
+                  className="group flex items-center gap-3 py-3 pl-4 text-(--c-ink-5) transition-colors hover:text-(--c-ink)"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.07] bg-white/[0.04] transition-colors group-hover:border-[#ff6b00]/30 group-hover:bg-[#ff6b00]/10">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-(--c-line)/[0.1] bg-(--c-surface-2) transition-colors group-hover:border-[#ff6b00]/30 group-hover:bg-[#ff6b00]/10">
                     <MaterialIcon name={child.icon} className="!text-[13px] transition-colors group-hover:text-[#ff6b00]" />
                   </span>
                   <div>
-                    <p className="text-sm font-medium text-white/75 group-hover:text-white">{child.label}</p>
-                    <p className="text-[11px] text-white/30">{child.desc}</p>
+                    <p className="text-sm font-medium text-(--c-ink-3) group-hover:text-(--c-ink)">{child.label}</p>
+                    <p className="text-[11px] text-(--c-ink-8)">{child.desc}</p>
                   </div>
                 </Link>
               </li>
@@ -271,9 +276,10 @@ export function Header() {
   const pathname = usePathname();
   const hash = useHash(pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openLabel, setOpenLabel] = useState<string | null>(null);
   const reduced = useReducedMotion();
 
-  useEffect(() => { setMobileOpen(false); }, [pathname]);
+  useEffect(() => { setMobileOpen(false); setOpenLabel(null); }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -291,7 +297,7 @@ export function Header() {
     <>
       {/* Top scrim — fades page content beneath the floating header */}
       <div
-        className="pointer-events-none fixed inset-x-0 top-0 z-[90] h-28 bg-gradient-to-b from-[#0a0b0b] from-25% via-[#0a0b0b]/70 via-60% to-transparent sm:h-32 lg:h-36"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[90] h-28 bg-gradient-to-b from-(--c-bg) from-25% via-(--c-bg)/70 via-60% to-transparent sm:h-32 lg:h-36"
         aria-hidden
       />
 
@@ -314,7 +320,7 @@ export function Header() {
                   onClick={() => setMobileOpen((v) => !v)}
                   aria-label={mobileOpen ? "Close menu" : "Open menu"}
                   aria-expanded={mobileOpen}
-                  className="z-[60] flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--header-nav-fg)] transition-colors hover:bg-white/5 hover:text-white lg:hidden"
+                  className="z-[60] flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--header-nav-fg)] transition-colors hover:bg-(--c-line)/[0.05] hover:text-(--c-ink) lg:hidden"
                 >
                   <MenuIcon open={mobileOpen} />
                 </button>
@@ -328,7 +334,7 @@ export function Header() {
                 <nav className="hidden flex-1 items-center justify-center lg:flex" aria-label="Main">
                   <ul className="header-nav-rail">
                     {navItems.map((item) => (
-                      <NavDropdown key={item.label} item={item} active={isNavActive(item)} />
+                      <NavDropdown key={item.label} item={item} active={isNavActive(item)} openLabel={openLabel} setOpenLabel={setOpenLabel} />
                     ))}
                   </ul>
                 </nav>
@@ -340,10 +346,10 @@ export function Header() {
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60" />
                       <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
                     </span>
-                    <span className="hidden text-[11px] font-medium text-green-400 xl:inline">Accepting Projects</span>
-                    <span className="text-[10px] font-medium text-green-400 xl:hidden">Open</span>
+                    <span className="hidden text-[11px] font-medium text-green-700 dark:text-green-400 xl:inline">Accepting Projects</span>
+                    <span className="text-[10px] font-medium text-green-700 dark:text-green-400 xl:hidden">Open</span>
                   </div>
-                  <div className="mx-0.5 h-5 w-px bg-[var(--landing-border)] xl:mx-1" aria-hidden />
+                  <ThemeToggle className="h-9 w-9" />
                   <Link
                     href="/estimate"
                     className="flex items-center gap-1 rounded-full bg-[#ff6b00] px-3 py-1.5 text-[12px] font-semibold text-[#1a0a00] transition-colors hover:bg-[#ff8533] xl:gap-1.5 xl:px-4 xl:py-2 xl:text-[13px]"
@@ -354,7 +360,7 @@ export function Header() {
                 </div>
 
                 {/* Right spacer so logo stays centered on mobile */}
-                <span className="ml-auto h-10 w-10 shrink-0 lg:hidden" aria-hidden />
+                <ThemeToggle className="ml-auto lg:hidden" />
               </div>
             </div>
           </div>
@@ -365,7 +371,7 @@ export function Header() {
       <div
         aria-hidden={!mobileOpen}
         className={[
-          "fixed inset-0 z-[45] flex flex-col bg-[#0a0b0b] lg:hidden",
+          "fixed inset-0 z-[45] flex flex-col bg-(--c-bg) lg:hidden",
           "transition-[opacity,transform] duration-[320ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
           "will-change-[opacity,transform]",
           mobileOpen
@@ -380,7 +386,7 @@ export function Header() {
         {/* Dot-grid texture */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.04]"
-          style={{ backgroundImage: "radial-gradient(circle, #fff 1px, transparent 1px)", backgroundSize: "28px 28px" }}
+          style={{ backgroundImage: "radial-gradient(circle, color-mix(in srgb, var(--c-line) 12%, transparent) 1px, transparent 1px)", backgroundSize: "28px 28px" }}
           aria-hidden
         />
 
@@ -397,7 +403,7 @@ export function Header() {
 
         {/* Decorative rings — scale in from top-right */}
         <div
-          className="pointer-events-none absolute -right-10 top-20 h-44 w-44 rounded-full border border-white/[0.06] transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="pointer-events-none absolute -right-10 top-20 h-44 w-44 rounded-full border border-(--c-line)/[0.08] transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{
             transitionDelay: mobileOpen ? "150ms" : "0ms",
             transform: mobileOpen ? "scale(1)" : "scale(0.4)",
@@ -415,42 +421,6 @@ export function Header() {
           aria-hidden
         />
 
-        {/* Floating tech badges — stagger in from right */}
-        <div className="pointer-events-none absolute right-6 top-32 flex flex-col items-end gap-2.5" aria-hidden>
-          {(["React", "Node.js", "AI", "SaaS", "Cloud"] as const).map((tag, i) => (
-            <span
-              key={tag}
-              className="rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] text-white/25 transition-[transform,opacity] ease-[cubic-bezier(0.22,1,0.36,1)]"
-              style={{
-                transitionDuration: "380ms",
-                transitionDelay: mobileOpen ? `${220 + i * 55}ms` : "0ms",
-                transform: mobileOpen ? "translateX(0)" : "translateX(24px)",
-                opacity: mobileOpen ? 1 - i * 0.15 : 0,
-              }}
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {/* Terminal card — slides up from below */}
-        <div
-          className="pointer-events-none absolute bottom-28 right-5 select-none transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{
-            transitionDelay: mobileOpen ? "420ms" : "0ms",
-            transform: mobileOpen ? "translateY(0)" : "translateY(16px)",
-            opacity: mobileOpen ? 1 : 0,
-          }}
-          aria-hidden
-        >
-          <div className="rounded-lg border border-white/[0.07] bg-white/[0.025] px-3 py-2">
-            <p className="font-mono text-[9px] leading-relaxed text-white/20">
-              <span className="text-[#ff6b00]/50">$</span> ship --fast<br />
-              <span className="text-[#ff6b00]/50">→</span> production ready
-            </p>
-          </div>
-        </div>
-
         {/* Large faded brand tagline — fades up */}
         <div
           className="pointer-events-none absolute bottom-36 left-0 right-0 select-none overflow-hidden transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -461,8 +431,8 @@ export function Header() {
           }}
           aria-hidden
         >
-          <p className="whitespace-nowrap text-center font-[family-name:var(--font-family-display)] text-[4.5rem] font-black uppercase leading-none tracking-[-0.04em] text-white opacity-[0.03]">
-            BUILD.SCALE.DOMINATE
+          <p className="whitespace-nowrap text-center font-[family-name:var(--font-family-display)] text-[4.5rem] font-black uppercase leading-none tracking-[-0.04em] text-(--c-ink) opacity-[0.03]">
+            CODEEBE
           </p>
         </div>
 
@@ -523,7 +493,7 @@ export function Header() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
               </span>
-              <span className="text-xs font-medium text-green-400">Currently accepting new projects</span>
+              <span className="text-xs font-medium text-green-700 dark:text-green-400">Currently accepting new projects</span>
             </div>
             <Link
               href="/estimate"

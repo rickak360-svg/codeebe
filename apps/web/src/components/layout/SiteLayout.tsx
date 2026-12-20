@@ -1,14 +1,20 @@
+import { FloatingActions } from "./FloatingActions";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { ScrollToTop } from "./ScrollToTop";
+import { SiteBackdrop } from "./SiteBackdrop";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
+    <div className="site-shell relative flex min-h-full flex-1 flex-col">
+      <ScrollToTop />
+      <SiteBackdrop />
       <Header />
-      <main className="flex-1">{children}</main>
+      <main className="relative z-10 flex-1">{children}</main>
       <Footer />
+      <FloatingActions />
       <ChatWidget />
-    </>
+    </div>
   );
 }
