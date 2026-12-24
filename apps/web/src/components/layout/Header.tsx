@@ -378,7 +378,7 @@ export function Header() {
                 </button>
 
                 {/* Logo: centered on mobile, left on desktop */}
-                <div className="absolute left-1/2 top-1/2 flex h-9 -translate-x-1/2 -translate-y-1/2 items-center lg:static lg:translate-x-0 lg:translate-y-0 lg:shrink-0">
+                <div className="absolute left-1/2 top-1/2 flex h-10 -translate-x-1/2 -translate-y-1/2 items-center sm:h-11 lg:static lg:translate-x-0 lg:translate-y-0 lg:shrink-0">
                   <BrandLogo variant="header" />
                 </div>
 

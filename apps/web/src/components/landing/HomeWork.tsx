@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import type { Project } from "@/lib/projects";
+import { showcaseSlugs } from "@/data/landing";
 import { Accent, SectionHeading } from "./SectionHeading";
 import { Reveal } from "./Reveal";
 
@@ -15,7 +16,7 @@ const TINTS = [
 ] as const;
 
 export function HomeWork({ projects }: { projects: Project[] }) {
-  const featured = projects.filter((p) => p.screenshots?.length).slice(0, 4);
+  const featured = projects.filter((p) => p.screenshots?.length).slice(0, showcaseSlugs.length);
   const [active, setActive] = useState(0);
 
   return (

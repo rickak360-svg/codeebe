@@ -4,6 +4,7 @@ import {
   getProjectBySlug as getStaticProject,
   projects as staticProjects,
 } from "@/data/projects";
+import { showcaseSlugs } from "@/data/landing";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
@@ -22,6 +23,17 @@ function withStaticScreenshots(project: Project): Project {
 }
 
 export type Project = PublicShowcaseProject;
+
+export function orderProjectsForShowcase(projects: Project[]): Project[] {
+  const featured = showcaseSlugs
+    .map((slug) => projects.find((p) => p.slug === slug))
+    .filter((p): p is Project => Boolean(p));
+
+  const featuredSlugs = new Set(featured.map((p) => p.slug));
+  const rest = projects.filter((p) => !featuredSlugs.has(p.slug));
+
+  return [...featured, ...rest];
+}
 
 async function fetchFromApi<T>(path: string): Promise<T | null> {
   try {

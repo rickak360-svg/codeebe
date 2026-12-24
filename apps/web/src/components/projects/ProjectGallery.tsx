@@ -10,6 +10,7 @@ type Props = {
 };
 
 const AUTOPLAY_MS = 4500;
+const DEFAULT_RATIO = 1024 / 530;
 
 function labelFromSrc(src: string): string {
   const file = src.split("/").pop() ?? "";
@@ -22,14 +23,15 @@ function labelFromSrc(src: string): string {
 }
 
 export function ProjectGallery({ images, name }: Props) {
-  // Drop images that fail to load so the carousel never shows a broken slide.
   const [broken, setBroken] = useState<Record<string, boolean>>({});
   const valid = useMemo(() => images.filter((src) => !broken[src]), [images, broken]);
 
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [paused, setPaused] = useState(false);
+  const [ratio, setRatio] = useState(DEFAULT_RATIO);
   const thumbsRef = useRef<HTMLDivElement>(null);
+  const stageImgRef = useRef<HTMLImageElement>(null);
 
   const count = valid.length;
 
@@ -45,19 +47,28 @@ export function ProjectGallery({ images, name }: Props) {
   const next = useCallback(() => goTo(index + 1, 1), [goTo, index]);
   const prev = useCallback(() => goTo(index - 1, -1), [goTo, index]);
 
-  // Keep index in range when images get filtered out.
   useEffect(() => {
     if (index > count - 1) setIndex(Math.max(0, count - 1));
   }, [count, index]);
 
-  // Autoplay.
   useEffect(() => {
     if (paused || count <= 1) return;
     const t = setInterval(() => setIndex((i) => (i + 1) % count), AUTOPLAY_MS);
     return () => clearInterval(t);
   }, [paused, count]);
 
-  // Keep the active thumbnail in view (horizontal strip only — never scroll the page).
+  const current = valid[index];
+
+  const syncRatio = (img: HTMLImageElement | null) => {
+    if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
+      setRatio(img.naturalWidth / img.naturalHeight);
+    }
+  };
+
+  useEffect(() => {
+    syncRatio(stageImgRef.current);
+  }, [current]);
+
   useEffect(() => {
     const track = thumbsRef.current;
     if (!track) return;
@@ -74,7 +85,7 @@ export function ProjectGallery({ images, name }: Props) {
 
   if (count === 0) return null;
 
-  const current = valid[index];
+  const portrait = ratio < 0.85;
 
   return (
     <div
@@ -82,70 +93,79 @@ export function ProjectGallery({ images, name }: Props) {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* main stage (vintage frame) */}
-      <div className="group relative h-[clamp(420px,74vh,780px)] w-full overflow-hidden rounded-2xl border-[3px] border-[#d9c4a3]/55 bg-(--c-surface) p-1.5 shadow-[0_24px_60px_-24px_rgba(47,38,32,0.22)] ring-1 ring-(--c-line)/10">
-        {/* inner framed area */}
-        <div className="relative h-full w-full overflow-hidden rounded-xl border border-[#e9d9bd]/15">
-          <AnimatePresence initial={false} custom={direction} mode="popLayout">
-            <motion.img
-              key={current}
-              src={current}
-              alt={`${name} — ${labelFromSrc(current)}`}
-              custom={direction}
-              initial={{ opacity: 0, x: direction * 60 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: direction * -60 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              onError={() => setBroken((b) => ({ ...b, [current]: true }))}
-            className="absolute inset-0 h-full w-full object-contain [filter:sepia(0.22)_saturate(1.1)_contrast(1.06)_brightness(0.96)]"
-            loading="lazy"
-          />
-        </AnimatePresence>
-
-          {/* vignette */}
-          <div className="pointer-events-none absolute inset-0 z-[2] [box-shadow:inset_0_0_120px_35px_rgba(20,20,20,0.5)]" />
-        </div>
-
-        {/* bottom gradient + caption */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
-        <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
-          <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-black/55 px-3.5 py-2 backdrop-blur-md">
-            <span className="h-4 w-1 rounded-full bg-gradient-to-b from-[#ff6b00] to-[#ff9a00]" />
-            <span className="font-[family-name:var(--font-family-display)] text-[13px] font-bold uppercase tracking-wide text-white sm:text-[14px]">
-              {labelFromSrc(current)}
-            </span>
-          </div>
-          <span className="rounded-xl border border-white/10 bg-black/55 px-3 py-2 font-mono text-[12px] font-bold text-white/80 backdrop-blur-md">
-            <span className="text-[#ff6b00]">{String(index + 1).padStart(2, "0")}</span>
-            <span className="mx-0.5 text-white/30">/</span>
-            {String(count).padStart(2, "0")}
+      <div className="overflow-hidden rounded-[28px] border border-[var(--p-accent,#ff6b00)]/20 bg-(--c-card) shadow-[0_28px_70px_-40px_rgba(60,34,16,0.45)]">
+        <div className="flex items-center gap-1.5 border-b border-(--c-line)/[0.06] px-4 py-3">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#ff8a5c]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#ffc27a]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-(--c-line-soft)" />
+          <span className="ml-3 truncate rounded-full bg-(--c-bg) px-3 py-0.5 text-[11px] text-(--c-ink-8)">
+            {name}
           </span>
         </div>
 
-        {/* arrows */}
-        {count > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous image"
-              className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-black/40 text-white/80 opacity-0 backdrop-blur-sm transition-all hover:border-[#ff6b00]/40 hover:bg-[#ff6b00]/20 hover:text-white group-hover:opacity-100"
-            >
-              <MaterialIcon name="chevron_left" className="!text-[22px]" />
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next image"
-              className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-black/40 text-white/80 opacity-0 backdrop-blur-sm transition-all hover:border-[#ff6b00]/40 hover:bg-[#ff6b00]/20 hover:text-white group-hover:opacity-100"
-            >
-              <MaterialIcon name="chevron_right" className="!text-[22px]" />
-            </button>
-          </>
-        )}
+        <div
+          className="group relative mx-auto w-full overflow-hidden bg-(--c-bg)"
+          style={{
+            aspectRatio: String(ratio),
+            maxHeight: portrait ? "78vh" : undefined,
+            width: portrait ? `min(100%, calc(78vh * ${ratio}))` : "100%",
+          }}
+        >
+          <AnimatePresence initial={false} custom={direction} mode="popLayout">
+            <motion.img
+              key={current}
+              ref={stageImgRef}
+              src={current}
+              alt={`${name} — ${labelFromSrc(current)}`}
+              custom={direction}
+              initial={{ opacity: 0, x: direction * 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: direction * -40 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              onError={() => setBroken((b) => ({ ...b, [current]: true }))}
+              onLoad={(event) => syncRatio(event.currentTarget)}
+              className="absolute inset-0 h-full w-full object-contain object-center"
+              loading="lazy"
+            />
+          </AnimatePresence>
+
+          {count > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={prev}
+                aria-label="Previous image"
+                className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-(--c-line)/10 bg-(--c-card)/90 text-(--c-ink) shadow-md backdrop-blur-sm transition hover:border-[var(--p-accent,#ff6b00)]/40 hover:text-[var(--p-accent,#ff6b00)]"
+              >
+                <MaterialIcon name="chevron_left" className="!text-[22px]" />
+              </button>
+              <button
+                type="button"
+                onClick={next}
+                aria-label="Next image"
+                className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-(--c-line)/10 bg-(--c-card)/90 text-(--c-ink) shadow-md backdrop-blur-sm transition hover:border-[var(--p-accent,#ff6b00)]/40 hover:text-[var(--p-accent,#ff6b00)]"
+              >
+                <MaterialIcon name="chevron_right" className="!text-[22px]" />
+              </button>
+            </>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between gap-3 border-t border-(--c-line)/[0.06] px-4 py-3">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="h-4 w-1 shrink-0 rounded-full bg-[var(--p-accent,#ff6b00)]" />
+            <span className="truncate font-[family-name:var(--font-family-display)] text-[13px] font-bold uppercase tracking-wide text-(--c-ink) sm:text-[14px]">
+              {labelFromSrc(current)}
+            </span>
+          </div>
+          <span className="shrink-0 font-mono text-[12px] font-bold text-(--c-ink-6)">
+            <span className="text-[var(--p-accent,#ff6b00)]">{String(index + 1).padStart(2, "0")}</span>
+            <span className="mx-0.5 text-(--c-ink-8)">/</span>
+            {String(count).padStart(2, "0")}
+          </span>
+        </div>
       </div>
 
-      {/* thumbnail strip */}
       {count > 1 && (
         <div
           ref={thumbsRef}
@@ -157,17 +177,17 @@ export function ProjectGallery({ images, name }: Props) {
               type="button"
               onClick={() => goTo(i, i > index ? 1 : -1)}
               aria-label={`View image ${i + 1}`}
-              className={`relative aspect-[16/10] h-14 shrink-0 overflow-hidden rounded-lg border-2 transition-all ${
+              className={`relative aspect-[16/10] h-16 shrink-0 overflow-hidden rounded-xl border-2 transition-all ${
                 i === index
-                  ? "border-[#ff6b00] ring-1 ring-[#ff6b00]/40"
-                  : "border-[#d9c4a3]/25 opacity-55 hover:opacity-100"
+                  ? "border-[var(--p-accent,#ff6b00)] ring-1 ring-[var(--p-accent,#ff6b00)]/30"
+                  : "border-(--c-line)/10 opacity-70 hover:opacity-100"
               }`}
             >
               <img
                 src={src}
                 alt=""
                 onError={() => setBroken((b) => ({ ...b, [src]: true }))}
-                className="h-full w-full object-cover object-top [filter:sepia(0.22)_saturate(1.1)_contrast(1.06)_brightness(0.96)]"
+                className="h-full w-full object-cover object-top"
                 loading="lazy"
               />
             </button>

@@ -14,8 +14,8 @@ const SEEN_KEY = "codeebe-preloader-seen";
 const DURATION_MS = 1500; // length of the logo fill
 const MAX_WAIT_MS = 5000; // never hold visitors longer than this
 
-const LOGO_W = 895;
-const LOGO_H = 167;
+const LOGO_W = 1856;
+const LOGO_H = 474;
 
 const SPARKS = [
   { left: "18%", size: 4, delay: 0.2, dur: 4.4 },

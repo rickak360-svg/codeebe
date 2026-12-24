@@ -628,7 +628,7 @@ body {
   transform: translate(0px, 4px);
 }
 
-/* Next/Image: keep header logo on the same vertical center as nav (h-9) */
+/* Next/Image: keep header logo on the same vertical center as nav */
 .floating-header-pill .header-brand-logo {
   display: inline-flex;
   align-items: center;

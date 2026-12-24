@@ -152,9 +152,9 @@ export const faqItems = [
 ] as const;
 
 export const showcaseSlugs = [
-  "sona-paisa",
+  "turmeric-arc",
+  "dream-drive-car-rental",
   "paisa-solutions",
-  "real-estate-portfolio",
-  "sthulas-ecommerce",
   "leatherkart-ecommerce",
+  "sthulas-ecommerce",
 ] as const;

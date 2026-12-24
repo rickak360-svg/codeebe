@@ -176,7 +176,7 @@ export function PreloaderJourney() {
           className="relative"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="Codeebe" width={895} height={167} className="h-9 w-auto sm:h-11" />
+          <img src="/logo.png" alt="Codeebe" width={1856} height={474} className="h-10 w-auto sm:h-12" />
           <motion.span
             aria-hidden
             className="absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent"

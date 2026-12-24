@@ -1,366 +1,152 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Project } from "@/lib/projects";
-import { ProjectCard } from "@/components/projects/ProjectCard";
-import { MaterialIcon } from "@/components/home/MaterialIcon";
+import { showcaseSlugs } from "@/data/landing";
+import { PortfolioProjectCard } from "./PortfolioProjectCard";
 
-const ALL = "All";
+const ALL = "All projects";
 
-function DesktopCategoryFilter({
-  categories,
-  active,
-  onChange,
-  projectCount,
-  countsByCategory,
+function CategoryButton({
+  category,
+  count,
+  selected,
+  onSelect,
+  stacked = false,
 }: {
-  categories: string[];
-  active: string;
-  onChange: (category: string) => void;
-  projectCount: number;
-  countsByCategory: Record<string, number>;
+  category: string;
+  count: number;
+  selected: boolean;
+  onSelect: () => void;
+  stacked?: boolean;
 }) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef({ active: false, startX: 0, startScrollLeft: 0, moved: false });
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
-
-  const visibleCount =
-    active === ALL ? projectCount : countsByCategory[active] ?? 0;
-
-  const updateScrollState = () => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    setCanScrollLeft(track.scrollLeft > 4);
-    setCanScrollRight(track.scrollLeft < maxScroll - 4);
-  };
-
-  useEffect(() => {
-    updateScrollState();
-    const track = trackRef.current;
-    if (!track) return;
-
-    const observer = new ResizeObserver(updateScrollState);
-    observer.observe(track);
-
-    return () => observer.disconnect();
-  }, [categories]);
-
-  const scrollByAmount = (direction: "left" | "right") => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const amount = Math.max(220, track.clientWidth * 0.55);
-    track.scrollBy({
-      left: direction === "left" ? -amount : amount,
-      behavior: "smooth",
-    });
-  };
-
-  const scrollActiveIntoView = (category: string) => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const index = categories.indexOf(category);
-    const tab = track.children[index] as HTMLElement | undefined;
-    if (!tab) return;
-
-    const target =
-      tab.offsetLeft - (track.clientWidth - tab.offsetWidth) / 2;
-
-    track.scrollTo({
-      left: Math.max(0, target),
-      behavior: "smooth",
-    });
-  };
-
-  const handleCategorySelect = (category: string) => {
-    if (dragRef.current.moved) return;
-    onChange(category);
-    scrollActiveIntoView(category);
-  };
-
-  const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-
-    event.preventDefault();
-    track.scrollLeft += event.deltaY;
-    updateScrollState();
-  };
-
-  const handleMouseDown = (event: React.MouseEvent<HTMLDivElement>) => {
-    const track = trackRef.current;
-    if (!track || event.button !== 0) return;
-
-    dragRef.current = {
-      active: true,
-      startX: event.pageX,
-      startScrollLeft: track.scrollLeft,
-      moved: false,
-    };
-    setIsDragging(true);
-  };
-
-  useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
-      const track = trackRef.current;
-      const drag = dragRef.current;
-      if (!track || !drag.active) return;
-
-      const delta = event.pageX - drag.startX;
-      if (Math.abs(delta) > 4) drag.moved = true;
-
-      track.scrollLeft = drag.startScrollLeft - delta;
-      updateScrollState();
-    };
-
-    const handleMouseUp = () => {
-      if (!dragRef.current.active) return;
-      dragRef.current.active = false;
-      setIsDragging(false);
-      window.setTimeout(() => {
-        dragRef.current.moved = false;
-      }, 0);
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseup", handleMouseUp);
-
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
-    };
-  }, []);
-
   return (
-    <div className="mb-8 hidden md:block">
-      <div className="flex items-end justify-between gap-4 border-b border-(--c-line)/[0.08] pb-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ff6b00]/10 ring-1 ring-[#ff6b00]/20">
-            <MaterialIcon name="category" className="!text-[18px] text-[#ff6b00]" />
-          </div>
-          <div>
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ff6b00]/70">
-              Categories
-            </p>
-            <p className="text-sm font-medium text-(--c-ink-3)">Browse by project type</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <p className="font-mono text-[11px] text-(--c-ink-7)">
-            Showing{" "}
-            <span className="text-[#ff6b00]/80">{visibleCount}</span>
-            {" "}of {projectCount}
-          </p>
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              aria-label="Scroll categories left"
-              disabled={!canScrollLeft}
-              onClick={() => scrollByAmount("left")}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-(--c-line)/10 bg-(--c-surface) text-(--c-ink-3) transition hover:border-[#ff6b00]/40 hover:text-[#ff6b00] disabled:pointer-events-none disabled:opacity-30"
-            >
-              <MaterialIcon name="chevron_left" className="!text-[20px]" />
-            </button>
-            <button
-              type="button"
-              aria-label="Scroll categories right"
-              disabled={!canScrollRight}
-              onClick={() => scrollByAmount("right")}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-(--c-line)/10 bg-(--c-surface) text-(--c-ink-3) transition hover:border-[#ff6b00]/40 hover:text-[#ff6b00] disabled:pointer-events-none disabled:opacity-30"
-            >
-              <MaterialIcon name="chevron_right" className="!text-[20px]" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div className="relative mt-4">
-        <div
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-(--c-bg) to-transparent"
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-(--c-bg) to-transparent"
-          aria-hidden
-        />
-
-        <div
-          ref={trackRef}
-          role="tablist"
-          aria-label="Project categories"
-          onScroll={updateScrollState}
-          onWheel={handleWheel}
-          onMouseDown={handleMouseDown}
-          className={[
-            "flex gap-2 overflow-x-auto rounded-2xl border border-(--c-line)/[0.08] bg-(--c-surface) p-2 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-            isDragging ? "cursor-grabbing" : "cursor-grab",
-          ].join(" ")}
-        >
-          {categories.map((cat) => {
-            const selected = active === cat;
-            const count = countsByCategory[cat] ?? 0;
-
-            return (
-              <button
-                key={cat}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => handleCategorySelect(cat)}
-                className="relative shrink-0 rounded-xl px-4 py-2.5 transition-colors hover:text-(--c-ink)"
-              >
-                {selected ? (
-                  <motion.span
-                    layoutId="portfolio-category-active"
-                    className="absolute inset-0 rounded-xl bg-[#ff6b00] shadow-[0_8px_24px_-10px_rgba(255,107,0,0.65)]"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  />
-                ) : null}
-                <span
-                  className={[
-                    "relative flex items-center gap-2.5",
-                    selected ? "text-[#1a0a00]" : "text-(--c-ink-5)",
-                  ].join(" ")}
-                >
-                  <span className="whitespace-nowrap text-[13px] font-medium">{cat}</span>
-                  <span
-                    className={[
-                      "rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold",
-                      selected
-                        ? "bg-black/10 text-[#1a0a00]/70"
-                        : "bg-(--c-surface-2) text-(--c-ink-7)",
-                    ].join(" ")}
-                  >
-                    {count}
-                  </span>
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <p className="mt-2 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-(--c-ink-8)">
-          Drag or use arrows to browse categories
-        </p>
-      </div>
-    </div>
+    <button
+      type="button"
+      role="tab"
+      aria-selected={selected}
+      onClick={onSelect}
+      className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-[12.5px] font-medium transition-colors ${
+        stacked ? "w-full justify-between rounded-2xl px-3.5" : "shrink-0"
+      } ${
+        selected
+          ? "border-[#ff6b00] bg-[#ff6b00] text-[#1a0a00]"
+          : "border-(--c-line)/10 bg-(--c-surface) text-(--c-ink-5) hover:border-[#ff6b00]/35 hover:text-(--c-ink)"
+      }`}
+    >
+      <span>{category}</span>
+      <span
+        className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
+          selected ? "bg-black/10 text-[#1a0a00]/75" : "bg-(--c-surface-2) text-(--c-ink-7)"
+        }`}
+      >
+        {count}
+      </span>
+    </button>
   );
 }
 
-function MobileCategoryFilter({
-  categories,
-  active,
-  onChange,
+function FloatingPanel({
+  top,
+  className,
+  children,
 }: {
-  categories: string[];
-  active: string;
-  onChange: (category: string) => void;
+  top: number;
+  className?: string;
+  children: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
+  const anchorRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [pin, setPin] = useState<{ mode: "static" | "fixed" | "end"; left: number; width: number; height: number }>({
+    mode: "static",
+    left: 0,
+    width: 0,
+    height: 0,
+  });
 
   useEffect(() => {
-    if (!open) return;
+    const update = () => {
+      const anchor = anchorRef.current;
+      const panel = panelRef.current;
+      const section = anchor?.closest("section");
+      if (!anchor || !panel || !section) return;
 
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      const anchorBox = anchor.getBoundingClientRect();
+      const sectionBox = section.getBoundingClientRect();
+      const height = panel.offsetHeight;
+      const width = anchorBox.width;
+      const left = anchorBox.left;
+
+      if (anchorBox.top > top) {
+        setPin({ mode: "static", left, width, height });
+        return;
+      }
+
+      if (sectionBox.bottom <= top + height + 16) {
+        setPin({ mode: "end", left, width, height });
+        return;
+      }
+
+      setPin({ mode: "fixed", left, width, height });
     };
 
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open]);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    const section = anchorRef.current?.closest("section");
+    const observer = section ? new ResizeObserver(update) : null;
+    if (section && observer) observer.observe(section);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      observer?.disconnect();
+    };
+  }, [top]);
 
   return (
-    <div ref={rootRef} className="relative mb-6 md:hidden">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-haspopup="listbox"
-        onClick={() => setOpen((value) => !value)}
-        className="flex w-full items-center justify-between gap-3 rounded-2xl border border-(--c-line)/[0.1] bg-(--c-surface) px-4 py-3.5 text-left transition hover:border-(--c-line)/[0.18] hover:bg-(--c-line)/[0.04]"
+    <div
+      ref={anchorRef}
+      className={`relative ${className ?? ""}`}
+      style={pin.mode === "static" ? undefined : { height: pin.height }}
+    >
+      <div
+        ref={panelRef}
+        style={
+          pin.mode === "fixed"
+            ? { position: "fixed", top, left: pin.left, width: pin.width, zIndex: 30 }
+            : pin.mode === "end"
+              ? { position: "absolute", right: 0, bottom: 0, left: 0 }
+              : undefined
+        }
       >
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#ff6b00]/10 ring-1 ring-[#ff6b00]/20">
-            <MaterialIcon name="tune" className="!text-[18px] text-[#ff6b00]" />
-          </div>
-          <div className="min-w-0">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-(--c-ink-7)">
-              Filter by category
-            </p>
-            <p className="truncate text-sm font-medium text-(--c-ink)">{active}</p>
-          </div>
-        </div>
-        <MaterialIcon
-          name={open ? "expand_less" : "expand_more"}
-          className="!text-[22px] shrink-0 text-(--c-ink-6)"
-        />
-      </button>
-
-      <AnimatePresence>
-        {open ? (
-          <>
-            <button
-              type="button"
-              aria-label="Close category filter"
-              className="fixed inset-0 z-40 bg-black/55 backdrop-blur-[1px]"
-              onClick={() => setOpen(false)}
-            />
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.18 }}
-              role="listbox"
-              aria-label="Project categories"
-              className="absolute inset-x-0 top-[calc(100%+0.5rem)] z-50 max-h-[min(20rem,60vh)] overflow-y-auto rounded-2xl border border-(--c-line)/[0.1] bg-(--c-surface) p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]"
-            >
-              {categories.map((cat) => {
-                const selected = active === cat;
-
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    role="option"
-                    aria-selected={selected}
-                    onClick={() => {
-                      onChange(cat);
-                      setOpen(false);
-                    }}
-                    className={[
-                      "flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-3 text-left text-sm transition",
-                      selected
-                        ? "bg-[#ff6b00]/12 text-(--c-ink)"
-                        : "text-(--c-ink-4) hover:bg-(--c-line)/[0.04] hover:text-(--c-ink)",
-                    ].join(" ")}
-                  >
-                    <span className="truncate">{cat}</span>
-                    {selected ? (
-                      <MaterialIcon name="check" className="!text-[18px] shrink-0 text-[#ff6b00]" />
-                    ) : null}
-                  </button>
-                );
-              })}
-            </motion.div>
-          </>
-        ) : null}
-      </AnimatePresence>
+        {children}
+      </div>
     </div>
   );
 }
 
 export function PortfolioList({ projects }: { projects: Project[] }) {
-  const categories = [ALL, ...Array.from(new Set(projects.map((p) => p.category))).sort()];
   const [active, setActive] = useState(ALL);
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const skipScroll = useRef(true);
+
+  useEffect(() => {
+    if (skipScroll.current) {
+      skipScroll.current = false;
+      return;
+    }
+    const results = resultsRef.current;
+    if (!results) return;
+    const top = results.getBoundingClientRect().top;
+    if (top < 132) {
+      window.scrollTo({ top: window.scrollY + top - 140, behavior: "smooth" });
+    }
+  }, [active]);
+
+  const categories = useMemo(
+    () => [ALL, ...Array.from(new Set(projects.map((project) => project.category))).sort()],
+    [projects],
+  );
 
   const countsByCategory = useMemo(() => {
     const counts: Record<string, number> = { [ALL]: projects.length };
@@ -370,88 +156,139 @@ export function PortfolioList({ projects }: { projects: Project[] }) {
     return counts;
   }, [projects]);
 
-  const filtered = active === ALL ? projects : projects.filter((p) => p.category === active);
+  const featured = useMemo(
+    () =>
+      showcaseSlugs
+        .map((slug) => projects.find((project) => project.slug === slug))
+        .filter((project): project is Project => Boolean(project)),
+    [projects],
+  );
+
+  const featuredSlugs = useMemo(() => new Set(featured.map((project) => project.slug)), [featured]);
+
+  const filtered =
+    active === ALL ? projects : projects.filter((project) => project.category === active);
+
+  const showFeatured = active === ALL && featured.length > 0;
+  const lead = showFeatured ? featured[0] : null;
+  const featuredRest = showFeatured ? featured.slice(1) : [];
+  const remaining = showFeatured
+    ? filtered.filter((project) => !featuredSlugs.has(project.slug))
+    : filtered;
+
+  const filters = (stacked: boolean) =>
+    categories.map((category) => (
+      <CategoryButton
+        key={category}
+        category={category}
+        count={countsByCategory[category] ?? 0}
+        selected={active === category}
+        stacked={stacked}
+        onSelect={() => setActive(category)}
+      />
+    ));
 
   return (
-    <section className="pt-[9rem] pb-16 sm:pt-[10rem]">
-      <div className="site-container">
-
-        {/* ── page heading (centered) ──────────────────────────── */}
-        <div className="mb-8 border-b border-(--c-line)/[0.08] pb-8 text-center">
-          {/* eyebrow */}
-          <div className="mb-3 flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-[#ff6b00]/30" />
-            <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#ff6b00]/70">
-              Case Studies
-            </p>
-            <span className="h-px w-8 bg-[#ff6b00]/30" />
+    <section className="pb-16 sm:pb-20">
+      <div className="mx-auto w-full max-w-[var(--site-max-width)] px-5">
+        <FloatingPanel top={116} className="z-30 mb-6 lg:hidden">
+          <div className="rounded-[22px] border border-(--c-line)/[0.08] bg-(--c-card)/92 p-2 shadow-[0_16px_40px_-28px_rgba(40,24,12,0.45)] backdrop-blur-md">
+            <div
+              role="tablist"
+              aria-label="Project categories"
+              className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {filters(false)}
+            </div>
           </div>
+        </FloatingPanel>
 
-          {/* title */}
-          <h1 className="font-[family-name:var(--font-family-display)] text-3xl font-bold leading-tight text-(--c-ink) sm:text-4xl lg:text-5xl">
-            Products we&apos;ve{" "}
-            <span className="bg-gradient-to-r from-[#ff6b00] to-[#ff9a00] bg-clip-text text-transparent">
-              engineered
-            </span>
-          </h1>
+        <div className="lg:grid lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-8">
+          <aside className="hidden lg:block">
+            <FloatingPanel top={128}>
+              <div className="max-h-[calc(100vh-9rem)] overflow-y-auto rounded-[26px] border border-(--c-line)/[0.08] bg-(--c-card)/92 p-3 shadow-[0_18px_40px_-30px_rgba(40,24,12,0.4)] backdrop-blur-md">
+                <p className="px-2 pb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-(--c-ink-6)">
+                  Categories
+                </p>
+                <div role="tablist" aria-label="Project categories" className="flex flex-col gap-1.5">
+                  {filters(true)}
+                </div>
+              </div>
+            </FloatingPanel>
+          </aside>
 
-          {/* description */}
-          <p className="mx-auto mt-3 max-w-lg text-[13.5px] leading-relaxed text-(--c-ink-6)">
-            From a first launch to a full product refresh —
-            every project ships with a detailed case study.
-          </p>
-
-          {/* meta chips */}
-          <div className="mt-5 flex items-center justify-center gap-2">
-            <div className="flex items-center gap-1.5 rounded-lg border border-(--c-line)/[0.1] bg-(--c-surface) px-3 py-1.5">
-              <MaterialIcon name="folder_open" className="!text-[13px] text-[#ff6b00]/60" />
-              <span className="font-mono text-[11px] text-(--c-ink-6)">{projects.length} projects</span>
+          <div ref={resultsRef}>
+            <div className="mb-6 flex items-end justify-between gap-4">
+              <div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#ff6b00]">
+                  {active === ALL ? "Featured" : "Filtered"}
+                </p>
+                <h2 className="mt-2 font-[family-name:var(--font-family-display)] text-[1.8rem] font-bold tracking-[-0.03em] text-(--c-ink) sm:text-[2.2rem]">
+                  {active === ALL ? "Selected work" : active}
+                </h2>
+              </div>
+              <p className="text-sm font-medium text-(--c-ink-6)">
+                {filtered.length} {filtered.length === 1 ? "project" : "projects"}
+              </p>
             </div>
-            <div className="h-3 w-px bg-(--c-surface-3)" />
-            <div className="flex items-center gap-1.5 rounded-lg border border-(--c-line)/[0.1] bg-(--c-surface) px-3 py-1.5">
-              <MaterialIcon name="category" className="!text-[13px] text-[#ff6b00]/60" />
-              <span className="font-mono text-[11px] text-(--c-ink-6)">{categories.length - 1} categories</span>
-            </div>
+
+            {lead ? (
+              <div className="mb-6">
+                <PortfolioProjectCard project={lead} featured lead priority />
+              </div>
+            ) : null}
+
+            {featuredRest.length > 0 ? (
+              <div className="mb-12 grid gap-5 md:grid-cols-2">
+                {featuredRest.map((project, index) => (
+                  <PortfolioProjectCard
+                    key={project.slug}
+                    project={project}
+                    featured
+                    priority={index < 1}
+                  />
+                ))}
+              </div>
+            ) : null}
+
+            {remaining.length > 0 ? (
+              <div>
+                {showFeatured ? (
+                  <div className="mb-6">
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#ff6b00]">
+                      More work
+                    </p>
+                    <h2 className="mt-2 font-[family-name:var(--font-family-display)] text-[1.8rem] font-bold tracking-[-0.03em] text-(--c-ink) sm:text-[2.2rem]">
+                      Other launched products
+                    </h2>
+                  </div>
+                ) : null}
+                <div className="grid gap-5 md:grid-cols-2">
+                  {remaining.map((project, index) => (
+                    <PortfolioProjectCard
+                      key={project.slug}
+                      project={project}
+                      priority={!showFeatured && index < 2}
+                    />
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {filtered.length === 0 ? (
+              <div className="mt-8 flex flex-col items-center gap-3 rounded-[28px] border border-(--c-line)/[0.06] bg-(--c-card)/70 px-6 py-16 text-center">
+                <p className="text-[15px] text-(--c-ink-6)">No projects in this category yet.</p>
+                <button
+                  type="button"
+                  onClick={() => setActive(ALL)}
+                  className="text-sm font-semibold text-[#ff6b00]"
+                >
+                  Show all projects
+                </button>
+              </div>
+            ) : null}
           </div>
         </div>
-
-        <MobileCategoryFilter
-          categories={categories}
-          active={active}
-          onChange={setActive}
-        />
-        <DesktopCategoryFilter
-          categories={categories}
-          active={active}
-          onChange={setActive}
-          projectCount={projects.length}
-          countsByCategory={countsByCategory}
-        />
-
-        {/* ── grid ────────────────────────────────────────────── */}
-        <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((project) => (
-              <motion.div
-                key={project.slug}
-                layout
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.22 }}
-              >
-                <ProjectCard project={project} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-
-        {filtered.length === 0 && (
-          <div className="mt-16 flex flex-col items-center gap-3 text-center">
-            <MaterialIcon name="folder_open" className="!text-4xl text-(--c-ink-9)" />
-            <p className="text-[14px] text-(--c-ink-8)">No projects in this category yet.</p>
-          </div>
-        )}
       </div>
     </section>
   );

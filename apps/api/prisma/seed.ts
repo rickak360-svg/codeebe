@@ -4,6 +4,29 @@ const prisma = new PrismaClient();
 
 const showcaseProjects = [
   {
+    slug: 'turmeric-arc',
+    name: 'Turmeric Arc',
+    category: 'Interior Design',
+    shortDescription:
+      'Space design studio website for complete homes, from 1 RK to 5 BHK, in Ranchi.',
+    techStack: ['Studio website', 'Project archive', 'Enquiry flow'],
+    overview:
+      'Turmeric Arc is a Ranchi space design studio. The site presents complete home interiors — kitchens, bedrooms, pooja rooms and ceilings — with home scales, featured residences, and a clear path to start a project.',
+    problemSolved:
+      'The studio needed a site that feels as considered as the rooms they design, so visitors can browse the work, understand home scales, and enquire without a generic template look.',
+    keyFeatures: [
+      'Studio homepage with featured residence',
+      'Home scale browsing from 1 RK to 5 BHK',
+      'Project archive and room stories',
+      'Craft, method, and visit pages',
+      'Enquiry and WhatsApp contact',
+    ],
+    businessValue:
+      'A stronger first impression for a design studio and a clearer path from browsing rooms to starting a project.',
+    costRange: '₹50,000 – ₹1,50,000',
+    sortOrder: -1,
+  },
+  {
     slug: 'cricrumble',
     name: 'CricRumble',
     category: 'Sports / Gaming Platform',

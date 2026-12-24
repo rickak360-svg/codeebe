@@ -14,6 +14,58 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "turmeric-arc",
+    name: "Turmeric Arc",
+    category: "Interior Design",
+    shortDescription:
+      "Space design studio website for complete homes, from 1 RK to 5 BHK, in Ranchi.",
+    techStack: ["Studio website", "Project archive", "Enquiry flow"],
+    overview:
+      "Turmeric Arc is a Ranchi space design studio. The site presents complete home interiors — kitchens, bedrooms, pooja rooms and ceilings — with home scales, featured residences, and a clear path to start a project.",
+    problemSolved:
+      "The studio needed a site that feels as considered as the rooms they design, so visitors can browse the work, understand home scales, and enquire without a generic template look.",
+    keyFeatures: [
+      "Studio homepage with featured residence",
+      "Home scale browsing from 1 RK to 5 BHK",
+      "Project archive and room stories",
+      "Craft, method, and visit pages",
+      "Enquiry and WhatsApp contact",
+    ],
+    businessValue:
+      "A stronger first impression for a design studio and a clearer path from browsing rooms to starting a project.",
+    costRange: "₹50,000 – ₹1,50,000",
+    screenshots: [
+      "/projects/turmeric-arc/01-homepage-hero.jpg",
+      "/projects/turmeric-arc/02-studio-section.jpg",
+    ],
+  },
+  {
+    slug: "dream-drive-car-rental",
+    name: "Dream Drive Car Rental",
+    category: "Booking / Rental",
+    shortDescription:
+      "Car rental platform with booking flows, vehicle listings, and customer-friendly UX.",
+    techStack: ["React", "Node.js", "PostgreSQL"],
+    overview:
+      "Dream Drive offers end-to-end rental discovery with availability-focused booking journeys.",
+    problemSolved:
+      "Customers wanted instant clarity on vehicles, pricing, and booking steps without back-and-forth calls.",
+    keyFeatures: [
+      "Vehicle search & filters",
+      "Booking calendar",
+      "Admin fleet management",
+      "Customer accounts",
+      "Email confirmations",
+    ],
+    businessValue:
+      "Reduced manual coordination and faster booking completion.",
+    costRange: "₹1,00,000 – ₹3,00,000",
+    screenshots: [
+      "/projects/dream-drive-car-rental/01-homepage-hero.png",
+      "/projects/dream-drive-car-rental/02-journey-section.png",
+    ],
+  },
+  {
     slug: "sona-paisa",
     name: "Sona Paisa",
     category: "Finance / Loans",
@@ -258,34 +310,6 @@ export const projects: Project[] = [
       "/projects/leatherkart-ecommerce/06-product-categories-grid.png",
       "/projects/leatherkart-ecommerce/07-womens-tote-new-arrivals.png",
       "/projects/leatherkart-ecommerce/08-our-products-carousel.png",
-    ],
-  },
-  {
-    slug: "dream-drive-car-rental",
-    name: "Dream Drive Car Rental",
-    category: "Booking / Rental",
-    shortDescription:
-      "Car rental platform with booking flows, vehicle listings, and customer-friendly UX.",
-    techStack: ["React", "Node.js", "PostgreSQL"],
-    overview:
-      "Dream Drive offers end-to-end rental discovery with availability-focused booking journeys.",
-    problemSolved:
-      "Customers wanted instant clarity on vehicles, pricing, and booking steps without back-and-forth calls.",
-    keyFeatures: [
-      "Vehicle search & filters",
-      "Booking calendar",
-      "Admin fleet management",
-      "Customer accounts",
-      "Email confirmations",
-    ],
-    businessValue:
-      "Reduced manual coordination and faster booking completion.",
-    costRange: "₹1,00,000 – ₹3,00,000",
-    screenshots: [
-      "/projects/dream-drive-car-rental/01-homepage-hero.png",
-      "/projects/dream-drive-car-rental/02-fleet-page.png",
-      "/projects/dream-drive-car-rental/03-testimonials-page.png",
-      "/projects/dream-drive-car-rental/04-blog-page.png",
     ],
   },
 ];

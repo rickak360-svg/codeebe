@@ -8,20 +8,20 @@ type Size = "md" | "lg";
 type Variant = "full" | "header";
 
 const sizeClasses: Record<Size, string> = {
-  md: "h-9 w-auto sm:h-10",
-  lg: "h-10 w-auto sm:h-11",
+  md: "h-11 w-auto sm:h-12",
+  lg: "h-12 w-auto sm:h-14",
 };
 
 const headerSizeClasses =
-  "block h-8 w-auto max-h-8 object-contain object-[left_center] sm:h-9 sm:max-h-9";
+  "block h-10 w-auto max-h-10 object-contain object-[left_center] sm:h-11 sm:max-h-11";
 
 const sizeDimensions: Record<Size, { width: number; height: number }> = {
-  md: { width: 200, height: 34 },
-  lg: { width: 240, height: 42 },
+  md: { width: 220, height: 56 },
+  lg: { width: 260, height: 66 },
 };
 
-/** Matches /logo.png (895×167) for correct aspect ratio and centering */
-const headerDimensions = { width: 895, height: 167 };
+/** Matches /logo.png (1856×474) for correct aspect ratio and centering */
+const headerDimensions = { width: 1856, height: 474 };
 
 type Props = {
   className?: string;
@@ -41,13 +41,13 @@ export function BrandLogo({
   const isHeader = variant === "header";
   const dimensions = isHeader ? headerDimensions : sizeDimensions[size];
   const imageClass = isHeader
-    ? `${headerSizeClasses} max-w-[180px] sm:max-w-[200px]`
-    : `${sizeClasses[size]} max-w-[200px] object-contain object-left sm:max-w-[220px]`;
+    ? `${headerSizeClasses} max-w-[220px] sm:max-w-[250px]`
+    : `${sizeClasses[size]} max-w-[240px] object-contain object-left sm:max-w-[280px]`;
 
   return (
     <Link
       href="/"
-      className={`inline-flex shrink-0 items-center ${isHeader ? "header-brand-logo h-9 leading-none" : "gap-3"} ${className}`}
+      className={`inline-flex shrink-0 items-center ${isHeader ? "header-brand-logo h-10 leading-none sm:h-11" : "gap-3"} ${className}`}
     >
       {onDark ? (
         <Image
