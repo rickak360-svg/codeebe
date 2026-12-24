@@ -363,8 +363,8 @@ export function Header() {
         >
           <div className="floating-header-shell">
             <div className="floating-header-shadow" aria-hidden />
-            <div className="floating-header-pill px-1 py-2.5 sm:py-3" style={pillStyle}>
-              <div className="relative flex min-h-12 items-center px-3 sm:min-h-[3.25rem] sm:px-4 lg:min-h-[3.5rem] lg:px-5">
+            <div className="floating-header-pill px-1.5 py-2 sm:py-2.5" style={pillStyle}>
+              <div className="relative flex min-h-12 items-center px-3 sm:min-h-[3.25rem] sm:px-4 lg:grid lg:min-h-[3.65rem] lg:grid-cols-[minmax(11rem,1fr)_auto_minmax(11rem,1fr)] lg:px-5">
 
                 {/* Hamburger — left on mobile */}
                 <button
@@ -378,12 +378,12 @@ export function Header() {
                 </button>
 
                 {/* Logo: centered on mobile, left on desktop */}
-                <div className="absolute left-1/2 top-1/2 flex h-10 -translate-x-1/2 -translate-y-1/2 items-center sm:h-11 lg:static lg:translate-x-0 lg:translate-y-0 lg:shrink-0">
+                <div className="absolute left-1/2 top-1/2 flex h-10 -translate-x-1/2 -translate-y-1/2 items-center sm:h-11 lg:static lg:translate-x-0 lg:translate-y-0 lg:justify-self-start">
                   <BrandLogo variant="header" />
                 </div>
 
                 {/* Desktop nav */}
-                <nav className="hidden flex-1 items-center justify-center lg:flex" aria-label="Main">
+                <nav className="hidden items-center justify-center lg:flex" aria-label="Main">
                   <ul className="header-nav-rail">
                     {navItems.map((item) => (
                       <NavDropdown key={item.label} item={item} active={isNavActive(item)} openLabel={openLabel} setOpenLabel={setOpenLabel} />
@@ -392,23 +392,23 @@ export function Header() {
                 </nav>
 
                 {/* Desktop right */}
-                <div className="hidden shrink-0 items-center gap-1.5 xl:gap-2 lg:flex">
-                  <div className="flex items-center gap-1.5 rounded-full border border-green-500/25 bg-green-500/8 px-2 py-1.5 xl:px-3">
-                    <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
+                <div className="hidden items-center justify-end gap-3 lg:flex">
+                  <div className="hidden items-center gap-2 xl:flex" title="Currently accepting new projects">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-45" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
                     </span>
-                    <span className="hidden text-[11px] font-medium text-green-700 dark:text-green-400 xl:inline">Accepting Projects</span>
-                    <span className="text-[10px] font-medium text-green-700 dark:text-green-400 xl:hidden">Open</span>
+                    <span className="text-[12px] font-medium tracking-[-0.01em] text-(--c-ink-6)">Accepting projects</span>
                   </div>
-                  <ThemeToggle className="h-9 w-9" />
+                  <span className="hidden h-5 w-px bg-(--c-line)/12 xl:block" aria-hidden />
+                  <ThemeToggle className="h-10 w-10" />
                   <button
                     type="button"
                     onClick={openBrief}
-                    className="flex items-center gap-1 rounded-full bg-[#ff6b00] px-3 py-1.5 text-[12px] font-semibold text-[#1a0a00] transition-colors hover:bg-[#ff8533] xl:gap-1.5 xl:px-4 xl:py-2 xl:text-[13px]"
+                    className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#ff6b00] px-4 text-[13px] font-semibold tracking-[-0.01em] text-[#1a0a00] shadow-[0_8px_18px_-10px_rgba(255,107,0,0.8)] transition-colors hover:bg-[#ff8533]"
                     style={quoteStyle}
                   >
-                    <MaterialIcon name="edit_note" className="!text-[14px] xl:!text-[15px]" />
+                    <MaterialIcon name="edit_note" className="!text-[16px]" />
                     Get a Quote
                   </button>
                 </div>

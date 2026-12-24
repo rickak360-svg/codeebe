@@ -3,11 +3,14 @@
 import { useState } from "react";
 import { api } from "@/lib/api";
 
-const SERVICES_MARQUEE = [
-  "Web App", "Mobile App", "Design", "Subscriptions", "Smart helpers",
-  "Custom software", "E-Commerce", "Hosting", "Automation", "Dashboard",
-  "Connected tools", "Launch care", "Easy-edit sites", "Marketplace",
-];
+const PROJECT_CHOICES = [
+  "Business Website",
+  "eCommerce",
+  "SaaS MVP",
+  "Mobile App",
+  "Automation",
+  "Custom Software",
+] as const;
 
 const INPUT_CLASS =
   "min-w-0 w-full max-w-full rounded-xl border border-(--c-line)/[0.12] bg-(--c-surface) py-3 pl-10 pr-3 text-sm text-(--c-ink) placeholder:text-(--c-ink-8) transition-all duration-200 focus:border-[#ff6b00]/60 focus:bg-(--c-surface) focus:shadow-[0_0_0_3px_rgba(255,107,0,0.1)] focus:outline-none sm:py-3.5 sm:pl-11 sm:pr-4";
@@ -16,6 +19,7 @@ export function ContactForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const [projectType, setProjectType] = useState<(typeof PROJECT_CHOICES)[number]>("Custom Software");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -30,7 +34,7 @@ export function ContactForm() {
         email: String(fd.get("email")),
         phone: String(fd.get("phone")),
         companyName: String(fd.get("companyName") || "") || undefined,
-        projectType: "Custom Software",
+        projectType,
         description: String(fd.get("message")),
         features: [],
         timeline: "Flexible: 6+ weeks",
@@ -68,22 +72,29 @@ export function ContactForm() {
         </div>
       )}
 
-      {/* Services marquee */}
-      <div className="relative w-full max-w-full overflow-hidden rounded-xl border border-(--c-line)/[0.08] bg-(--c-surface) py-2.5 sm:py-3">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-(--c-surface) to-transparent sm:w-12" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-(--c-surface) to-transparent sm:w-12" />
-        <div className="flex w-max animate-marquee whitespace-nowrap">
-          {[...SERVICES_MARQUEE, ...SERVICES_MARQUEE].map((service, i) => (
-            <span
-              key={`${service}-${i}`}
-              className="mx-2 inline-flex shrink-0 items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-(--c-ink-8) sm:mx-3 sm:text-[12px] sm:tracking-[0.15em]"
-            >
-              <span className="h-1 w-1 rounded-full bg-[#ff6b00]/40" />
-              {service}
-            </span>
-          ))}
+      <fieldset className="min-w-0">
+        <legend className="mb-2 text-[13px] font-medium text-(--c-ink-4)">What are you building?</legend>
+        <div className="flex flex-wrap gap-2">
+          {PROJECT_CHOICES.map((choice) => {
+            const selected = projectType === choice;
+            return (
+              <button
+                key={choice}
+                type="button"
+                onClick={() => setProjectType(choice)}
+                aria-pressed={selected}
+                className={`rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors ${
+                  selected
+                    ? "border-[#ff6b00] bg-[#ff6b00] text-[#1a0a00]"
+                    : "border-(--c-line)/12 bg-(--c-surface) text-(--c-ink-5) hover:border-[#ff6b00]/40 hover:text-(--c-ink)"
+                }`}
+              >
+                {choice}
+              </button>
+            );
+          })}
         </div>
-      </div>
+      </fieldset>
 
       {/* Name + Email row */}
       <div className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-5">
@@ -185,13 +196,10 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={loading}
-        className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-[#ff6b00] to-[#ff8533] px-5 py-3.5 text-sm font-bold text-(--c-ink) shadow-[0_8px_28px_-8px_rgba(255,107,0,0.5)] transition-all duration-300 hover:shadow-[0_12px_36px_-8px_rgba(255,107,0,0.65)] enabled:hover:scale-[1.01] disabled:opacity-60 disabled:hover:scale-100 sm:px-6 sm:py-4"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#ff6b00] px-5 py-3.5 text-sm font-semibold text-[#1a0a00] transition-colors hover:bg-[#ff8533] disabled:opacity-60 sm:py-4"
       >
-        <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
-        <span className="relative flex items-center justify-center gap-2">
-          <span className="material-symbols-outlined !text-[18px]">{loading ? "hourglass_top" : "send"}</span>
-          {loading ? "Sending..." : "Send Message"}
-        </span>
+        <span className="material-symbols-outlined !text-[18px]">{loading ? "hourglass_top" : "send"}</span>
+        {loading ? "Sending..." : "Send message"}
       </button>
     </form>
   );

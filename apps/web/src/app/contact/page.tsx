@@ -1,3 +1,4 @@
+import { SectionVisual } from "@/components/brand/SectionVisual";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { LiveChatButton } from "@/components/contact/LiveChatButton";
 import { siteConfig } from "@/config/site";
@@ -5,156 +6,227 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Contact — Codeebe",
-  description: "Get in touch with Codeebe. Let's build something extraordinary together.",
+  description: "Get in touch with Codeebe. Tell us about the project and we will reply within one working day.",
 };
+
+const channels = [
+  {
+    href: `mailto:${siteConfig.email}`,
+    icon: "mail",
+    title: "Email",
+    detail: siteConfig.email,
+    external: false,
+  },
+  {
+    href: siteConfig.calendlyUrl,
+    icon: "calendar_month",
+    title: "Book a meeting",
+    detail: "A 30-minute discovery call",
+    external: true,
+  },
+  {
+    href: siteConfig.whatsappUrl,
+    icon: "chat",
+    title: "WhatsApp",
+    detail: "Quick project questions",
+    external: true,
+  },
+  {
+    href: `tel:${siteConfig.phone.replace(/\s/g, "")}`,
+    icon: "call",
+    title: "Phone",
+    detail: `${siteConfig.phone} · Mon–Sat, 10 AM–7 PM IST`,
+    external: false,
+  },
+] as const;
+
+const promises = [
+  { icon: "schedule", title: "Reply in 24 hours", detail: "A real person reads every brief." },
+  { icon: "handshake", title: "No commitment", detail: "Share the idea first. We reply with next steps." },
+  { icon: "forum", title: "Clear conversation", detail: "Call, WhatsApp, email, or the form." },
+] as const;
+
+const nextSteps = [
+  {
+    step: "01",
+    title: "You send the brief",
+    detail: "A few lines about the product, timeline, and what success looks like are enough to start.",
+  },
+  {
+    step: "02",
+    title: "We reply within a day",
+    detail: "We come back with questions, a suggested approach, or a time to talk it through.",
+  },
+  {
+    step: "03",
+    title: "You get a clear plan",
+    detail: "If it is a fit, the next step is a scoped plan with price, timeline, and what you will receive.",
+  },
+] as const;
 
 export default function ContactPage() {
   return (
-    <div className="relative overflow-x-hidden pb-12 pt-[7.75rem] sm:pb-20 sm:pt-[9.125rem]">
-
-      {/* Background effects */}
+    <main className="landing-page relative overflow-x-hidden pb-16 pt-[7.75rem] font-[family-name:var(--font-family-body)] sm:pb-24 sm:pt-[9.25rem]">
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-        <div className="absolute -right-40 top-20 h-[500px] w-[500px] rounded-full bg-[#ff6b00]/[0.04] blur-[150px]" />
-        <div className="absolute -left-40 bottom-40 h-[400px] w-[400px] rounded-full bg-[#ff6b00]/[0.03] blur-[120px]" />
+        <div className="absolute -left-24 top-24 h-[380px] w-[380px] rounded-full bg-[#ff6b00]/[0.07] blur-[130px]" />
+        <div className="absolute -right-20 top-10 h-[460px] w-[460px] rounded-full bg-[#ff6b00]/[0.05] blur-[150px]" />
       </div>
 
       <div className="site-container relative min-w-0">
+        <section className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(280px,0.95fr)] lg:gap-12">
+          <div>
+            <p className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-(--c-accent-ink)">
+              <span className="h-[7px] w-[7px] rounded-full bg-[#ff6b00]" aria-hidden />
+              Contact
+            </p>
+            <h1 className="mt-4 font-[family-name:var(--font-family-display)] text-[2.6rem] font-extrabold leading-[0.96] tracking-[-0.045em] text-(--c-ink) sm:text-5xl lg:text-[4.15rem]">
+              Let&apos;s talk
+              <br />
+              <span className="text-[#ff6b00]">about the work.</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-(--c-ink-5) sm:text-lg">
+              Tell us what you want to build. We read every message and reply within one working day with honest next steps.
+            </p>
+            <p className="mt-3 text-sm font-medium text-(--c-ink-6) lg:hidden">Mon–Sat, 10 AM–7 PM IST</p>
 
-        {/* Hero heading */}
-        <div className="mb-6 max-w-2xl sm:mb-8">
-          <div className="mb-2 flex items-center gap-2 sm:mb-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#ff6b00]/10 ring-1 ring-[#ff6b00]/20">
-              <span className="material-symbols-outlined !text-[16px] text-[#ff6b00]">chat_bubble</span>
-            </div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#ff6b00] sm:text-sm">Contact</span>
-          </div>
-          <h1 className="font-[family-name:var(--font-family-display)] text-3xl font-bold tracking-tight text-(--c-ink) sm:text-4xl lg:text-5xl">
-            Let&apos;s{" "}
-            <span className="bg-gradient-to-r from-[#ff6b00] via-[#ff9a00] to-[#ffcc00] bg-clip-text text-transparent">talk</span>
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-(--c-ink-5) sm:mt-3 sm:text-base">
-            Have a project in mind? Fill out the form or reach out through any channel below.
-          </p>
-        </div>
-
-        {/* Main grid: Form left, Cards right */}
-        <div className="grid min-w-0 items-stretch gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-10">
-
-          {/* Left: Form card */}
-          <div className="min-w-0 rounded-2xl border border-[#ff6b00]/15 bg-(--c-surface) p-4 shadow-[0_0_40px_-12px_rgba(255,107,0,0.12)] backdrop-blur-sm sm:p-6 lg:p-8">
-            <div className="mb-5 flex items-center gap-3 sm:mb-6">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#ff6b00]/20 to-[#ff6b00]/5 ring-1 ring-[#ff6b00]/20">
-                <span className="material-symbols-outlined !text-[18px] text-[#ff6b00]">edit_square</span>
-              </div>
-              <h2 className="text-base font-semibold text-(--c-ink) sm:text-lg">Send a message</h2>
-            </div>
-            <ContactForm />
-          </div>
-
-          {/* Right: Contact cards grid */}
-          <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-
-            {/* Email */}
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="group relative overflow-hidden rounded-2xl border border-(--c-line)/[0.1] bg-(--c-surface) p-4 transition-all duration-300 hover:border-[#ff6b00]/25 hover:bg-[#ff6b00]/[0.03] sm:p-5"
-            >
-              <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-[#ff6b00]/[0.06] blur-[25px] opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden />
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#ff6b00]/25 bg-[#ff6b00]/[0.06] transition-all duration-300 group-hover:border-[#ff6b00]/40 group-hover:shadow-[0_0_16px_-4px_rgba(255,107,0,0.4)]">
-                <span className="material-symbols-outlined !text-[22px] text-[#ff6b00]">mail</span>
-              </div>
-              <h3 className="font-semibold text-(--c-ink)">Email</h3>
-              <p className="mt-1.5 text-[13px] text-[#ff6b00] transition-colors group-hover:underline">{siteConfig.email}</p>
-            </a>
-
-            {/* Book a meeting */}
-            <a
-              href={siteConfig.calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative overflow-hidden rounded-2xl border border-(--c-line)/[0.1] bg-(--c-surface) p-4 transition-all duration-300 hover:border-[#ff6b00]/25 hover:bg-[#ff6b00]/[0.03] sm:p-5"
-            >
-              <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-[#ff6b00]/[0.06] blur-[25px] opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden />
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#ff6b00]/25 bg-[#ff6b00]/[0.06] transition-all duration-300 group-hover:border-[#ff6b00]/40 group-hover:shadow-[0_0_16px_-4px_rgba(255,107,0,0.4)]">
-                <span className="material-symbols-outlined !text-[22px] text-[#ff6b00]">calendar_month</span>
-              </div>
-              <h3 className="font-semibold text-(--c-ink)">Book a meeting</h3>
-              <p className="mt-1.5 text-[13px] text-(--c-ink-6)">Schedule a discovery call on Calendly.</p>
-              <span className="mt-3 inline-flex items-center gap-1 rounded-lg border border-[#ff6b00]/30 bg-[#ff6b00]/[0.08] px-3 py-1.5 text-[12px] font-semibold text-[#ff6b00] transition-all duration-200 group-hover:bg-[#ff6b00]/15">
-                Open Calendly
-              </span>
-            </a>
-
-            {/* WhatsApp */}
-            <a
-              href={siteConfig.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative overflow-hidden rounded-2xl border border-(--c-line)/[0.1] bg-(--c-surface) p-4 transition-all duration-300 hover:border-[#ff6b00]/25 hover:bg-[#ff6b00]/[0.03] sm:p-5"
-            >
-              <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-[#ff6b00]/[0.06] blur-[25px] opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden />
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#ff6b00]/25 bg-[#ff6b00]/[0.06] transition-all duration-300 group-hover:border-[#ff6b00]/40 group-hover:shadow-[0_0_16px_-4px_rgba(255,107,0,0.4)]">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" className="text-[#ff6b00]">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                </svg>
-              </div>
-              <h3 className="font-semibold text-(--c-ink)">WhatsApp</h3>
-              <p className="mt-1.5 text-[13px] text-(--c-ink-6)">Chat with us on WhatsApp for quick project questions.</p>
-              <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-[#ff6b00]">
-                Open WhatsApp &rarr;
-              </span>
-            </a>
-
-            {/* Live Chat */}
-            <LiveChatButton />
-
-            {/* Phone - spans full width below the 2x2 grid */}
-            <a
-              href={`tel:${siteConfig.phone?.replace(/\\s/g, "")}`}
-              className="group relative col-span-1 overflow-hidden rounded-2xl border border-(--c-line)/[0.1] bg-(--c-surface) p-4 transition-all duration-300 hover:border-[#ff6b00]/25 hover:bg-[#ff6b00]/[0.03] sm:col-span-2 sm:p-5"
-            >
-              <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-[#ff6b00]/[0.06] blur-[25px] opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden />
-              <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#ff6b00]/25 bg-[#ff6b00]/[0.06] transition-all duration-300 group-hover:border-[#ff6b00]/40 group-hover:shadow-[0_0_16px_-4px_rgba(255,107,0,0.4)]">
-                  <span className="material-symbols-outlined !text-[22px] text-[#ff6b00]">call</span>
+            <div className="mt-7 hidden gap-3 sm:grid-cols-3 lg:grid">
+              {promises.map((item) => (
+                <div key={item.title} className="rounded-2xl border border-(--c-line)/[0.08] bg-(--c-card)/80 px-4 py-4">
+                  <span className="material-symbols-outlined !text-[22px] text-[#ff6b00]">{item.icon}</span>
+                  <p className="mt-3 text-sm font-semibold text-(--c-ink)">{item.title}</p>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-(--c-ink-6)">{item.detail}</p>
                 </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative hidden lg:block">
+            <SectionVisual
+              name="home-contact"
+              alt="A message being prepared for the Codeebe team"
+              size="card"
+              className="rounded-[28px] border border-(--c-line)/[0.08] shadow-[0_28px_70px_-42px_rgba(70,40,20,0.55)]"
+              priority
+            />
+            <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/40 bg-(--c-card)/92 px-4 py-3 shadow-[0_16px_40px_-24px_rgba(40,24,12,0.55)] backdrop-blur-md sm:left-auto sm:right-5 sm:w-[240px]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#ff6b00]">Studio hours</p>
+              <p className="mt-1 text-sm font-semibold text-(--c-ink)">Mon–Sat, 10 AM–7 PM IST</p>
+              <p className="mt-0.5 text-[12.5px] text-(--c-ink-6)">Messages outside hours are read the next working day.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-10 overflow-hidden rounded-[32px] border border-(--c-line)/[0.08] bg-(--c-card) shadow-[0_28px_80px_-48px_rgba(70,40,20,0.5)] lg:mt-12">
+          <div className="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)]">
+            <div className="min-w-0 border-b border-(--c-line)/[0.08] p-5 sm:p-8 lg:border-b-0 lg:border-r">
+              <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <h3 className="font-semibold text-(--c-ink)">Phone</h3>
-                  <p className="mt-0.5 text-[14px] font-medium text-[#ff6b00]">{siteConfig.phone}</p>
-                  <p className="mt-0.5 text-[12px] text-(--c-ink-7)">Mon – Sat, 10 AM – 7 PM IST</p>
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#ff6b00]">Project brief</p>
+                  <h2 className="mt-2 font-[family-name:var(--font-family-display)] text-[1.7rem] font-bold tracking-[-0.03em] text-(--c-ink)">
+                    Send a message
+                  </h2>
+                  <p className="mt-1 text-sm text-(--c-ink-6)">Name, email, phone, and a short brief are enough.</p>
+                </div>
+                <p className="rounded-full bg-(--c-tint) px-3 py-1 text-[12px] font-semibold text-(--c-accent-ink)">
+                  Takes about 2 minutes
+                </p>
+              </div>
+              <ContactForm />
+            </div>
+
+            <aside className="min-w-0 bg-(--c-surface)/70 p-5 sm:p-7">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#ff6b00]">Direct channels</p>
+              <h2 className="mt-2 font-[family-name:var(--font-family-display)] text-[1.45rem] font-bold tracking-[-0.03em] text-(--c-ink)">
+                Or reach us directly
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-(--c-ink-6)">
+                Use whichever channel is easiest. We keep the same reply window either way.
+              </p>
+
+              <div className="mt-5 space-y-2.5">
+                {channels.map((channel) => (
+                  <a
+                    key={channel.title}
+                    href={channel.href}
+                    target={channel.external ? "_blank" : undefined}
+                    rel={channel.external ? "noopener noreferrer" : undefined}
+                    className="group flex items-center gap-3.5 rounded-2xl border border-(--c-line)/[0.08] bg-(--c-card) px-3.5 py-3.5 transition-colors hover:border-[#ff6b00]/35"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-(--c-tint) text-[#ff6b00] transition-colors group-hover:bg-[#ff6b00] group-hover:text-white">
+                      <span className="material-symbols-outlined !text-[20px]">{channel.icon}</span>
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold text-(--c-ink)">{channel.title}</span>
+                      <span className="mt-0.5 block text-[13px] leading-snug text-(--c-ink-6)">{channel.detail}</span>
+                    </span>
+                    <span className="material-symbols-outlined !text-[18px] text-(--c-ink-8) transition-transform group-hover:translate-x-0.5 group-hover:text-[#ff6b00]">
+                      arrow_forward
+                    </span>
+                  </a>
+                ))}
+                <LiveChatButton />
+              </div>
+
+              <div className="mt-5 rounded-2xl border border-[#ff6b00]/15 bg-(--c-tint)/80 px-4 py-4">
+                <p className="text-sm font-semibold text-(--c-ink)">Not sure where to start?</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-(--c-ink-6)">
+                  Read the common questions first, or book a short call and we will help shape the brief.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+                  <Link href="/services#faq" className="text-[#ff6b00] hover:underline">
+                    Read the FAQ
+                  </Link>
+                  <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer" className="text-[#ff6b00] hover:underline">
+                    Book a call
+                  </a>
                 </div>
               </div>
-            </a>
-
+            </aside>
           </div>
-        </div>
+        </section>
 
-        {/* Bottom trust strip */}
-        <div className="mt-10 grid grid-cols-2 gap-4 rounded-2xl border border-(--c-line)/[0.08] bg-(--c-surface) px-4 py-4 sm:mt-14 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-6 sm:px-6 sm:py-5 lg:gap-10">
+        <section className="mt-10 sm:mt-12">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#ff6b00]">What happens next</p>
+              <h2 className="mt-2 font-[family-name:var(--font-family-display)] text-[1.8rem] font-bold tracking-[-0.03em] text-(--c-ink) sm:text-[2.1rem]">
+                A simple path after you write
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-(--c-ink-6)">
+              No long intake form. We use the first reply to understand the work and decide the right next conversation.
+            </p>
+          </div>
+
+          <div className="mt-6 grid gap-3 md:grid-cols-3">
+            {nextSteps.map((item) => (
+              <article key={item.step} className="rounded-[24px] border border-(--c-line)/[0.08] bg-(--c-card)/90 p-5 sm:p-6">
+                <p className="font-[family-name:var(--font-family-display)] text-sm font-bold tracking-[0.14em] text-[#ff6b00]">
+                  {item.step}
+                </p>
+                <h3 className="mt-3 text-lg font-semibold tracking-[-0.02em] text-(--c-ink)">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-(--c-ink-6)">{item.detail}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
-            { icon: "verified", label: "50+ Projects Delivered" },
-            { icon: "star", label: "98% Client Satisfaction" },
-            { icon: "schedule", label: "On-time Delivery" },
-            { icon: "support_agent", label: "Dedicated Support" },
-          ].map(({ icon, label }) => (
-            <div key={label} className="flex items-center gap-2">
-              <span className="material-symbols-outlined !text-[16px] text-[#ff6b00] sm:!text-[18px]">{icon}</span>
-              <span className="text-[11px] font-medium leading-snug text-(--c-ink-5) sm:text-[13px]">{label}</span>
+            { value: "50+", label: "Projects delivered" },
+            { value: "24h", label: "Typical first reply" },
+            { value: "98%", label: "Client satisfaction" },
+            { value: "1:1", label: "Dedicated support" },
+          ].map((item) => (
+            <div key={item.label} className="rounded-2xl border border-(--c-line)/[0.07] bg-(--c-card)/80 px-4 py-4">
+              <p className="font-[family-name:var(--font-family-display)] text-2xl font-bold tracking-[-0.03em] text-(--c-ink)">
+                {item.value}
+              </p>
+              <p className="mt-1 text-[12.5px] text-(--c-ink-6)">{item.label}</p>
             </div>
           ))}
-        </div>
-
-        {/* FAQ shortcut */}
-        <div className="mt-6 text-center">
-          <p className="text-sm text-(--c-ink-6)">
-            Have questions?{" "}
-            <Link href="/services#faq" className="font-medium text-[#ff6b00] hover:underline">
-              Check our FAQ
-            </Link>{" "}
-            or reach out directly.
-          </p>
-        </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }
